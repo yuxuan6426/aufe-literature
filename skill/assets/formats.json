@@ -1,0 +1,817 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "renderer": "Pandoc 3.9.0.2",
+  "formats": [
+    {
+      "id": "gb7714-2025-numeric",
+      "label": "GB/T 7714-2025 顺序编码制",
+      "version": "2025",
+      "scope": "general",
+      "status": "accepted",
+      "watch": {
+        "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C6CE52E55AC09B9C79A20AEA77CEDD14",
+        "require": "参考文献著录规则",
+        "version_pattern": "GB/T\\s*7714-\\d{4}",
+        "sha256": "9dd9521d829df5ec07848e23103d36fa56cc98836ac58f6f7412ddd56f38546b",
+        "baseline_checked_at": "2026-11-30T13:48:49+08:00"
+      },
+      "effective": "2026-07-01",
+      "last_reviewed": "2026-11-30",
+      "csl_sha256": "3b5ab6249ce23b57954c9a4a67e0df422d8759b0573cae7e7de2f2ef94895faf",
+      "csl_title": "China National Standard GB/T 7714-2025 (numeric, 中文)",
+      "csl_updated": "2026-05-10T09:37:36+08:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+      "verified_types": [
+        "article-journal"
+      ],
+      "verified_languages": [
+        "zh",
+        "en"
+      ],
+      "offline_review": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/zljs/media/web/2026/09/03/GBT7714%E2%80%942025%E4%BF%A1%E6%81%AF%E4%B8%8E%E6%96%87%E7%8C%AE%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E8%91%97%E5%BD%95%E8%A7%84%E5%88%99.pdf"
+    },
+    {
+      "id": "gb7714-2025-author-date",
+      "label": "GB/T 7714-2025 著者—出版年制",
+      "version": "2025",
+      "scope": "general",
+      "status": "accepted",
+      "watch": {
+        "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C6CE52E55AC09B9C79A20AEA77CEDD14",
+        "require": "参考文献著录规则",
+        "version_pattern": "GB/T\\s*7714-\\d{4}",
+        "sha256": "9dd9521d829df5ec07848e23103d36fa56cc98836ac58f6f7412ddd56f38546b",
+        "baseline_checked_at": "2026-11-30T13:48:49+08:00"
+      },
+      "effective": "2026-07-01",
+      "last_reviewed": "2026-11-30",
+      "csl_sha256": "499b234519c2f0f7b56d201137a4df5f19b993c5fa4ceb3ad8b870fef82d0132",
+      "csl_title": "China National Standard GB/T 7714-2025 (author-date, 中文)",
+      "csl_updated": "2026-05-10T09:40:31+08:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+      "verified_types": [
+        "article-journal"
+      ],
+      "verified_languages": [
+        "zh",
+        "en"
+      ],
+      "offline_review": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/zljs/media/web/2026/09/03/GBT7714%E2%80%942025%E4%BF%A1%E6%81%AF%E4%B8%8E%E6%96%87%E7%8C%AE%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E8%91%97%E5%BD%95%E8%A7%84%E5%88%99.pdf"
+    },
+    {
+      "id": "gb7714-2015-numeric",
+      "label": "GB/T 7714-2015 顺序编码制",
+      "version": "2015",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT%207714-2015",
+        "require": "参考文献",
+        "sha256": "3195e11cc2dd74076d26324651dd818b3e06f12770a9f74986d9d06b97774dd1",
+        "baseline_checked_at": "2026-11-30T13:48:49+08:00"
+      },
+      "superseded_by": "GB/T 7714-2025",
+      "csl_sha256": "d9cd04f94bc21a99dc320d0a2230d5a1fb47e3634c17c5820cf975c40db3c0c7",
+      "csl_title": "China National Standard GB/T 7714-2015 (numeric, 中文)",
+      "csl_updated": "2024-01-22T22:07:03+08:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "gb7714-2015-author-date",
+      "label": "GB/T 7714-2015 著者—出版年制",
+      "version": "2015",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT%207714-2015",
+        "require": "参考文献",
+        "sha256": "3195e11cc2dd74076d26324651dd818b3e06f12770a9f74986d9d06b97774dd1",
+        "baseline_checked_at": "2026-11-30T13:48:49+08:00"
+      },
+      "superseded_by": "GB/T 7714-2025",
+      "csl_sha256": "7665fb1198c3dd3684b5a8238d019420baf0b53ad4694876b796255d6aa389a1",
+      "csl_title": "China National Standard GB/T 7714-2015 (author-date, 中文)",
+      "csl_updated": "2024-01-22T23:27:33+08:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "gb7714-2005-numeric",
+      "label": "GB/T 7714-2005 顺序编码制",
+      "version": "2005",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT%207714-2005",
+        "require": "参考文献",
+        "sha256": "d07cb5fe75f799430a6cda5d68075174a3a13419f0e431f75ffd839cdc231bdb",
+        "baseline_checked_at": "2026-11-30T13:48:51+08:00"
+      },
+      "superseded_by": "GB/T 7714-2025",
+      "csl_sha256": "574d0a9ddbd94d6bdde31d85ccfaa3af1a69ade207e78a65f2e2b6090e4623b8",
+      "csl_title": "China National Standard GB/T 7714-2005 (numeric, 中文)",
+      "csl_updated": "2024-09-18T20:42:19+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "Local Zotero style snapshot"
+    },
+    {
+      "id": "gb7714-2005-author-date",
+      "label": "GB/T 7714-2005 著者—出版年制",
+      "version": "2005",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT%207714-2005",
+        "require": "参考文献",
+        "sha256": "d07cb5fe75f799430a6cda5d68075174a3a13419f0e431f75ffd839cdc231bdb",
+        "baseline_checked_at": "2026-11-30T13:48:51+08:00"
+      },
+      "superseded_by": "GB/T 7714-2025",
+      "csl_sha256": "8cd718d442d16f50e8972e0b6a6727813de17a921df7f92f68ccc338b3e3ca18",
+      "csl_title": "China National Standard GB/T 7714-2005 (author-date, 中文)",
+      "csl_updated": "2024-01-22T23:27:40+08:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "apa7",
+      "label": "APA 第 7 版",
+      "version": "7",
+      "scope": "general",
+      "status": "accepted",
+      "watch": {
+        "url": "https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references"
+      },
+      "csl_sha256": "3917def5fc951b104d64216c3373096042368b9704ba269ca83c14ebaba889fc",
+      "csl_title": "APA Style 7th edition",
+      "csl_updated": "2026-02-07T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+      "last_reviewed": "2026-11-30",
+      "verified_types": [
+        "article-journal"
+      ],
+      "verified_languages": [
+        "en"
+      ],
+      "offline_review": "https://apastyle.apa.org/style-grammar-guidelines/references/examples/journal-article-references"
+    },
+    {
+      "id": "chicago18-author-date",
+      "label": "Chicago 第 18 版 著者—日期",
+      "version": "18",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.chicagomanualofstyle.org/tools_citationguide/citation-guide-2.html"
+      },
+      "csl_sha256": "002fade78d7e4fe9d42936a16b43a8066b097013f6255df40b1bfba6631eff9b",
+      "csl_title": "Chicago Manual of Style 18th edition (author-date)",
+      "csl_updated": "2025-02-09T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "chicago18-notes",
+      "label": "Chicago 第 18 版 注释和书目",
+      "version": "18",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.chicagomanualofstyle.org/tools_citationguide/citation-guide-1.html"
+      },
+      "csl_sha256": "4b6be4bceaf8f3c31b49331c9f9e38c977f666d6ab80e19a2ac8482c7511abeb",
+      "csl_title": "Chicago Manual of Style 18th edition (notes and bibliography)",
+      "csl_updated": "2025-02-09T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "mla9",
+      "label": "MLA 第 9 版",
+      "version": "9",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://style.mla.org/works-cited/works-cited-a-quick-guide/",
+        "sha256": "2948312edf8b77d9c1dddf538597d0e8c82962a4de7a505be97a9285282fd573",
+        "baseline_checked_at": "2026-11-30T13:48:49+08:00"
+      },
+      "csl_sha256": "e1432698ef28938d044b06bd45ddcc57d6b974cec25f71007075646a11f99484",
+      "csl_title": "MLA Handbook 9th edition (in-text citations)",
+      "csl_updated": "2026-02-03T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "harvard-ctr",
+      "label": "Cite Them Right Harvard",
+      "version": "12",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.citethemrightonline.com/",
+        "sha256": "0098198583903ce345335d2e3315fea9a16dafd17652515d83d3f084443c396a",
+        "baseline_checked_at": "2026-11-30T13:48:50+08:00"
+      },
+      "csl_sha256": "0ca3d2c7c881cd98cdd81098b5349f5921edf430498aa9a5a41918621cf7cc45",
+      "csl_title": "Cite Them Right 12th edition (author-date/Harvard)",
+      "csl_updated": "2026-02-12T10:08:06+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "iso690-author-date",
+      "label": "ISO 690 著者—日期",
+      "version": "官方规则待比对",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.iso.org/standard/72642.html"
+      },
+      "csl_sha256": "e7b28ecc92cfa2993a7b6bc3fd29c1c3c780ae3d38088cb003d6fe83022eb8e6",
+      "csl_title": "ISO-690 (author-date, English)",
+      "csl_updated": "2023-10-20T12:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "iso690-numeric",
+      "label": "ISO 690 顺序编码",
+      "version": "官方规则待比对",
+      "scope": "general",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.iso.org/standard/72642.html"
+      },
+      "csl_sha256": "27635fde30896a748dcaaeaf29251b03c50acad0819f85257fa3d5988589bbf0",
+      "csl_title": "ISO-690 (numeric, English)",
+      "csl_updated": "2022-03-24T00:29:32+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "ieee",
+      "label": "IEEE 参考文献指南",
+      "version": "2023-11-29",
+      "scope": "publisher",
+      "status": "accepted",
+      "watch": {
+        "url": "https://procomm.ieee.org/transactions-of-professional-communication/for-prospective-authors/guidelines-to-follow/guidelines-for-preparing-references/",
+        "sha256": "b017a0c9a266d9dd2dd1c450816eedb1113d6ebee74432f36a5ca90251ddeb19",
+        "baseline_checked_at": "2026-11-30T14:16:49+08:00"
+      },
+      "csl_sha256": "b4c7619fc16c45a31e4cc3271eab94ffe83192d3b4c7fc729470a3b459448de3",
+      "csl_title": "IEEE Reference Guide version 11.29.2023",
+      "csl_updated": "2024-03-27T11:41:27+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+      "last_reviewed": "2026-11-30",
+      "verified_types": [
+        "article-journal"
+      ],
+      "verified_languages": [
+        "en"
+      ],
+      "offline_review": "https://procomm.ieee.org/transactions-of-professional-communication/for-prospective-authors/guidelines-to-follow/guidelines-for-preparing-references/"
+    },
+    {
+      "id": "acm",
+      "label": "ACM 顺序编码",
+      "version": "官方指南按任务核对",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.acm.org/publications/authors/reference-formatting"
+      },
+      "csl_sha256": "085a33eac864b8a88cfcac2ff25929d038d82a5227b15bdd3b23309d1c418771",
+      "csl_title": "Association for Computing Machinery",
+      "csl_updated": "2024-01-24T11:32:48+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "nature",
+      "label": "Nature",
+      "version": "官方指南按任务核对",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.nature.com/nature/for-authors/formatting-guide",
+        "sha256": "e9b05bc4501da60c14961c2653948fe64da4d9a18dd73beb12644410f032d2a8",
+        "baseline_checked_at": "2026-11-30T13:48:52+08:00"
+      },
+      "csl_sha256": "15b1272a3c360168e0b51ab9257534b08ced67190ed57be7a1c32cea8fc87be8",
+      "csl_title": "Nature",
+      "csl_updated": "2025-09-10T18:26:21+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "acs",
+      "label": "ACS Guide",
+      "version": "2026",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://pubs.acs.org/doi/book/10.1021/acsguide"
+      },
+      "csl_sha256": "6dac0308d4c0e2b462ef4c7607b970fda9be9a730784c93568e6e3cc8639bce6",
+      "csl_title": "ACS Guide 2026 revision",
+      "csl_updated": "2026-08-25T12:37:10+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "nlm",
+      "label": "NLM Citing Medicine 顺序编码",
+      "version": "2",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK7256/",
+        "sha256": "658667ec3e8df5444fcd031d1323838579f1a6e9ce298ec60617b61cb71d4b0e",
+        "baseline_checked_at": "2026-11-30T13:48:52+08:00"
+      },
+      "csl_sha256": "492f7935df42054b33d515f7275122f419780df990ea35925dcbbff0fecf1137",
+      "csl_title": "NLM/Vancouver: Citing Medicine 2nd edition (citation-sequence)",
+      "csl_updated": "2026-01-07T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "ama11",
+      "label": "AMA Manual of Style",
+      "version": "11",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://academic.oup.com/amamanualofstyle"
+      },
+      "csl_sha256": "d70f843d93c2b1e8c59c0e26e2396bea4ed99fb4a1aac69b6dddc249a10fadf7",
+      "csl_title": "AMA Manual of Style 11th edition",
+      "csl_updated": "2026-02-06T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "oscola4",
+      "label": "OSCOLA 第 4 版",
+      "version": "4",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.law.ox.ac.uk/oscola",
+        "sha256": "4f34a288f527a21b2e249ac3e9affa86fa53d519cf36ccccb10d4e9b99794f60",
+        "baseline_checked_at": "2026-11-30T13:48:53+08:00"
+      },
+      "csl_sha256": "b51ea5728f78c460746174d1a3944383d8bb6027b606e0c651f14b3af521c923",
+      "csl_title": "OSCOLA 4th edition",
+      "csl_updated": "2026-02-07T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "oscola5",
+      "label": "OSCOLA 第 5 版",
+      "version": "5",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.law.ox.ac.uk/oscola",
+        "sha256": "4f34a288f527a21b2e249ac3e9affa86fa53d519cf36ccccb10d4e9b99794f60",
+        "baseline_checked_at": "2026-11-30T13:48:53+08:00"
+      }
+    },
+    {
+      "id": "bluebook",
+      "label": "Bluebook Law Review",
+      "version": "官方规则待比对",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.legalbluebook.com/",
+        "sha256": "c875af65924d49bdae771a05bd1ece9b4255b0317212cdce841026116410fb86",
+        "baseline_checked_at": "2026-11-30T13:48:54+08:00"
+      },
+      "csl_sha256": "9f842bac2287e12066140d26d940a69cd2cbd2367d27bff350fedab8f2419336",
+      "csl_title": "Bluebook Law Review",
+      "csl_updated": "2025-05-06T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "aer",
+      "label": "American Economic Review",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://ftp.aeaweb.org/journals/aer/accepted-article-guidelines",
+        "sha256": "e99b47984c095fe7209298a2cb64b841ba34c13e6842e5b090b14ecd55bc01d0",
+        "baseline_checked_at": "2026-11-30T13:48:54+08:00"
+      }
+    },
+    {
+      "id": "qje",
+      "label": "Quarterly Journal of Economics",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://academic.oup.com/qje/pages/Instructions_To_Authors"
+      }
+    },
+    {
+      "id": "journal-of-finance",
+      "label": "Journal of Finance",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://onlinelibrary.wiley.com/page/journal/15406261/homepage/forauthors.html"
+      },
+      "csl_sha256": "2fdb7e0d1093598db6450de9d377b794bf006061c6fd525dcee9fd5855284d10",
+      "csl_title": "Journal of Finance",
+      "csl_updated": "2012-10-25T21:15:26+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "accounting-review",
+      "label": "The Accounting Review",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://aaahq.org/Research/Journals/Manuscript-Preparation-Guide",
+        "sha256": "373b3aa55ad307e97bde7fbbf2a8994276c935e78b4aae319d1e6ee782c74be0",
+        "baseline_checked_at": "2026-11-30T13:48:55+08:00"
+      },
+      "csl_sha256": "708289882987e9571ec665e685abe647653e2d04ff07e26610d7500b54dde237",
+      "csl_title": "The Accounting Review",
+      "csl_updated": "2023-03-16T09:10:03+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "econometrica",
+      "label": "Econometrica",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.econometricsociety.org/publications/econometrica/information-for-authors",
+        "sha256": "c3587102569822525af54ce7aa953663d11d0a1060c2625e9a65d5892fc0e6fa",
+        "baseline_checked_at": "2026-11-30T13:48:55+08:00"
+      },
+      "csl_sha256": "81a31d92b1aeb11ddff2c0e273146fbc49a6ca366587abf5c4974bf54c6e96b0",
+      "csl_title": "Econometrica",
+      "csl_updated": "2017-07-16T10:56:48+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "elsevier-harvard",
+      "label": "Elsevier Harvard 模板",
+      "version": "具体期刊待核",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.elsevier.support/publishing/answer/how-should-i-prepare-the-references-in-my-manuscript",
+        "sha256": "244930aa5a0d8cd970f298ef653cd2e274d9253b0d47c4300c46268ab46dee73",
+        "baseline_checked_at": "2026-11-30T13:48:56+08:00"
+      },
+      "csl_sha256": "71e5cbd5906f4c1a03f0772a3d8b014ac06fe3f87a848397b94c66139003568c",
+      "csl_title": "Elsevier (author-date/Harvard, with titles)",
+      "csl_updated": "2014-03-04T00:09:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "elsevier-vancouver",
+      "label": "Elsevier Vancouver 模板",
+      "version": "具体期刊待核",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.elsevier.support/publishing/answer/how-should-i-prepare-the-references-in-my-manuscript",
+        "sha256": "244930aa5a0d8cd970f298ef653cd2e274d9253b0d47c4300c46268ab46dee73",
+        "baseline_checked_at": "2026-11-30T13:48:56+08:00"
+      },
+      "csl_sha256": "005e915c3419eb2b84eb2b31bffc411dce3890619d3fd0ed23ac6591ac128335",
+      "csl_title": "Elsevier - NLM/Vancouver (citation-sequence)",
+      "csl_updated": "2019-10-15T22:06:38+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "springer-basic-author-date",
+      "label": "Springer Basic 著者—日期",
+      "version": "具体期刊待核",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.springernature.com/gp/authors",
+        "sha256": "05bbb6d1e13882efd8ccc1eb582421695bee31e17b2b6ff41db34ed881666a60",
+        "baseline_checked_at": "2026-11-30T13:48:56+08:00"
+      },
+      "csl_sha256": "4d531a58f1c8a3ab3d6c7543ff5efe552d0e385e1d4fff50b476c4d4051eab38",
+      "csl_title": "Springer - Basic (author-date)",
+      "csl_updated": "2019-09-25T12:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "apsa",
+      "label": "APSA Style Manual",
+      "version": "2018",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://connect.apsanet.org/stylemanual/",
+        "sha256": "340f4a3a9ba64263feb00b67b83d8cab2d4f2d23f78b372acdd95f986617beb0",
+        "baseline_checked_at": "2026-11-30T13:48:57+08:00"
+      },
+      "csl_sha256": "ab2794dbdfcb4930044d03ee250d8fbb9a27c441b741b7b265c2b174008045a2",
+      "csl_title": "APSA Style Manual revised 2018 edition",
+      "csl_updated": "2024-03-13T15:37:50+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "asa",
+      "label": "ASA Style Guide",
+      "version": "官方规则待比对",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.asanet.org/publications/journals/asa-style-guide/",
+        "sha256": "8160df3b98cb6025986803f6c098c167977db4565b3e6f8b89c38cf484559b00",
+        "baseline_checked_at": "2026-11-30T13:48:57+08:00"
+      },
+      "csl_sha256": "da8f401c2af2c405a1b58836089a7fe287311207028dd569070ed3f035521f1f",
+      "csl_title": "ASA Style Guide 6th/7th edition",
+      "csl_updated": "2025-06-30T13:17:50+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "mhra",
+      "label": "MHRA Style Guide 注释",
+      "version": "4",
+      "scope": "publisher",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.mhra.org.uk/style/",
+        "sha256": "f208ee6452abf7a59e5faea407ee84827120f4e98848c76fce49f652bacf5374",
+        "baseline_checked_at": "2026-11-30T13:48:57+08:00"
+      },
+      "csl_sha256": "9fa37e7faabf28795309b74b42c459b9586fd8f58529ed2db9f40722db3a7637",
+      "csl_title": "MHRA Style Guide 4th edition (notes)",
+      "csl_updated": "2025-02-04T00:00:00+00:00",
+      "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2"
+    },
+    {
+      "id": "aufe-undergrad",
+      "label": "安财本科毕业论文校级规则",
+      "version": "学院与届别待核",
+      "scope": "thesis",
+      "status": "candidate",
+      "watch": {}
+    },
+    {
+      "id": "aufe-finance-undergrad",
+      "label": "安财金融学院本科毕业论文",
+      "version": "当前届次待核",
+      "scope": "thesis",
+      "status": "candidate",
+      "watch": {
+        "url": "https://jrxy.aufe.edu.cn/_upload/article/files/f1/40/e02d66534c1584a93df9513d0390/48a5be5e-ecd6-459b-b403-ea01d7cb7596.pdf",
+        "sha256": "dcaf2bd71c984882e5ed0c0f0eb5bca8a346e5659aeeade34c7f45965c6994f5",
+        "baseline_checked_at": "2026-11-30T13:48:57+08:00"
+      }
+    },
+    {
+      "id": "aufe-master",
+      "label": "安财硕士学位论文",
+      "version": "现行模板待核",
+      "scope": "thesis",
+      "status": "candidate",
+      "watch": {
+        "url": "https://jjxy.aufe.edu.cn/_upload/article/files/87/44/7ae4f1b349608baa8c3b2233cffd/59a71e37-0939-4f2a-9734-adf7ffe5552f.pdf",
+        "sha256": "22f1d1d75a66f8f98c503520a7770203c826aecc31918d977d82dd21414c0f54",
+        "baseline_checked_at": "2026-11-30T13:48:58+08:00"
+      }
+    },
+    {
+      "id": "aufe-doctoral",
+      "label": "安财博士学位论文",
+      "version": "院系与适用性待核",
+      "scope": "thesis",
+      "status": "candidate",
+      "watch": {}
+    },
+    {
+      "id": "aufe-course",
+      "label": "安财课程作业及期末论文",
+      "version": "以当前教师样例为准",
+      "scope": "course",
+      "status": "candidate",
+      "watch": {}
+    },
+    {
+      "id": "gb7713-1",
+      "label": "GB/T 7713.1-2025 学位论文编写规则",
+      "version": "2025",
+      "scope": "thesis",
+      "status": "candidate",
+      "watch": {
+        "url": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT%207713.1-2025",
+        "sha256": "172f72892784c4d562766d77c9094f51f0dac08fbfce64efa641417401cd2fad",
+        "baseline_checked_at": "2026-11-30T13:48:52+08:00"
+      }
+    },
+    {
+      "id": "gb7713-2",
+      "label": "GB/T 7713.2-2022 学术论文编写规则",
+      "version": "2022",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT%207713.2-2022",
+        "sha256": "b8a47d8a9ca81c3f3561ceb0cf8b29735403a019eb3418305b582209eef83069",
+        "baseline_checked_at": "2026-11-30T13:48:54+08:00"
+      }
+    },
+    {
+      "id": "cmyj",
+      "label": "《财贸研究》",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://cmyj.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=1&t=v",
+        "sha256": "42881f5f70c45d2381f1344928c1ff5218f62a84c4c703cf4ccb8c826b3906ae",
+        "baseline_checked_at": "2026-11-30T13:48:58+08:00"
+      }
+    },
+    {
+      "id": "jjyj",
+      "label": "《经济研究》",
+      "version": "编辑部版本待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.cssn.cn/dkzgxp/zgxp_xpq/xpq_zx/202405/t20240516_5751619.shtml",
+        "sha256": "fa9b60f0b8ab52a7fb6cf7f398e952569a97ace47a83130d8a9486d866861b89",
+        "baseline_checked_at": "2026-11-30T14:16:58+08:00"
+      }
+    },
+    {
+      "id": "ceq",
+      "label": "《经济学》（季刊）",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://nsd.pku.edu.cn/xzyj/cbw/jjxjk/tgzg/250625.htm",
+        "sha256": "41cae7c0d452edbe3400a918037ca6b6326a6cfdd2dde7c2e89107e30cfc2ec6",
+        "baseline_checked_at": "2026-11-30T13:48:59+08:00"
+      }
+    },
+    {
+      "id": "management-world",
+      "label": "《管理世界》",
+      "version": "编辑部版本待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://glsj.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?c=1&t=v",
+        "sha256": "50326b51c07eb0a01cabbd6c806cbb9640056be0d841ecc179278f89fbe07958",
+        "baseline_checked_at": "2026-11-30T14:16:58+08:00"
+      }
+    },
+    {
+      "id": "journal-of-financial-research",
+      "label": "《金融研究》",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.jryj.org.cn/CN/column/column3.shtml"
+      }
+    },
+    {
+      "id": "accounting-research-cn",
+      "label": "《会计研究》",
+      "version": "编辑部版本待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.asc.net.cn/AccountingResearch/MagazineProfile.aspx?type=tgzn",
+        "sha256": "e2c371b7aeb7281afbecd052cbefc9061b436679ba15a796c22b45b4ae580f71",
+        "baseline_checked_at": "2026-11-30T14:16:58+08:00"
+      }
+    },
+    {
+      "id": "statistics-research",
+      "label": "《统计研究》",
+      "version": "编辑部版本待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://tjyj.cbpt.cnki.net/"
+      }
+    },
+    {
+      "id": "china-industrial-economics",
+      "label": "《中国工业经济》",
+      "version": "投稿指南适用阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://ciejournal.ajcass.com/UploadFile/SiteResource/zqnj5npp.pdf",
+        "sha256": "f1c128dae3adf64575f287c993a535f6e096f4a4ddfe76433e86fae2d4a85391",
+        "baseline_checked_at": "2026-11-30T13:48:59+08:00"
+      }
+    },
+    {
+      "id": "legal-research-cn",
+      "label": "《法学研究》",
+      "version": "编辑部版本待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {}
+    },
+    {
+      "id": "sufe-jufe",
+      "label": "《财经研究》",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://cjyj.sufe.edu.cn/J/CJYJ/Download",
+        "sha256": "c17de3e50c63029485805d5b175eb80eaae733b65fa48c7c466b5165f421a540",
+        "baseline_checked_at": "2026-11-30T13:48:59+08:00"
+      }
+    },
+    {
+      "id": "accounting-and-economics-cn",
+      "label": "《会计与经济研究》",
+      "version": "投稿阶段待核",
+      "scope": "journal",
+      "status": "candidate",
+      "watch": {
+        "url": "https://journal.lixin.edu.cn/zxdg/84681.htm",
+        "sha256": "bbb5bf82b8b753b0b061c4abcb799fbc326c25d760e3afc435876986e6d20351",
+        "baseline_checked_at": "2026-11-30T13:48:59+08:00"
+      }
+    },
+    {
+      "id": "acm-hypertext-2026",
+      "label": "ACM Hypertext 2026",
+      "version": "2026",
+      "scope": "conference",
+      "status": "candidate",
+      "watch": {
+        "url": "https://ht.acm.org/ht2026/open-calls/submission-instructions/reference-styles-for-acm-papers/",
+        "sha256": "ec6221aff4103b64e43a019f79cc2bca71f8b32b5409c2fa42888231cacaf1b1",
+        "baseline_checked_at": "2026-11-30T13:48:59+08:00"
+      }
+    },
+    {
+      "id": "acm-iss-2026",
+      "label": "ACM ISS 2026",
+      "version": "2026",
+      "scope": "conference",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.iss.acm.org/2026/authors/companion_proc/"
+      }
+    },
+    {
+      "id": "ieee-conference",
+      "label": "IEEE 会议模板入口",
+      "version": "按会届与投稿阶段",
+      "scope": "conference",
+      "status": "candidate",
+      "watch": {
+        "url": "https://www.ieee.org/conferences/publishing/templates.html"
+      }
+    },
+    {
+      "id": "china-conference",
+      "label": "中文会议征稿模板",
+      "version": "按会名、年份和稿件阶段",
+      "scope": "conference",
+      "status": "candidate",
+      "watch": {}
+    }
+  ]
+}
