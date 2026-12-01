@@ -180,7 +180,7 @@ def style_item(style, record, index, draft):
 
 
 def render(job, style, records, document=None, use_saved=False, draft=False,
-           executable="pandoc", check=True):
+           executable="pandoc", check=True, output_name=None):
     if style["status"] != "accepted" and not draft:
         raise ValueError("This format has pending verification. Use a verified format or generate a labeled draft.")
     csl = style_path(style)
@@ -213,6 +213,9 @@ def render(job, style, records, document=None, use_saved=False, draft=False,
     if len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", item) for item in ids):
         raise ValueError("Citation IDs must be unique letters, digits, dots, underscores or hyphens.")
     folder = Path(job) / "formats" / style["id"]
+    if output_name:
+        from common import identifier
+        folder /= identifier(output_name)
     bibliography = folder / "references.csl.json"
     write_json(bibliography, entries)
     render_bibliography = bibliography
@@ -223,7 +226,9 @@ def render(job, style, records, document=None, use_saved=False, draft=False,
         f"引文 {index} [@{item}]" for index, item in enumerate(ids, 1)
     ) + "\n\n# 参考文献\n\n::: {#refs}\n:::\n"
     if document is not None:
-        sample = re.sub(r"(\]\()(?=papers/[a-z0-9-]+/source\.pdf#page=\d+\))", r"\1../../", sample)
+        base = "../" * (3 if output_name else 2)
+        sample = re.sub(r"(\]\()(?=papers/[a-z0-9-]+/source\.pdf#page=\d+\))",
+                        lambda match: match[1] + base, sample)
         if not re.search(r"(?m)^\s*:::+\s*\{#refs(?:\s|\})", sample):
             if not re.search(r"(?mi)^#{1,6}\s+(?:参考文献|References|Bibliography)\s*$", sample):
                 sample = sample.rstrip() + "\n\n## 参考文献"

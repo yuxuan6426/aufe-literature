@@ -126,7 +126,8 @@ def parser():
     item.add_argument("--pages")
     item.add_argument("--allow-cloud", action="store_true")
     item.add_argument("--retry-failed", action="store_true")
-    item.add_argument("--env", type=Path, default=Path(os.getenv("AUFE_WORKSPACE", "D:/SkillWorkspaces/aufe-literature")) / ".env")
+    workspace = Path(os.environ.get("AUFE_WORKSPACE") or Path.cwd())
+    item.add_argument("--env", type=Path, default=workspace / ".env")
     item = sub.add_parser("review-layout")
     item.add_argument("job", type=Path)
     item.add_argument("paper_id")
@@ -157,6 +158,7 @@ def parser():
     item.add_argument("format")
     item.add_argument("records", type=Path)
     item.add_argument("--document", type=Path)
+    item.add_argument("--output-name", help="Write a separate rendition under the named subdirectory.")
     item.add_argument("--use-saved", action="store_true")
     item.add_argument("--draft", action="store_true")
     return cli
@@ -206,7 +208,8 @@ def execute(args):
             document = args.document.read_text(encoding="utf-8-sig") if args.document else None
             style = "gb7714-2025-numeric" if args.format == "auto" else identifier(args.format)
             return render(args.job, catalog()[style], read_json(args.records), document,
-                          args.use_saved, args.draft)
+                          args.use_saved, args.draft, executable=os.environ.get("AUFE_PANDOC") or "pandoc",
+                          output_name=args.output_name)
 
 
 def main():

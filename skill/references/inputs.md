@@ -12,7 +12,7 @@
 | `aufe parse JOB PAPER_ID` | 生成可携带的 Markdown 阅读包。通过 `--pages 1,3-5` 限定原 PDF 页。通过 `--provider volc-agent-plan --allow-cloud` 显式选择可传云的材料。 |
 | `aufe report JOB INPUT` | 生成 Markdown 阅读报告。报告的每条关键内容应在 `evidence` 给出页码或摘要来源。 |
 | `aufe proposal JOB INPUT` | 按开题依据、研究问题、方法、数据、可行性、进度和证据生成 Markdown 草稿，可选传入当届模板。 |
-| `aufe format JOB ID RECORDS` | 读取核验输出，检查规范，生成 Markdown 和 CSL JSON。支持 `--document` 传入使用 `[@id]` 的 Markdown。`ID=auto` 选择 GB/T 7714—2025 顺序编码，适用于无指定中文体例时。 |
+| `aufe format JOB ID RECORDS` | 读取核验输出，生成 Markdown 和 CSL JSON。通过 `--document` 提供使用 `[@id]` 的稿件，`--output-name` 为同体例的不同稿件各建子目录。`ID=auto` 选择 GB/T 7714—2025 顺序编码。 |
 | `aufe pilot-record JOB INPUT` | 按供应商记录机构入口、检索、题录和单篇下载观测。 |
 | `aufe pilot-report JOB` | 输出覆盖率、暂停状态和下轮日期，`--write` 可落盘。 |
 

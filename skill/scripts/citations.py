@@ -205,13 +205,18 @@ def from_crossref(work):
     ident = doi(work.get("DOI"))
     if not ident:
         raise ValueError("Crossref record lacks a valid DOI.")
+    relations = {direction: [{"type": item["type"], "doi": doi(item.get("DOI")),
+                               "date": item.get("updated", {}).get("date-time")}
+                              for item in entries if item.get("type")]
+                 for direction in ("update-to", "updated-by") if (entries := work.get(direction))}
     record = {"title": (work.get("title") or [""])[0], "authors": authors,
               "venue": (work.get("container-title") or [""])[0], "year": issued[0] if issued else None,
               "volume": work.get("volume"), "issue": work.get("issue"), "pages": work.get("page"),
-              "article_number": work.get("article-number"), "doi": ident,
+              "article_number": work.get("article-number"), "doi": ident, "language": work.get("language"),
               "type": CROSSREF_TYPES.get(work.get("type")),
               "version": "issue" if print_date or work.get("issue") else None,
               "online_year": online[0] if online else None, "source_kind": "registration",
               "source_url": "https://doi.org/" + quote(ident, safe="/:"),
-              "updates": [entry["type"] for entry in work.get("update-to", []) if entry.get("type")]}
+              "updates": list(dict.fromkeys(item["type"] for entries in relations.values() for item in entries)),
+              "publication_relations": relations}
     return {field: value for field, value in record.items() if present(value)}

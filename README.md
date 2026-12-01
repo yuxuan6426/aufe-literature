@@ -4,33 +4,34 @@
 
 # 安财学术文献 Skill
 
-面向安徽财经大学学生的独立 Codex Skill。从论文检索、授权下载到阅读、综述、开题和参考文献，在同一个本地工作区保留原文与证据。
+面向安徽财经大学学生的独立 Codex Skill。把找到的论文变成可编辑、可回查原页的阅读材料，再用同一批证据完成综述、开题和参考文献。原始 PDF 与读本留在你的本地工作区。
 
 ## 核心功能
 
-- **安财 WebVPN 与公开检索** · 用 ChatGPT Chrome 扩展复用安财登录会话，经图书馆入口查找并下载授权单篇 PDF。也支持从 DOI、出版商和开放仓储查找公开全文。
+- **安财 WebVPN 与公开检索** · 连接 ChatGPT Chrome 或 Edge 扩展，经安财图书馆入口查找全文。你在万方页面正常检索和下载，Skill 接收文件并核对题录。公开论文可以从 DOI、出版商和开放仓储查找。
 - **可编辑的 Markdown 阅读包** · 默认在本地解析 PDF，支持扫描页 OCR。公式保留为 LaTeX，普通表格保留为 Markdown，合并单元格用内嵌 HTML。只有插图单独存为图片，各资源以相对路径引用。
 - **火山引擎 Agent Plan** · 可对允许传云的整篇论文或指定疑难页调用识图模型，生成同样结构的阅读包，并保留逐页断点和调用回执。
 - **综述、开题与标准参考文献** · 主要论点可回查 PDF 原页或公开摘要。支持逐条题录核验、正文引文和文末书目，未指定中文体例时可用 GB/T 7714—2025 顺序编码制。
 
-## 启动
+## 第一次安装
 
-将 `skill/` 以 `aufe-literature` 为目录名安装到 Codex 用户 Skills 目录。Windows 默认工作区为 `D:/SkillWorkspaces/aufe-literature`。在其他位置运行时设置 `AUFE_WORKSPACE`。本机已有兼容的 `paper-research` Python 可直接使用，也可以用 Python 3.12 创建 `runtime/.venv`，按 `requirements.txt` 安装依赖，再设置 `AUFE_PYTHON`。按需从 Docling 官方渠道准备布局、表格与公式模型。格式命令使用 Pandoc 3.9.0.2。
+需要 Windows x64、Codex 和当前私有仓库的访问权限。先在 Codex 打开从私有仓库获取的版本目录，复制这段话。第一次会下载 Python 环境和模型。
 
-1. 在 Codex 新会话调用 `$aufe-literature`，并连接当前安财用户的 `@Chrome`。
-2. 指定题名、DOI 或研究问题。Skill 执行检索，收录通过正常授权下载的 PDF，再运行解析。
-3. 需要 Agent Plan 时，将 `.env.example` 复制为工作区的 `.env`，在本地填写专用 Key。对允许传云的论文显式选择云端解析。
-4. 使用原页证据生成阅读报告、综述、开题草稿和标准引文。移动阅读包时移动整个论文目录。
+> 请按这个版本的 [安装手册](docs/INSTALL.md) 为我安装安财学术文献 Skill。先诊断，再准备本地环境并从新会话验证 `$aufe-literature`。请使用手册中的开放论文完成本地阅读包测试，并带我配置 Chrome 或 Edge 和安财 WebVPN。Agent Plan Key 由我填写到本机 `.env`，请用手册指定的开放论文页完成真实云端测试。告诉我工作区、样例文件和各项通过状态。账号、密码和 Key 留在我的设备。
 
-```powershell
-pwsh -NoProfile -File ./skill/scripts/run.ps1 --help
-pwsh -NoProfile -File ./skill/scripts/run.ps1 parse ./work/sample PAPER_ID
-pwsh -NoProfile -File ./skill/scripts/run.ps1 parse ./work/sample PAPER_ID --provider volc-agent-plan --allow-cloud --pages 1,5-7
-```
+完整首测包含安财授权下载和自有 Agent Plan Key 的真实转换。本地安装通过后即可先处理公开 PDF。
+
+## 可以从这三个任务开始
+
+1. **我还在选题** ·「帮我围绕农村电商缩小研究问题，列出检索词与入选标准，先核验两篇可取得全文的论文。」
+2. **我已有 PDF** ·「把这篇论文转换成 Markdown 阅读包，保留公式和表格，给疑难块加原页定位。」移动阅读包时带上整个论文目录。
+3. **我在写报告** ·「用已核验的文献写一份带页码的主题综述和开题初稿，并按我的课程要求生成参考文献。」
 
 ## 文档与验证
 
 - [Skill 入口](skill/SKILL.md)
+- [安装与首次测试](docs/INSTALL.md)
+- [代理维护手册](docs/MAINTENANCE.md)
 - [命令与 JSON 输入](skill/references/inputs.md)
 - [Chrome WebVPN 工作流](skill/references/databases.md)
 - [本地和云端 PDF 后端](skill/references/parsing.md)

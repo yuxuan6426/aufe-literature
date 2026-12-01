@@ -1,6 +1,6 @@
 # PDF 解析与核对
 
-Windows 默认工作区为 `D:/SkillWorkspaces/aufe-literature`，可用 `AUFE_WORKSPACE` 指向实际目录。运行 `scripts/run.ps1`，它优先使用 `AUFE_PYTHON`，其次用工作区的 Python 3.12 环境，最后尝试本机 `paper-research` 环境。其他宿主可用 Python 直接运行 `scripts/aufe.py`。解析环境需要 Docling、RapidOCR、PDFium 和 Pillow。参考环境为 Docling 2.144.0、RapidOCR 3.10.0 和 pypdfium2 5.14.0。引用渲染使用 Pandoc 3.9.0.2。Docling 的布局和表格模型及公式权重通过其官方模型渠道准备。
+Windows 安装后使用绑定的工作区。通过 `AUFE_WORKSPACE` 可显式覆盖。使用 `scripts/run.ps1` 时，解释器优先取 `AUFE_PYTHON`，否则取工作区的 Python 3.12 环境。模型目录默认为工作区的 `runtime/models`，可用 `AUFE_MODELS` 覆盖。引用渲染使用 Pandoc 3.9.0.2。其他宿主可用兼容 Python 直接运行 `scripts/aufe.py`，配置适用的环境和依赖。
 
 `parse JOB PAPER_ID [--pages 1,5-7]` 在已收录论文上运行本地解析。PDF 文字层不足时用 OCR。公式模型权重可用时运行公式增强。模型无法还原、结构异常和阅读顺序疑点仍需对照原页。局部解析保留完整的原始 PDF，未处理页面列为待解析。
 

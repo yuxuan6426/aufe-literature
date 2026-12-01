@@ -117,9 +117,10 @@ def normalized_blocks(blocks, cloud=False):
 
 
 class LocalParser:
-    def __init__(self, formula_weights):
+    def __init__(self, formula_weights, artifacts=None):
         self.converters = {}
         self.formula_weights = formula_weights
+        self.artifacts = artifacts
 
     def converter(self, scan):
         if scan not in self.converters:
@@ -128,6 +129,7 @@ class LocalParser:
             from docling.document_converter import DocumentConverter, PdfFormatOption
 
             options = PdfPipelineOptions(
+                artifacts_path=self.artifacts,
                 do_ocr=scan, ocr_options=RapidOcrOptions(lang=["ch"], force_full_page_ocr=scan),
                 do_table_structure=True, do_formula_enrichment=self.formula_weights,
             )
@@ -356,7 +358,14 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
         cache = Path(os.getenv("HF_HOME") or Path.home() / ".cache" / "huggingface") / "hub"
         snapshots = cache / "models--docling-project--CodeFormulaV2" / "snapshots"
         weights = any(config.with_name("model.safetensors").is_file() for config in snapshots.glob("*/config.json"))
-        local = LocalParser(weights)
+        artifacts = os.getenv("AUFE_MODELS")
+        if artifacts:
+            artifacts = Path(artifacts)
+            for directory in ("docling-project--docling-layout-heron", "docling-project--docling-models", "RapidOcr"):
+                if not (artifacts / directory).is_dir():
+                    raise ValueError(f"Local model assets missing: {directory}. Run setup.ps1 install.")
+            weights = (artifacts / "docling-project--CodeFormulaV2" / "model.safetensors").is_file()
+        local = LocalParser(weights, artifacts)
         engine = f"docling-{version('docling')}:formula={weights}:v{LOCAL_VERSION}"
     from hashlib import sha256
 

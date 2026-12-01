@@ -1,0 +1,34 @@
+# Windows 首次安装
+
+使用 Windows x64 上的 Codex 打开已获授权的私有仓库版本。可在 GitHub 下载所给版本的源文件并解压后打开目录，也可用自己的 GitHub 凭据检出该版本。首次联网准备需要下载 Python、依赖及模型，建议预留 6 GB。
+
+## 安装
+
+```powershell
+pwsh -NoProfile -File .\setup.ps1 doctor
+pwsh -NoProfile -File .\setup.ps1 install
+pwsh -NoProfile -File .\setup.ps1 doctor
+```
+
+使用 Codex 提供的 PowerShell 7 或系统已有的 PowerShell 7。默认工作区是用户 `LocalAppData` 下的 `AUFE-Literature`。换目录时每条命令使用相同的 `-Workspace`。查看诊断中的 `local_ready`。已有旧安装时使用 `update`。若已有两个同名 Skill，用 `-SkillPath` 选定实际加载目录。安装完成后在新 Codex 会话输入 `$aufe-literature`。如果技能列表未刷新，重新启动 Codex。从已核验的 Skill 路径调用 `scripts/run.ps1 --help`。
+
+## 三项首次验收
+
+1. **本地**。从 [PLOS ONE 开放论文](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0258162) 获取原 PDF。核对题名、作者、DOI 与版本后收入工作区，在新任务目录解析 PDF 第 11 页。检查公式、页码链接和 PDF 哈希。未识别块保持待核。
+2. **安财**。在 [官方扩展指引](https://learn.chatgpt.com/docs/chrome-extension) 中连接自己使用的 Chrome 或 Edge，再于 [安财 WebVPN](https://vpn.aufe.edu.cn/portal/#!/service) 用本人账号登录。本人在万方网页完成检索及普通单篇下载，把本地文件路径交给 Codex。复核学校身份、题录、页数、哈希并生成读本。浏览器弹出的登录、验证和站点权限由本人处理。
+3. **Agent Plan**。在工作区 `.env` 本机填写 `VOLC_AGENT_API_KEY`。用第一项的开放授权论文显式选择 `--provider volc-agent-plan --allow-cloud --pages 11`。核对原页与结果、模型回执和输出文件。Key 存在仅表示已填写。状态不明的调用先查回执或用量。
+
+代理可运行这些命令复验。将 `RUNNER` 换成已安装 Skill 的 `scripts/run.ps1`，将 `JOB`、`PAPER_ID` 换成实际任务路径和 `adopt` 返回的标识。
+
+```powershell
+pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --pages 11
+pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --provider volc-agent-plan --allow-cloud --pages 11
+```
+
+本地功能可以先使用。完整首测同时检查安财与 Agent Plan。出版物 PDF 与真实回执保存在个人任务目录。
+
+## 恢复与重试
+
+- 下载中断时，在同一工作区重跑原安装命令。优先诊断官方来源可达性、文件校验和磁盘空间。依赖或模型失败保留具体步骤与错误。
+- 工作区放错位置时先找到已安装 Skill 的绑定目录。保留论文和 `.env`，按明确的新目标重建运行时。凭据和浏览器会话由本人配置。
+- 学校入口、套餐或站点许可需要本人处理时，继续其他可验环节，并把尚待验证的环节留在验收单。
