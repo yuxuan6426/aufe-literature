@@ -1,16 +1,22 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$AufeArgs)
 $ErrorActionPreference = 'Stop'
 $workspace = $env:AUFE_WORKSPACE
+$binding = Join-Path (Split-Path $PSScriptRoot -Parent) '.env.aufe-install'
+$installed = if (Test-Path -LiteralPath $binding) {
+    Get-Content -LiteralPath $binding -Raw | ConvertFrom-Json
+}
 if (-not $workspace) {
-    $binding = Join-Path (Split-Path $PSScriptRoot -Parent) '.env.aufe-install'
-    if (Test-Path -LiteralPath $binding) {
-        $workspace = (Get-Content -LiteralPath $binding -Raw | ConvertFrom-Json).workspace
+    if ($installed) {
+        $workspace = $installed.workspace
     } else {
         $workspace = (Get-Location).Path
     }
 }
 $workspace = [IO.Path]::GetFullPath($workspace)
 $runtime = Join-Path $workspace 'runtime'
+if ($installed -and $installed.workspace -eq $workspace -and $installed.runtime) {
+    $runtime = $installed.runtime
+}
 $python = $env:AUFE_PYTHON
 if (-not $python) {
     $python = Join-Path $runtime '.venv/Scripts/python.exe'

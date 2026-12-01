@@ -4,6 +4,8 @@
 
 Git 仓库维护源位于 `skill/`。安装入口在已验证的目标下复制 Skill 并写入本机工作区绑定。命令行可用 `AUFE_WORKSPACE` 覆盖绑定，用 `AUFE_PYTHON`、`AUFE_MODELS` 或 `AUFE_PANDOC` 指定独立组件。第三方 API 优先读任务显式传入或工作区的 `.env`，再使用进程环境变量。日志只记录 Key 是否存在。
 
+运行时默认位于工作区的 `runtime/`。维护者可在安装或更新时用 `-RuntimePath` 绑定另一个经过校验的本机运行时。移动工作区时在目标设备重建环境，以免沿用虚拟环境中的绝对解释器路径。
+
 按 [任务接口](../skill/references/inputs.md) 交接本地任务输入。原 PDF、原始解析、页级检查点与人工复核分开保存。相同体例的多个文档用 `format --output-name review` 和 `format --output-name proposal` 各自渲染。格式候选与已核文类依格式目录。
 
 ## 更新和回退

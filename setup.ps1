@@ -2,7 +2,8 @@ param(
     [ValidateSet('doctor','install','update')][string]$Mode = 'doctor',
     [string]$Workspace = (Join-Path $env:LOCALAPPDATA 'AUFE-Literature'),
     [string]$SkillPath,
-    [string]$Python
+    [string]$Python,
+    [string]$RuntimePath
 )
 $ErrorActionPreference = 'Stop'
 $Workspace = [IO.Path]::GetFullPath($Workspace)
@@ -17,14 +18,16 @@ if (-not $SkillPath) {
 }
 $SkillPath = [IO.Path]::GetFullPath($SkillPath)
 if ((Split-Path $SkillPath -Leaf) -ne 'aufe-literature') { throw 'Skill directory must be named aufe-literature.' }
-$runtime = Join-Path $Workspace 'runtime'
+$bindingName = '.env.aufe-install'
+$binding = Join-Path $SkillPath $bindingName
+$priorBinding = if (Test-Path -LiteralPath $binding) { Get-Content -Raw -LiteralPath $binding | ConvertFrom-Json }
+if (-not $RuntimePath -and $priorBinding) { $RuntimePath = $priorBinding.runtime }
+$runtime = if ($RuntimePath) { [IO.Path]::GetFullPath($RuntimePath) } else { Join-Path $Workspace 'runtime' }
 $venv = Join-Path $runtime '.venv'
 $exe = Join-Path $venv 'Scripts/python.exe'
 $models = Join-Path $runtime 'models'
 $toolDir = Join-Path $runtime 'tools'
 $pandoc = Join-Path $toolDir 'pandoc.exe'
-$bindingName = '.env.aufe-install'
-$binding = Join-Path $SkillPath $bindingName
 $dotenv = Join-Path $Workspace '.env'
 $lockFile = Join-Path $PSScriptRoot 'requirements-windows.lock'
 
@@ -45,7 +48,7 @@ function Test-Models {
 }
 
 function Get-Status {
-    $state = [ordered]@{workspace=$Workspace; skill=$SkillPath; python=$false; dependencies=$false;
+    $state = [ordered]@{workspace=$Workspace; runtime=$runtime; skill=$SkillPath; python=$false; dependencies=$false;
                        models=(Test-Models); pandoc=$false; skill_files=(Test-Path -LiteralPath (Join-Path $SkillPath 'SKILL.md'));
                        workspace_bound=$false; cloud_key=$false}
     if (Test-Path -LiteralPath $exe) {
@@ -56,7 +59,8 @@ function Get-Status {
     }
     if (Test-Path -LiteralPath $pandoc) { $state.pandoc = @(& $pandoc --version)[0] -eq 'pandoc 3.9.0.2' }
     if (Test-Path -LiteralPath $binding) {
-        $state.workspace_bound = (Get-Content -Raw -LiteralPath $binding | ConvertFrom-Json).workspace -eq $Workspace
+        $saved = Get-Content -Raw -LiteralPath $binding | ConvertFrom-Json
+        $state.workspace_bound = $saved.workspace -eq $Workspace
     }
     if (Test-Path -LiteralPath $dotenv) {
         $state.cloud_key = [bool](Select-String -LiteralPath $dotenv -Quiet -Pattern '^\s*(?:export\s+)?VOLC_AGENT_API_KEY\s*=\s*[^\s#]+')
@@ -88,7 +92,7 @@ function Invoke-Step($Program, [string[]]$Arguments) {
 
 function Install-Skill {
     $source = Join-Path $PSScriptRoot 'skill'
-    if (Test-Path -LiteralPath $binding) {
+    if ($priorBinding -and $priorBinding.workspace -eq $Workspace -and $priorBinding.runtime -eq $runtime) {
         $sourceFiles = @(Get-ChildItem -LiteralPath $source -Recurse -File -Force)
         $installedFiles = @(Get-ChildItem -LiteralPath $SkillPath -Recurse -File -Force |
             Where-Object Name -ne $bindingName)
@@ -105,7 +109,7 @@ function Install-Skill {
     $null = New-Item -ItemType Directory -Force -Path $parent
     $stage = Join-Path $parent ('.aufe-stage-' + [Guid]::NewGuid().ToString('N'))
     Copy-Item -LiteralPath $source -Destination $stage -Recurse
-    $metadata = @{workspace=$Workspace; release='0.2.0'}
+    $metadata = @{workspace=$Workspace; runtime=$runtime; release='0.2.0'}
     $metadata | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stage $bindingName) -Encoding UTF8
     $backup = $null
     if (Test-Path -LiteralPath $SkillPath) {

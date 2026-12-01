@@ -96,9 +96,16 @@ def normalized_blocks(blocks, cloud=False):
             raise ValueError("Unsupported document block.")
         text = item["text"].strip()
         box = item.get("bbox")
+        issue = item.get("issue") or ""
         if cloud or box is not None:
-            box = rectangle(box)
-        block = {"kind": kind, "text": text, "bbox": box, "issue": item.get("issue") or ""}
+            try:
+                box = rectangle(box)
+            except ValueError:
+                if not cloud:
+                    raise
+                box = None
+                issue = issue or "区块坐标待核"
+        block = {"kind": kind, "text": text, "bbox": box, "issue": issue}
         if kind == "table":
             try:
                 block["markup"] = table_markup(item)

@@ -31,6 +31,7 @@
 
 - [Skill 入口](skill/SKILL.md)
 - [安装与首次测试](docs/INSTALL.md)
+- [首装实测范围](docs/VALIDATION.md)
 - [代理维护手册](docs/MAINTENANCE.md)
 - [命令与 JSON 输入](skill/references/inputs.md)
 - [Chrome WebVPN 工作流](skill/references/databases.md)

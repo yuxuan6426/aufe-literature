@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skill" / "scripts"
 from common import digest, read_json
 from formats import catalog, render
 from papers import adopt, proposal
-from parse_pdf import parse, reviewed_blocks, table_markup
+from parse_pdf import normalized_blocks, parse, reviewed_blocks, table_markup
 from volc import RequestFailure
 
 
@@ -85,6 +85,12 @@ class ReadingTests(unittest.TestCase):
         value = table_markup({"rows": 2, "cols": 1, "cells": [
             cell(0, 0, "A", header=True), cell(1, 0, "<B>|C")]})
         self.assertEqual(value, "| A |\n| --- |\n| &lt;B&gt;\\|C |")
+
+    def test_cloud_invalid_coordinates_keep_editable_text_for_review(self):
+        blocks = normalized_blocks([{"kind": "text", "text": "Evidence", "bbox": [0.0, 0.0, 1.1, 1.0]}], cloud=True)
+        self.assertEqual(blocks[0]["text"], "Evidence")
+        self.assertIsNone(blocks[0]["bbox"])
+        self.assertTrue(blocks[0]["issue"])
 
     def test_review_keeps_only_target_article_and_sorts_its_front_matter(self):
         body = {"kind": "text", "text": "Body", "bbox": [0.1, 0.5, 0.4, 0.7]}
