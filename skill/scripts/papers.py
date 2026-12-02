@@ -2,26 +2,72 @@
 from contextlib import closing
 from pathlib import Path
 import hashlib
+import re
 import shutil
 import subprocess
+from tempfile import TemporaryDirectory
+import unicodedata
 
+from browser_downloads import require_completed_download
 from citations import author_label, normalized
-from common import digest, identifier, now, public_url, read_json, write_json, write_text, writer_lock
+from common import digest, identifier, now, pdf_digest, public_url, read_json, write_json, write_text, writer_lock
 
 
-def adopt(job, path, record, review, program="pdftotext"):
+def named_pdf(job, source, record, paper_id, sha256):
+    """Publish a readable filename for the same verified PDF bytes."""
+    job = Path(job)
+    folder = job / "论文原件"
+    budget = min(150, 249 - len(str(folder.resolve()).encode("utf-16-le")) // 2)
+
+    def cleaned(value):
+        value = unicodedata.normalize("NFC", str(value))
+        return " ".join(re.sub(r'[<>:"/\\|?*\x00-\x1f\x7f]', " ", value).split()).strip(" .")
+
+    def fit(value, limit):
+        return value.encode("utf-8")[:limit].decode("utf-8", errors="ignore").rstrip(" .")
+
+    title = cleaned(record["title"]) or "论文"
+    if re.fullmatch(r"(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])", title.split(".", 1)[0].rstrip(), re.I):
+        title = "论文 " + title
+    author = fit(cleaned(author_label(record["authors"][0])), 36) or "作者待核"
+    if len(record["authors"]) > 1:
+        author += " 等"
+    year = fit(cleaned(record["year"]), 12) or "年份待核"
+    with writer_lock(folder):
+        for disambiguation in ("", f" ({paper_id})"):
+            suffix = f" - {author} - {year}{disambiguation}.pdf"
+            title_budget = budget - len(suffix.encode("utf-8"))
+            if title_budget < 8:
+                raise ValueError("Use a shorter task folder for the named PDF.")
+            destination = folder / (fit(title, title_budget) + suffix)
+            if destination.is_symlink():
+                continue
+            if not destination.exists():
+                break
+            if destination.is_file() and digest(destination) == sha256:
+                return destination.relative_to(job).as_posix()
+        else:
+            raise ValueError("Another file already occupies both names for this PDF.")
+
+        with TemporaryDirectory(prefix=".pdf-", dir=folder) as temporary:
+            staged = Path(temporary) / "source.pdf"
+            shutil.copyfile(source, staged)
+            if digest(staged) != sha256:
+                raise ValueError("The named PDF differs from the verified original.")
+            staged.rename(destination)
+    return destination.relative_to(job).as_posix()
+
+
+def adopt(job, path, record, review, program="pdftotext", *, download_id=None):
     path = Path(path)
     source = public_url(record["source_url"])
     if not all(record.get(field) for field in ("title", "authors", "year", "version")):
         raise ValueError("A source title, author list, year and version are required.")
     if not isinstance(record["authors"], list):
         raise ValueError("Source authors must be an ordered list.")
-    if path.suffix.lower() != ".pdf":
-        raise ValueError("Use a complete PDF obtained through a permitted route.")
-    with path.open("rb") as stream:
-        if not stream.read(1024).lstrip().startswith(b"%PDF-"):
-            raise ValueError("The file does not have a PDF header.")
-    sha = digest(path)
+    sha = pdf_digest(path)
+    if download_id is not None:
+        require_completed_download(job, download_id, source, sha)
     if review.get("sha256") != sha or not review.get("note"):
         raise ValueError("The reviewer must link the observed article identity to the current PDF hash.")
     matches = ("title_match", "authors_match", "year_match", "version_match", "full_text")
@@ -76,6 +122,12 @@ def adopt(job, path, record, review, program="pdftotext"):
                     "source_url": source, "acquisition": record.get("acquisition", "user-provided"),
                     "sha256": sha, "page_count": len(pages), "pages_with_text": sum(bool(page.strip()) for page in pages),
                     "identity_verified": True, "review": review, "verified_at": now()}
+        if download_id is not None:
+            evidence["named_pdf"] = named_pdf(job, target, record, item, sha)
+        elif (folder / "evidence.json").is_file():
+            existing_name = read_json(folder / "evidence.json").get("named_pdf")
+            if existing_name:
+                evidence["named_pdf"] = existing_name
         write_json(folder / "evidence.json", evidence)
         write_json(folder / "pages.json", [{"page": number, "text": page.strip()} for number, page in enumerate(pages, 1)])
         return evidence

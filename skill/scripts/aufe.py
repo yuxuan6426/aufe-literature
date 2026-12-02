@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+from browser_downloads import browser_download
 from citations import doi, from_crossref, verify
 from common import identifier, public_url, read_json, write_json, write_text, writer_lock
 from formats import catalog, check_style, fetch, render
@@ -119,6 +120,11 @@ def parser():
     item.add_argument("pdf", type=Path)
     item.add_argument("record", type=Path)
     item.add_argument("review", type=Path)
+    item.add_argument("--download-id", help="Match an institutional browser download receipt.")
+    item = sub.add_parser("browser-download")
+    item.add_argument("job", type=Path)
+    item.add_argument("download_id")
+    item.add_argument("observation", type=Path, nargs="?")
     item = sub.add_parser("parse")
     item.add_argument("job", type=Path)
     item.add_argument("paper_id")
@@ -179,7 +185,11 @@ def execute(args):
         case "verify":
             return verify_file(args.job, read_json(args.input))
         case "adopt":
-            return adopt(args.job, args.pdf, read_json(args.record), read_json(args.review))
+            return adopt(args.job, args.pdf, read_json(args.record), read_json(args.review),
+                         download_id=args.download_id)
+        case "browser-download":
+            observation = read_json(args.observation) if args.observation else None
+            return browser_download(args.job, args.download_id, observation)
         case "report":
             return report(args.job, read_json(args.input))
         case "proposal":

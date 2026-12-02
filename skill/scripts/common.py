@@ -44,6 +44,17 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def pdf_digest(path):
+    path = Path(path)
+    if path.suffix.lower() != ".pdf":
+        raise ValueError("Use a complete PDF obtained through a permitted route.")
+    with path.open("rb") as stream:
+        if not stream.read(1024).lstrip().startswith(b"%PDF-"):
+            raise ValueError("The file does not have a PDF header.")
+        stream.seek(0)
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def now():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 

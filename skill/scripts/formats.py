@@ -227,8 +227,15 @@ def render(job, style, records, document=None, use_saved=False, draft=False,
     ) + "\n\n# 参考文献\n\n::: {#refs}\n:::\n"
     if document is not None:
         base = "../" * (3 if output_name else 2)
-        sample = re.sub(r"(\]\()(?=papers/[a-z0-9-]+/source\.pdf#page=\d+\))",
-                        lambda match: match[1] + base, sample)
+
+        def rebase_job_link(match):
+            relative, fragment = match.groups()
+            target = Path(relative)
+            if target.is_absolute() or ".." in target.parts or not (Path(job) / target).is_file():
+                return match[0]
+            return f"]({base}{relative}{fragment or ''})"
+
+        sample = re.sub(r"\]\(([A-Za-z0-9_./-]+)(#[^\s)]+)?\)", rebase_job_link, sample)
         if not re.search(r"(?m)^\s*:::+\s*\{#refs(?:\s|\})", sample):
             if not re.search(r"(?mi)^#{1,6}\s+(?:参考文献|References|Bibliography)\s*$", sample):
                 sample = sample.rstrip() + "\n\n## 参考文献"

@@ -11,6 +11,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skill" / "scripts"))
 
+from browser_downloads import browser_download
 from common import digest, read_json
 from formats import catalog, render
 from papers import adopt, proposal
@@ -35,6 +36,56 @@ class ReadingTests(unittest.TestCase):
         self.review.update(sha256=digest(self.pdf), note="synthetic fixture", visual_identity_note="fixture metadata")
         self.env = self.root / ".env"
         self.env.write_text("VOLC_AGENT_API_KEY=synthetic-offline-key\n", encoding="utf-8")
+
+    def test_browser_download_resumes_same_article_after_confirmed_completion(self):
+        observation = {"browser": "chrome", "title": self.record["title"],
+                       "source_url": self.record["source_url"], "note": "Download submitted"}
+        browser_download(self.root, "article", {**observation, "state": "pending"})
+        browser_download(self.root, "article", {**observation, "state": "blocked", "note": "Browser warning"})
+        with self.assertRaisesRegex(ValueError, "original browser"):
+            adopt(self.root, self.pdf, self.record, self.review, download_id="article")
+
+        partial = self.root / "fixture.pdf.crdownload"
+        shutil.copyfile(self.pdf, partial)
+        completed = {**observation, "state": "completed", "note": "Browser shows the download as finished"}
+        with self.assertRaisesRegex(ValueError, "complete PDF"):
+            browser_download(self.root, "article", {**completed, "file": str(partial)})
+        self.assertEqual(browser_download(self.root, "article")["observations"][-1]["state"], "blocked")
+
+        completed["file"] = str(self.pdf)
+        receipt = browser_download(self.root, "article", completed)
+        self.assertEqual(browser_download(self.root, "article", completed), receipt)
+        self.assertEqual([item["state"] for item in receipt["observations"]], ["pending", "blocked", "completed"])
+        named_folder = self.root / "论文原件"
+        named_folder.mkdir()
+        collision = named_folder / "Research sample - Ada Chen - 2026.pdf"
+        collision.write_bytes(b"existing file")
+        adopted = adopt(self.root, self.pdf, self.record, self.review, download_id="article")
+        named = self.root / adopted["named_pdf"]
+        self.assertIn(adopted["id"], named.name)
+        self.assertEqual(digest(named), self.review["sha256"])
+        self.assertEqual(collision.read_bytes(), b"existing file")
+        self.assertEqual(adopt(self.root, self.pdf, self.record, self.review, download_id="article")["named_pdf"],
+                         adopted["named_pdf"])
+        self.assertEqual(adopt(self.root, self.pdf, self.record, self.review)["named_pdf"], adopted["named_pdf"])
+        self.assertEqual(digest(self.root / "papers" / adopted["id"] / "source.pdf"), self.review["sha256"])
+
+        with self.pdf.open("ab") as changed:
+            changed.write(b"\n% different file")
+        with self.assertRaisesRegex(ValueError, "differs from the completed browser receipt"):
+            adopt(self.root, self.pdf, self.record, self.review, download_id="article")
+
+    def test_browser_pdf_filename_handles_reserved_names_punctuation_and_long_titles(self):
+        record = {**self.record, "title": 'CON.txt: 乡村/电商? ' + "检索" * 100,
+                  "authors": ["甲/乙", "丙"]}
+        browser_download(self.root, "article", {**record, "browser": "edge", "state": "completed",
+                         "note": "Finished", "file": str(self.pdf)})
+        adopted = adopt(self.root, self.pdf, record, self.review, download_id="article")
+        name = Path(adopted["named_pdf"]).name
+        self.assertTrue(name.startswith("论文 CON.txt 乡村 电商"))
+        self.assertTrue(name.endswith(" - 甲 乙 等 - 2026.pdf"))
+        self.assertLessEqual(len(name.encode("utf-8")), 150)
+        self.assertEqual(digest(self.root / adopted["named_pdf"]), self.review["sha256"])
 
     def test_cloud_package_uses_local_figures_and_editable_math_table(self):
         block = {"bbox": [0.1, 0.1, 0.7, 0.6]}
@@ -105,11 +156,14 @@ class ReadingTests(unittest.TestCase):
             {"paper_id": paper["id"], "page": 1, "finding": "Finding", "citekey": "chen"}]})
         record = {"status": "verified", "corrected": {**self.record, "id": "chen",
                   "venue": "Research Review", "pages": "1-2", "type": "article-journal", "language": "en"}}
+        (self.root / "searches.json").write_text("[]", encoding="utf-8")
         document = Path(result["proposal"]).read_text(encoding="utf-8")
+        document += "\n[Search record](searches.json)\n"
         output = Path(render(self.root, catalog()["gb7714-2025-numeric"], [record], document, check=False)["markdown"])
         link = f"../../papers/{paper['id']}/source.pdf"
         rendered = output.read_text(encoding="utf-8")
         self.assertIn(f"({link}#page=1)", rendered)
+        self.assertIn("[Search record](../../searches.json)", rendered)
         self.assertIn("## 参考文献", rendered)
         self.assertTrue((output.parent / link).is_file())
 
