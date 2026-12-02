@@ -27,6 +27,12 @@ pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --provider volc-agent-plan --all
 
 本地功能可以先使用。完整首测同时检查安财与 Agent Plan。出版物 PDF 与真实回执保存在个人任务目录。
 
+## Chrome 的安财代理下载设置
+
+安财馆藏通过 HTTP 代理下载时，Chrome 可能要求额外确认。如果确认使用这条校园线路，可在连接 Codex 的同一个 Chrome 配置文件中进入 `chrome://settings/content/insecureContent`，在「允许显示不安全内容」下[添加一条安财代理通配符](../skill/references/databases.md#chrome-的校园-http-下载例外)。这项设置可以从同一页面撤回。
+
+设置完成后，由 Skill 用 Chrome 连接器在 WebVPN 的馆藏题录页点击一次下载，并核对新保存的 PDF。以 [真实馆藏复测记录](VALIDATION.md#通配符覆盖与重启后复测) 判断当前可用范围。
+
 ## 恢复与重试
 
 - 广告或弹窗拦截影响馆藏操作时，Skill 说明本站的具体调整，并在用户确认后代办和复验。浏览器下载警告和断点恢复按 [馆藏下载状态](../skill/references/databases.md#下载状态与续跑) 操作。

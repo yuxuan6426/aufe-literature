@@ -23,3 +23,11 @@ Chrome 经安财 WebVPN 打开 SpringerLink，页面显示安财机构授权，�
 2026-12-01 晚，使用已登录的安财 WebVPN，通过 Chrome 连接器打开 SpringerLink 的期刊论文 `10.1007/s11540-023-09614-y`。页面显示安财机构授权，`Download PDF` 指向同一校园代理的 HTTP 地址。连接器成功点击下载按钮，等待 18 秒后仍未收到下载事件。本机出现一份 `.crdownload` 临时文件，次日复核时它仍在，目标 PDF 尚未落盘。此样本的直接下载验收未通过。
 
 本次点击全程使用 Chrome 浏览器连接器。文件状态在本机单独核对。此前同一代理的下载曾显示浏览器的「已阻止不安全的下载」。本次连接器可见范围内没有观察到该提示，因此只记录点击、事件等待和落盘结果。该代理此前的 HTTPS 测试返回 `ERR_SSL_PROTOCOL_ERROR`，尚无经过验证的直下路径。
+
+### 通配符覆盖与重启后复测
+
+安财 WebVPN 目录共核对 136 个条目，131 项对应 129 个不同的校园 HTTP 代理地址。地址均以 `.vpn2.aufe.edu.cn` 结尾并使用端口 8118，一条 `http://[*.]vpn2.aufe.edu.cn:8118` 规则即可匹配这批地址。此处记录代理入口覆盖范围。 [Chromium 配置格式](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/components/content_settings/core/common/content_settings_pattern.h)
+
+在本机隔离的 Chrome 158 配置中，用相同端口上的合成 HTTP PDF 做对照。添加同结构的通配符后，匹配的子域一次点击即保存完整 PDF，SHA-256 与原件一致。相同设置下，规则范围外的站点仍只生成 `.crdownload` 文件。对照使用临时配置和本机测试源。
+
+2026-12-02，用户重开 Chrome 后，通过同一 WebVPN 目录恢复 SpringerLink 的安财机构授权。Chrome 连接器在同一篇论文 `10.1007/s11540-023-09614-y` 的题录页点击一次 `Download PDF`。20 秒内未收到下载完成事件，在两处已知下载目录均未发现本次新生成的 PDF 或临时下载文件。连接器无法读回 Chrome 的站点设置，所以本次只确认了点击与落盘结果，真实样本仍待完成验收。

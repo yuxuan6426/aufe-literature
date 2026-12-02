@@ -18,6 +18,18 @@
 
 Chrome 安全浏览、Edge SmartScreen 与 HTTPS 证书检查继续生效。学校账号提供馆藏访问权限，下载的传输安全仍取决于实际连接。浏览器报「已阻止不安全的下载」时进入 [下载状态与续跑](#下载状态与续跑)。
 
+## Chrome 的校园 HTTP 下载例外
+
+对发起下载的页面位于安财 HTTP 代理的情形，Chrome 支持一条带协议和端口的子域通配符。由用户在连接 Codex 的同一个 Chrome 配置文件中打开 `chrome://settings/content/insecureContent`，在「允许显示不安全内容」下点击「添加」，粘贴以下一条规则。 [Chromium 配置格式](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/components/content_settings/core/common/content_settings_pattern.h) · [Chrome 下载例外说明](https://security.googleblog.com/2020/02/protecting-users-from-insecure_6.html)
+
+```text
+http://[*.]vpn2.aufe.edu.cn:8118
+```
+
+规则匹配 `vpn2.aufe.edu.cn` 及其子域的 HTTP 8118 端口，包括同一范围内使用该端口的其他服务。HTTP 仍以明文传输。删除这条例外即可恢复默认站点设置。机构鉴权、浏览器安全判定和文件完整性按实际结果核验。
+
+用户设置后，Skill 从馆藏目录恢复机构会话，核对发起下载页面的协议、域名和端口，再点击一次论文下载。只有本机出现与题录匹配的完整新 PDF，才记录下载完成。若浏览器确认下载已拦截，按 `blocked` 保存断点。仅有事件超时或文件未落盘时，保留 `pending` 并记录可见证据。
+
 ## 浏览器会话恢复
 
 用户报告安财 WebVPN 闲置约 5 分钟会掉线。每批开始前确认门户会话仍可用。以页面是否回到学校登录界面或提示会话过期为准。
@@ -43,7 +55,7 @@ Chrome 安全浏览、Edge SmartScreen 与 HTTPS 证书检查继续生效。学�
 
 根据论文的 DOI 或稳定题录地址生成由小写字母、数字和连字符组成的 `download_id`。浏览器接到下载请求后记录 `pending`，遇到安全拦截追加 `blocked`。重新进入任务，先用 `browser-download JOB ID` 读取原条目并查看 Chrome 或 Edge 的下载记录。即使 WebVPN 已过期，已经完成并核实身份的本地文件仍可继续收录。仅存在 `.crdownload`、网页或尚未核对的旧同名文件时，保持原下载状态。用 [任务接口](inputs.md#浏览器下载回执) 记录完成路径和 SHA-256，核对当前题录与原 PDF 后收录。
 
-SpringerLink 本机样例已显示安财机构授权，校园代理提供的文章与下载链接经 HTTP，而 Chrome 显示「已阻止不安全的下载」。该情况记录在下载环节。持续减少此类交接，需要学校为该馆藏提供兼容的 HTTPS 下载链，保留正常的机构鉴权。把馆藏名、无会话参数的文章标识和警告文字提供给校方即可复现。
+SpringerLink 既有样例曾显示安财机构授权及「已阻止不安全的下载」。在 Chrome 上可核查 [校园 HTTP 下载例外](#chrome-的校园-http-下载例外) 是否适用。若联系校方核查 HTTPS 下载链，提供馆藏名、无会话参数的文章标识和实际警告文字。
 
 ## 数据库检查
 
