@@ -1,0 +1,608 @@
+{
+  "verified_at": "2026-12-02",
+  "page_numbering": "PDF file page, starting at 1",
+  "publications": [
+    {
+      "id": "winclip",
+      "record": {
+        "title": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation",
+        "authors": [
+          {
+            "given": "Jongheon",
+            "family": "Jeong"
+          },
+          {
+            "given": "Yang",
+            "family": "Zou"
+          },
+          {
+            "given": "Taewan",
+            "family": "Kim"
+          },
+          {
+            "given": "Dongqing",
+            "family": "Zhang"
+          },
+          {
+            "given": "Avinash",
+            "family": "Ravichandran"
+          },
+          {
+            "given": "Onkar",
+            "family": "Dabeer"
+          }
+        ],
+        "year": 2023,
+        "version": "accepted",
+        "source_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Jeong_WinCLIP_Zero-Few-Shot_Anomaly_Classification_and_Segmentation_CVPR_2023_paper.html",
+        "doi": "10.1109/cvpr52729.2023.01878"
+      },
+      "pdf_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Jeong_WinCLIP_Zero-Few-Shot_Anomaly_Classification_and_Segmentation_CVPR_2023_paper.pdf",
+      "pdf_page_count": 11,
+      "sha256": "f94753b3df24318aadd7b189e15ec28a27c21977cd3de463ab4c752fd08d9511",
+      "citation": {
+        "status": "verified",
+        "corrected": {
+          "title": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation",
+          "authors": [
+            {
+              "given": "Jongheon",
+              "family": "Jeong"
+            },
+            {
+              "given": "Yang",
+              "family": "Zou"
+            },
+            {
+              "given": "Taewan",
+              "family": "Kim"
+            },
+            {
+              "given": "Dongqing",
+              "family": "Zhang"
+            },
+            {
+              "given": "Avinash",
+              "family": "Ravichandran"
+            },
+            {
+              "given": "Onkar",
+              "family": "Dabeer"
+            }
+          ],
+          "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "year": 2023,
+          "pages": "19606-19616",
+          "doi": "10.1109/cvpr52729.2023.01878",
+          "version": "issue",
+          "id": "winclip",
+          "type": "paper-conference",
+          "language": "en",
+          "publisher": "IEEE",
+          "publisher_place": "Vancouver, BC, Canada",
+          "accessed": "2026-12-02",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Jeong_WinCLIP_Zero-Few-Shot_Anomaly_Classification_and_Segmentation_CVPR_2023_paper.html"
+        }
+      },
+      "cited_pdf_pages": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "anomalydino",
+      "record": {
+        "title": "AnomalyDINO: Boosting Patch-Based Few-Shot Anomaly Detection with DINOv2",
+        "authors": [
+          {
+            "given": "Simon",
+            "family": "Damm"
+          },
+          {
+            "given": "Mike",
+            "family": "Laszkiewicz"
+          },
+          {
+            "given": "Johannes",
+            "family": "Lederer"
+          },
+          {
+            "given": "Asja",
+            "family": "Fischer"
+          }
+        ],
+        "year": 2025,
+        "version": "accepted",
+        "source_url": "https://openaccess.thecvf.com/content/WACV2025/html/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.html",
+        "doi": "10.1109/wacv61041.2025.00136"
+      },
+      "pdf_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf",
+      "pdf_page_count": 11,
+      "sha256": "ff46a3cfa5cdc3bb684ac37d72fe546f3c6edd7b02f3dcfe12de30a5b7d89977",
+      "citation": {
+        "status": "verified",
+        "corrected": {
+          "title": "AnomalyDINO: Boosting Patch-Based Few-Shot Anomaly Detection with DINOv2",
+          "authors": [
+            {
+              "given": "Simon",
+              "family": "Damm"
+            },
+            {
+              "given": "Mike",
+              "family": "Laszkiewicz"
+            },
+            {
+              "given": "Johannes",
+              "family": "Lederer"
+            },
+            {
+              "given": "Asja",
+              "family": "Fischer"
+            }
+          ],
+          "venue": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+          "year": 2025,
+          "pages": "1319-1329",
+          "doi": "10.1109/wacv61041.2025.00136",
+          "version": "issue",
+          "id": "anomalydino",
+          "type": "paper-conference",
+          "language": "en",
+          "publisher": "IEEE",
+          "publisher_place": "Tucson, AZ, USA",
+          "accessed": "2026-12-02",
+          "url": "https://openaccess.thecvf.com/content/WACV2025/html/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.html"
+        }
+      },
+      "cited_pdf_pages": [
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "subspacead",
+      "record": {
+        "title": "SubspaceAD: Training-Free Few-Shot Anomaly Detection via Subspace Modeling",
+        "authors": [
+          {
+            "given": "Camile",
+            "family": "Lendering"
+          },
+          {
+            "given": "Erkut",
+            "family": "Akdag"
+          },
+          {
+            "given": "Egor",
+            "family": "Bondarev"
+          }
+        ],
+        "year": 2026,
+        "version": "accepted",
+        "source_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.html"
+      },
+      "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf",
+      "pdf_page_count": 10,
+      "sha256": "416aa9a5911ac8f453b00149d76de14f6c1160d792b337a44b6126497bee9690",
+      "citation": {
+        "status": "incorrect_fields",
+        "corrected": {
+          "title": "SubspaceAD: Training-Free Few-Shot Anomaly Detection via Subspace Modeling",
+          "authors": [
+            {
+              "given": "Camile",
+              "family": "Lendering"
+            },
+            {
+              "given": "Erkut",
+              "family": "Akdag"
+            },
+            {
+              "given": "Egor",
+              "family": "Bondarev"
+            }
+          ],
+          "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "year": 2026,
+          "pages": "28557-28566",
+          "version": "issue",
+          "id": "subspacead",
+          "type": "paper-conference",
+          "language": "en",
+          "publisher": "IEEE",
+          "accessed": "2026-12-02",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.html"
+        }
+      },
+      "cited_pdf_pages": [
+        1,
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "fastref",
+      "record": {
+        "title": "FastRef: Fast Prototype Refinement for Few-shot Industrial Anomaly Detection",
+        "authors": [
+          {
+            "given": "Yufei",
+            "family": "Li"
+          },
+          {
+            "given": "Long",
+            "family": "Tian"
+          },
+          {
+            "given": "Yuyang",
+            "family": "Dai"
+          },
+          {
+            "given": "Wenchao",
+            "family": "Chen"
+          },
+          {
+            "given": "Liang",
+            "family": "Bao"
+          },
+          {
+            "given": "Xiyang",
+            "family": "Liu"
+          }
+        ],
+        "year": 2026,
+        "version": "accepted",
+        "source_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_FastRef_Fast_Prototype_Refinement_for_Few-shot_Industrial_Anomaly_Detection_CVPR_2026_paper.html"
+      },
+      "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_FastRef_Fast_Prototype_Refinement_for_Few-shot_Industrial_Anomaly_Detection_CVPR_2026_paper.pdf",
+      "pdf_page_count": 10,
+      "sha256": "fe8236e81b752223da635da61aeb16b44e1a5e160174f6fee2d10597a5dda394",
+      "citation": {
+        "status": "verified",
+        "corrected": {
+          "title": "FastRef: Fast Prototype Refinement for Few-shot Industrial Anomaly Detection",
+          "authors": [
+            {
+              "given": "Yufei",
+              "family": "Li"
+            },
+            {
+              "given": "Long",
+              "family": "Tian"
+            },
+            {
+              "given": "Yuyang",
+              "family": "Dai"
+            },
+            {
+              "given": "Wenchao",
+              "family": "Chen"
+            },
+            {
+              "given": "Liang",
+              "family": "Bao"
+            },
+            {
+              "given": "Xiyang",
+              "family": "Liu"
+            }
+          ],
+          "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "year": 2026,
+          "pages": "43040-43049",
+          "version": "issue",
+          "id": "fastref",
+          "type": "paper-conference",
+          "language": "en",
+          "publisher": "IEEE",
+          "accessed": "2026-12-02",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_FastRef_Fast_Prototype_Refinement_for_Few-shot_Industrial_Anomaly_Detection_CVPR_2026_paper.html"
+        }
+      },
+      "cited_pdf_pages": [
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "localsubspacead",
+      "record": {
+        "title": "One Subspace Is Not Enough: LocalSubspaceAD for Training-Free Few-Shot Anomaly Detection",
+        "authors": [
+          {
+            "given": "Daniel",
+            "family": "Pröll"
+          },
+          {
+            "given": "Sebastian",
+            "family": "Hegenbart"
+          }
+        ],
+        "year": 2026,
+        "version": "preprint",
+        "source_url": "https://arxiv.org/abs/2611.32424v1",
+        "doi": "10.48550/arXiv.2611.32424"
+      },
+      "pdf_url": "https://arxiv.org/pdf/2611.32424v1",
+      "pdf_page_count": 24,
+      "sha256": "dd787128a30f0dc0511fe92c4b5f9a0ba9649498d1da12f5bf64a957711a031c",
+      "citation": {
+        "status": "verified",
+        "corrected": {
+          "title": "One Subspace Is Not Enough: LocalSubspaceAD for Training-Free Few-Shot Anomaly Detection",
+          "authors": [
+            {
+              "given": "Daniel",
+              "family": "Pröll"
+            },
+            {
+              "given": "Sebastian",
+              "family": "Hegenbart"
+            }
+          ],
+          "venue": "arXiv",
+          "year": 2026,
+          "doi": "10.48550/arxiv.2611.32424",
+          "version": "preprint",
+          "id": "localsubspacead",
+          "type": "manuscript",
+          "language": "en",
+          "publisher": "arXiv",
+          "accessed": "2026-12-02",
+          "url": "https://arxiv.org/abs/2611.32424v1",
+          "issued_date": "2026-11-24"
+        }
+      },
+      "cited_pdf_pages": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "freqprompt",
+      "record": {
+        "title": "FreqPrompt-AD: Frequency-guided local semantic prompting for zero-shot industrial anomaly detection and segmentation",
+        "authors": [
+          {
+            "given": "Siqi",
+            "family": "Qiao"
+          },
+          {
+            "given": "Chang",
+            "family": "Liu"
+          }
+        ],
+        "year": 2026,
+        "version": "issue",
+        "source_url": "https://link.springer.com/article/10.1007/s44443-026-01084-9",
+        "doi": "10.1007/s44443-026-01084-9"
+      },
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/s44443-026-01084-9.pdf",
+      "pdf_page_count": 22,
+      "sha256": "e17e3998fe5e0f45cb4318bc1682d881961dafe49d4e3f0ff3b3eb4221c14fa2",
+      "citation": {
+        "status": "verified",
+        "corrected": {
+          "title": "FreqPrompt-AD: Frequency-guided local semantic prompting for zero-shot industrial anomaly detection and segmentation",
+          "authors": [
+            {
+              "given": "Siqi",
+              "family": "Qiao"
+            },
+            {
+              "given": "Chang",
+              "family": "Liu"
+            }
+          ],
+          "venue": "Journal of King Saud University Computer and Information Sciences",
+          "year": 2026,
+          "volume": "38",
+          "issue": "7",
+          "article_number": "696",
+          "doi": "10.1007/s44443-026-01084-9",
+          "version": "issue",
+          "id": "freqprompt",
+          "type": "article-journal",
+          "language": "en",
+          "accessed": "2026-12-02",
+          "url": "https://link.springer.com/article/10.1007/s44443-026-01084-9",
+          "carrier": "online",
+          "issued_date": "2026-08-19"
+        }
+      },
+      "cited_pdf_pages": [
+        11
+      ]
+    },
+    {
+      "id": "dtfs",
+      "record": {
+        "title": "Unsupervised Industrial Anomaly Detection and Localization via Anomaly Score Fusion of Dual-Layer DINOv3 Features",
+        "authors": [
+          {
+            "given": "Bin",
+            "family": "Liang"
+          },
+          {
+            "given": "Wei",
+            "family": "Liang"
+          },
+          {
+            "given": "Haihua",
+            "family": "Liang"
+          },
+          {
+            "given": "Qingfeng",
+            "family": "Jiang"
+          },
+          {
+            "given": "Tao",
+            "family": "Zhang"
+          }
+        ],
+        "year": 2026,
+        "version": "issue",
+        "source_url": "https://www.mdpi.com/2079-9292/15/21/5060",
+        "doi": "10.3390/electronics15215060"
+      },
+      "pdf_url": "https://www.mdpi.com/2079-9292/15/21/5060/pdf",
+      "pdf_page_count": 20,
+      "sha256": "ca7d057c345d3dcd13b65792b91659cde5b666235079acc821bcabbfd4a2615c",
+      "citation": {
+        "status": "verified",
+        "corrected": {
+          "title": "Unsupervised Industrial Anomaly Detection and Localization via Anomaly Score Fusion of Dual-Layer DINOv3 Features",
+          "authors": [
+            {
+              "given": "Bin",
+              "family": "Liang"
+            },
+            {
+              "given": "Wei",
+              "family": "Liang"
+            },
+            {
+              "given": "Haihua",
+              "family": "Liang"
+            },
+            {
+              "given": "Qingfeng",
+              "family": "Jiang"
+            },
+            {
+              "given": "Tao",
+              "family": "Zhang"
+            }
+          ],
+          "venue": "Electronics",
+          "year": 2026,
+          "volume": "15",
+          "issue": "21",
+          "article_number": "5060",
+          "doi": "10.3390/electronics15215060",
+          "version": "issue",
+          "id": "dtfs",
+          "type": "article-journal",
+          "language": "en",
+          "accessed": "2026-12-02",
+          "url": "https://www.mdpi.com/2079-9292/15/21/5060",
+          "carrier": "online",
+          "issued_date": "2026-11-01"
+        }
+      },
+      "cited_pdf_pages": [
+        5,
+        13
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "database": "CVF Open Access",
+      "query": "few-shot industrial anomaly detection; SubspaceAD; FastRef; 引文回溯 AnomalyDINO 和 WinCLIP",
+      "scope": "2025–2026 主会和 2023 奠基对照。数量为打开核验的题录数。",
+      "observed_at": "2026-12-02T11:55:47+08:00",
+      "result_count": 4,
+      "results": [
+        {
+          "title": "SubspaceAD: Training-Free Few-Shot Anomaly Detection via Subspace Modeling",
+          "source_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.html"
+        },
+        {
+          "title": "FastRef: Fast Prototype Refinement for Few-shot Industrial Anomaly Detection",
+          "source_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_FastRef_Fast_Prototype_Refinement_for_Few-shot_Industrial_Anomaly_Detection_CVPR_2026_paper.html"
+        },
+        {
+          "title": "AnomalyDINO: Boosting Patch-Based Few-Shot Anomaly Detection with DINOv2",
+          "source_url": "https://openaccess.thecvf.com/content/WACV2025/html/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.html"
+        },
+        {
+          "title": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation",
+          "source_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Jeong_WinCLIP_Zero-Few-Shot_Anomaly_Classification_and_Segmentation_CVPR_2023_paper.html"
+        }
+      ]
+    },
+    {
+      "database": "arXiv",
+      "query": "SubspaceAD; FastRef; LocalSubspaceAD",
+      "scope": "检索对应版本和近续研究。SubspaceAD 与 FastRef 的预印本合并入会议条目。数量为核验的三条重点题录。",
+      "observed_at": "2026-12-02T11:56:50+08:00",
+      "result_count": 3,
+      "results": [
+        {
+          "title": "One Subspace Is Not Enough: LocalSubspaceAD for Training-Free Few-Shot Anomaly Detection",
+          "source_url": "https://arxiv.org/abs/2611.32424v1"
+        }
+      ]
+    },
+    {
+      "database": "Crossref",
+      "query": "few-shot industrial anomaly detection; DOI 核对 WinCLIP / AnomalyDINO / FreqPrompt-AD / DT-FS",
+      "scope": "主题查询返回前 8 条作为筛选线索，另对四个确定 DOI 查注册元数据。数量为本次保留的主题候选和已命中 DOI 数。",
+      "observed_at": "2026-12-02T12:02:02+08:00",
+      "result_count": 12,
+      "results": [
+        {
+          "title": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation",
+          "source_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Jeong_WinCLIP_Zero-Few-Shot_Anomaly_Classification_and_Segmentation_CVPR_2023_paper.html"
+        },
+        {
+          "title": "AnomalyDINO: Boosting Patch-Based Few-Shot Anomaly Detection with DINOv2",
+          "source_url": "https://openaccess.thecvf.com/content/WACV2025/html/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.html"
+        },
+        {
+          "title": "FreqPrompt-AD: Frequency-guided local semantic prompting for zero-shot industrial anomaly detection and segmentation",
+          "source_url": "https://link.springer.com/article/10.1007/s44443-026-01084-9"
+        },
+        {
+          "title": "Unsupervised Industrial Anomaly Detection and Localization via Anomaly Score Fusion of Dual-Layer DINOv3 Features",
+          "source_url": "https://www.mdpi.com/2079-9292/15/21/5060"
+        }
+      ]
+    },
+    {
+      "database": "DataCite",
+      "query": "10.48550/arXiv.2611.32424",
+      "scope": "校验预印本 DOI 注册可检索状态。",
+      "observed_at": "2026-12-02T12:05:25+08:00",
+      "result_count": 1,
+      "results": [
+        {
+          "title": "One Subspace Is Not Enough: LocalSubspaceAD for Training-Free Few-Shot Anomaly Detection",
+          "source_url": "https://arxiv.org/abs/2611.32424v1"
+        }
+      ]
+    },
+    {
+      "database": "SpringerLink（安财 WebVPN，Edge）",
+      "query": "10.1007/s44443-026-01084-9",
+      "scope": "校方馆藏入口 DOI 交互检索及开放全文。",
+      "observed_at": "2026-12-02T11:58:40+08:00",
+      "result_count": 1,
+      "results": [
+        {
+          "title": "FreqPrompt-AD: Frequency-guided local semantic prompting for zero-shot industrial anomaly detection and segmentation",
+          "source_url": "https://link.springer.com/article/10.1007/s44443-026-01084-9"
+        }
+      ]
+    },
+    {
+      "database": "MDPI Electronics",
+      "query": "10.3390/electronics15215060",
+      "scope": "核对期刊开放许可与冻结特征边界研究，取出版社文件服务器原件。",
+      "observed_at": "2026-12-02T12:03:55+08:00",
+      "result_count": 1,
+      "results": [
+        {
+          "title": "Unsupervised Industrial Anomaly Detection and Localization via Anomaly Score Fusion of Dual-Layer DINOv3 Features",
+          "source_url": "https://www.mdpi.com/2079-9292/15/21/5060"
+        }
+      ]
+    }
+  ]
+}
