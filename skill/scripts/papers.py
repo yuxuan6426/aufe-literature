@@ -1,4 +1,4 @@
-"""Adopt a user-authorized PDF and attach page-level reading evidence."""
+"""Adopt a user-authorized PDF, maintain intake manifests, and attach page-level reading evidence."""
 from contextlib import closing
 from pathlib import Path
 import hashlib
@@ -7,48 +7,56 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import unicodedata
+from urllib.parse import urlsplit
 
 from browser_downloads import require_completed_download
 from citations import author_label, normalized
 from common import digest, identifier, now, pdf_digest, public_url, read_json, write_json, write_text, writer_lock
 
 
+def cleaned_token(value):
+    value = unicodedata.normalize("NFC", str(value or ""))
+    return " ".join(re.sub(r'[<>:"/\\|?*\x00-\x1f\x7f]', " ", value).split()).strip(" .")
+
+
+def fit_utf8(value, limit):
+    return value.encode("utf-8")[:limit].decode("utf-8", errors="ignore").rstrip(" .")
+
+
+def source_label(record, source_url):
+    for field in ("database", "source", "venue", "acquisition"):
+        label = cleaned_token(record.get(field))
+        if label and label != "user-provided":
+            return fit_utf8(label, 28)
+    host = (urlsplit(source_url).hostname or "").removeprefix("www.")
+    return fit_utf8(cleaned_token(host), 28) or "本地来源"
+
+
 def named_pdf(job, source, record, paper_id, sha256):
-    """Publish a readable filename for the same verified PDF bytes."""
+    """Publish a unified filename (source - year - title - paper_id) for the verified PDF bytes."""
     job = Path(job)
     folder = job / "论文原件"
     budget = min(150, 249 - len(str(folder.resolve()).encode("utf-16-le")) // 2)
 
-    def cleaned(value):
-        value = unicodedata.normalize("NFC", str(value))
-        return " ".join(re.sub(r'[<>:"/\\|?*\x00-\x1f\x7f]', " ", value).split()).strip(" .")
-
-    def fit(value, limit):
-        return value.encode("utf-8")[:limit].decode("utf-8", errors="ignore").rstrip(" .")
-
-    title = cleaned(record["title"]) or "论文"
+    origin = source_label(record, record["source_url"])
+    year = fit_utf8(cleaned_token(record["year"]), 12) or "年份待核"
+    title = cleaned_token(record["title"]) or "论文"
     if re.fullmatch(r"(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])", title.split(".", 1)[0].rstrip(), re.I):
         title = "论文 " + title
-    author = fit(cleaned(author_label(record["authors"][0])), 36) or "作者待核"
-    if len(record["authors"]) > 1:
-        author += " 等"
-    year = fit(cleaned(record["year"]), 12) or "年份待核"
+    prefix = f"{origin} - {year} - "
+    suffix = f" - {paper_id}.pdf"
+    title_budget = budget - len((prefix + suffix).encode("utf-8"))
+    if title_budget < 8:
+        raise ValueError("Use a shorter task folder for the named PDF.")
+    filename = f"{prefix}{fit_utf8(title, title_budget)}{suffix}"
     with writer_lock(folder):
-        for disambiguation in ("", f" ({paper_id})"):
-            suffix = f" - {author} - {year}{disambiguation}.pdf"
-            title_budget = budget - len(suffix.encode("utf-8"))
-            if title_budget < 8:
-                raise ValueError("Use a shorter task folder for the named PDF.")
-            destination = folder / (fit(title, title_budget) + suffix)
-            if destination.is_symlink():
-                continue
-            if not destination.exists():
-                break
+        destination = folder / filename
+        if destination.is_symlink():
+            raise ValueError("Refusing to write named PDF through a symbolic link.")
+        if destination.exists():
             if destination.is_file() and digest(destination) == sha256:
                 return destination.relative_to(job).as_posix()
-        else:
-            raise ValueError("Another file already occupies both names for this PDF.")
-
+            raise ValueError("Another file already occupies the unified PDF name.")
         with TemporaryDirectory(prefix=".pdf-", dir=folder) as temporary:
             staged = Path(temporary) / "source.pdf"
             shutil.copyfile(source, staged)
@@ -58,7 +66,57 @@ def named_pdf(job, source, record, paper_id, sha256):
     return destination.relative_to(job).as_posix()
 
 
-def adopt(job, path, record, review, program="pdftotext", *, download_id=None):
+def write_manifest(job):
+    job = Path(job)
+    registry_path = job / "papers.json"
+    entries = []
+    for evidence_file in sorted((job / "papers").glob("*/evidence.json")):
+        item = read_json(evidence_file)
+        entries.append({
+            "id": item["id"],
+            "title": item["title"],
+            "authors": item["authors"],
+            "year": item["year"],
+            "source": item.get("source") or source_label(item, item["source_url"]),
+            "source_url": item["source_url"],
+            "doi": item.get("doi"),
+            "acquisition": item.get("acquisition"),
+            "original_filename": item.get("original_filename"),
+            "downloaded_at": item.get("downloaded_at"),
+            "verified_at": item["verified_at"],
+            "named_pdf": item.get("named_pdf"),
+            "source_pdf": f"papers/{item['id']}/source.pdf" if not item.get("originals_purged_at") else None,
+            "sha256": item["sha256"],
+            "page_count": item["page_count"],
+            "keep_original": item.get("keep_original", True),
+            "originals_purged_at": item.get("originals_purged_at"),
+        })
+    write_json(registry_path, entries)
+    lines = [
+        "# 已收录论文登记与下载清单",
+        "",
+        "| 论文 ID | 来源 | 年份 | 题名 | 重命名原件 | 原件状态 |",
+        "|---|---|---|---|---|---|",
+    ]
+
+    def cell(value):
+        return " ".join(str(value or "—").split()).replace("|", r"\|")
+
+    for row in entries:
+        status = f"已清理（{row['originals_purged_at']}）" if row.get("originals_purged_at") else (
+            "完成后待清理" if row.get("keep_original") is False else "保留原件"
+        )
+        named = f"[{Path(row['named_pdf']).name}](<{row['named_pdf']}>)" if row.get("named_pdf") and not row.get("originals_purged_at") else cell(row.get("named_pdf"))
+        lines.append(
+            f"| `{row['id']}` | {cell(row['source'])} | {cell(row['year'])} | "
+            f"[{cell(row['title'])}](<{row['source_url']}>) | {named} | {status} |"
+        )
+    write_text(job / "paper-manifest.md", "\n".join(lines) + "\n")
+    return entries
+
+
+def adopt(job, path, record, review, program="pdftotext", *, download_id=None, keep_original=None):
+    job = Path(job)
     path = Path(path)
     source = public_url(record["source_url"])
     if not all(record.get(field) for field in ("title", "authors", "year", "version")):
@@ -66,8 +124,15 @@ def adopt(job, path, record, review, program="pdftotext", *, download_id=None):
     if not isinstance(record["authors"], list):
         raise ValueError("Source authors must be an ordered list.")
     sha = pdf_digest(path)
+    download_meta = None
     if download_id is not None:
-        require_completed_download(job, download_id, source, sha)
+        receipt, completed = require_completed_download(job, download_id, source, sha)
+        download_meta = {
+            "download_id": receipt["id"],
+            "browser": receipt["browser"],
+            "downloaded_at": completed["observed_at"],
+            "original_filename": Path(completed["file"]).name,
+        }
     if review.get("sha256") != sha or not review.get("note"):
         raise ValueError("The reviewer must link the observed article identity to the current PDF hash.")
     matches = ("title_match", "authors_match", "year_match", "version_match", "full_text")
@@ -91,6 +156,7 @@ def adopt(job, path, record, review, program="pdftotext", *, download_id=None):
         raise ValueError("No pages were extracted.")
     first = normalized(" ".join(pages[:2]))
     title_match = normalized(record["title"]) in first
+
     def forms(author):
         usual = normalized(author_label(author))
         if isinstance(author, str) or author.get("literal"):
@@ -103,8 +169,10 @@ def adopt(job, path, record, review, program="pdftotext", *, download_id=None):
         raise ValueError("Text extraction could not corroborate the PDF title or authors. Record page-level visual evidence.")
     identity = str(record.get("doi") or [record["title"], record["authors"], record["year"]]) + "|" + record["version"]
     item = "p-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:14]
-    folder = Path(job) / "papers" / item
+    folder = job / "papers" / item
+    origin = source_label(record, source)
     with writer_lock(folder):
+        prior = read_json(folder / "evidence.json") if (folder / "evidence.json").is_file() else {}
         target = folder / "source.pdf"
         if target.exists() and digest(target) != sha:
             raise ValueError("This article version already has a different PDF.")
@@ -117,20 +185,87 @@ def adopt(job, path, record, review, program="pdftotext", *, download_id=None):
                 stage.replace(target)
             finally:
                 stage.unlink(missing_ok=True)
-        evidence = {"id": item, "title": record["title"], "authors": record["authors"],
-                    "year": record["year"], "doi": record.get("doi"), "version": record["version"],
-                    "source_url": source, "acquisition": record.get("acquisition", "user-provided"),
-                    "sha256": sha, "page_count": len(pages), "pages_with_text": sum(bool(page.strip()) for page in pages),
-                    "identity_verified": True, "review": review, "verified_at": now()}
-        if download_id is not None:
-            evidence["named_pdf"] = named_pdf(job, target, record, item, sha)
-        elif (folder / "evidence.json").is_file():
-            existing_name = read_json(folder / "evidence.json").get("named_pdf")
-            if existing_name:
-                evidence["named_pdf"] = existing_name
+        resolved_keep = prior.get("keep_original", True) if keep_original is None else bool(keep_original)
+        named_rel = named_pdf(job, target, {**record, "source_url": source}, item, sha)
+        evidence = {
+            "id": item,
+            "title": record["title"],
+            "authors": record["authors"],
+            "year": record["year"],
+            "doi": record.get("doi"),
+            "version": record["version"],
+            "source": origin,
+            "database": record.get("database"),
+            "venue": record.get("venue"),
+            "source_url": source,
+            "acquisition": record.get("acquisition", "institutional-browser" if download_id else "user-provided"),
+            "original_filename": (download_meta or {}).get("original_filename") or prior.get("original_filename") or path.name,
+            "downloaded_at": (download_meta or {}).get("downloaded_at") or record.get("downloaded_at") or prior.get("downloaded_at"),
+            "download_id": (download_meta or {}).get("download_id") or prior.get("download_id"),
+            "browser": (download_meta or {}).get("browser") or prior.get("browser"),
+            "named_pdf": named_rel,
+            "keep_original": resolved_keep,
+            "sha256": sha,
+            "page_count": len(pages),
+            "pages_with_text": sum(bool(page.strip()) for page in pages),
+            "identity_verified": True,
+            "review": review,
+            "verified_at": now(),
+        }
         write_json(folder / "evidence.json", evidence)
         write_json(folder / "pages.json", [{"page": number, "text": page.strip()} for number, page in enumerate(pages, 1)])
-        return evidence
+    with writer_lock(job):
+        write_manifest(job)
+    return evidence
+
+
+def purge_originals(job, paper_ids=None, *, confirm_delete=False):
+    """Remove adopted PDF binaries after Markdown parsing completes, when explicitly requested by the user."""
+    if not confirm_delete:
+        raise ValueError("Confirm with the user before deleting original PDFs (pass --confirm-delete).")
+    job = Path(job)
+    targets = ([identifier(pid) for pid in paper_ids] if paper_ids
+               else sorted(p.parent.name for p in (job / "papers").glob("*/evidence.json")))
+    if not targets:
+        raise ValueError("No adopted papers found in this job.")
+    purged = []
+    for item in targets:
+        folder = job / "papers" / item
+        with writer_lock(folder):
+            evidence_path = folder / "evidence.json"
+            if not evidence_path.is_file():
+                raise ValueError(f"Unknown paper: {item}.")
+            evidence = read_json(evidence_path)
+            markdown = folder / "document.md"
+            manifest_path = folder / "parse-manifest.json"
+            if not markdown.is_file() or not manifest_path.is_file():
+                raise ValueError(f"Parse {item} into a Markdown reading package before deleting its original PDF.")
+            manifest = read_json(manifest_path)
+            if not any(row.get("status") in {"extracted", "review"} for row in manifest.get("pages", [])):
+                raise ValueError(f"No parsed pages recorded in parse-manifest.json for {item}.")
+            removed_files = []
+            source_pdf = folder / "source.pdf"
+            if source_pdf.is_file():
+                source_pdf.unlink()
+                removed_files.append(source_pdf.relative_to(job).as_posix())
+            if evidence.get("named_pdf"):
+                named_path = (job / evidence["named_pdf"]).resolve()
+                if job.resolve() in named_path.parents and named_path.is_file():
+                    named_path.unlink()
+                    removed_files.append(evidence["named_pdf"])
+            stamp = evidence.get("originals_purged_at") or now()
+            evidence["keep_original"] = False
+            evidence["originals_purged_at"] = stamp
+            write_json(evidence_path, evidence)
+            from parse_pdf import load_states, render_package
+            render_package(folder, evidence, load_states(folder, evidence["sha256"]))
+            purged.append({"id": item, "removed": removed_files, "purged_at": stamp})
+    named_folder = job / "论文原件"
+    if named_folder.is_dir() and not any(p.name != ".writer.lock" for p in named_folder.iterdir()):
+        shutil.rmtree(named_folder, ignore_errors=True)
+    with writer_lock(job):
+        write_manifest(job)
+    return {"purged": purged}
 
 
 def report(job, report_data):
@@ -169,13 +304,21 @@ def evidence_links(job, entries):
     for evidence in entries:
         if evidence.get("paper_id"):
             item = identifier(evidence["paper_id"])
-            paper = read_json(Path(job) / "papers" / item / "evidence.json")
+            folder = Path(job) / "papers" / item
+            paper = read_json(folder / "evidence.json")
             page = evidence.get("page")
             if type(page) is not int or not 1 <= page <= paper["page_count"] or not paper.get("identity_verified"):
                 raise ValueError("Use an actual page of an identity-verified PDF.")
-            if digest(Path(job) / "papers" / item / "source.pdf") != paper["sha256"]:
-                raise ValueError("The report source PDF changed.")
-            source = f"[{paper['title']}, PDF 第 {page} 页](papers/{item}/source.pdf#page={page})"
+            pdf_file = folder / "source.pdf"
+            doc_file = folder / "document.md"
+            if pdf_file.is_file():
+                if digest(pdf_file) != paper["sha256"]:
+                    raise ValueError("The report source PDF changed.")
+                source = f"[{paper['title']}, PDF 第 {page} 页](papers/{item}/source.pdf#page={page})"
+            elif paper.get("originals_purged_at") and doc_file.is_file():
+                source = f"[{paper['title']}, PDF 第 {page} 页](papers/{item}/document.md#p{page:04d})"
+            else:
+                raise ValueError("The report source PDF is missing.")
             full_text.append(item)
         else:
             source = f"[摘要或公开题录]({public_url(evidence['source_url'])})"

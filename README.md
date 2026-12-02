@@ -4,42 +4,51 @@
 
 # 安财学术文献 Skill
 
-面向安徽财经大学学生的独立 Codex Skill。把找到的论文变成可编辑、可回查原页的阅读材料，再用同一批证据完成综述、开题和参考文献。原始 PDF 与读本留在你的本地工作区。
+面向安徽财经大学学生的学术文献工作流 Skill。连接已登录的 Chrome 或 Edge 在安财 WebVPN（或校园网 HTTPS）馆藏数据库检索与下载论文，按规范统一重命名并生成来源清单，默认优先调用智谱开放平台 `GLM-OCR` 生成可编辑、可回查页码的 Markdown 阅读包，串联文献综述、开题报告与标准参考文献排版。
 
-## 核心功能
+## 核心能力
 
-- **安财 WebVPN 文献获取** · Skill 复用已登录的 Chrome 或 Edge，经安财图书馆在馆藏页面检索、筛选、核对题录和下载授权全文。浏览器下载完成后校验 PDF 页数与哈希。
-- **可编辑的 Markdown 阅读包** · 默认在本地解析 PDF，支持扫描页 OCR。公式保留为 LaTeX，带表头的简单表格保留为 Markdown，无独立表头或含合并单元格的表格用内嵌 HTML。只有插图单独存为图片，各资源以相对路径引用。
-- **云端解析** · 获准传云的论文可使用智谱开放平台 GLM-OCR。逐页生成阅读包并保留断点和调用回执。
-- **综述、开题与标准参考文献** · 主要论点可回查 PDF 原页或公开摘要。支持逐条题录核验、正文引文和文末书目，未指定中文体例时可用 GB/T 7714—2025 顺序编码制。
-- **课程与毕业任务** · 从检索课作业、课程设计和课程大论文，到开题、毕业论文文献工作和答辩准备，共用检索记录、原页证据和引文核验结果。
+- **安财 WebVPN 与馆藏下载**：复用已登录的 Chrome 或 Edge 从图书馆进入馆藏数据库检索、筛选并下载单篇 PDF。内置 Chrome 经 WebVPN 下载时的「不安全文件下载」校园网域名端口通配符指引（`http://[*.]vpn2.aufe.edu.cn:8118`），自动校验 PDF 页数与 SHA-256。
+- **规范重命名、来源登记与原件管理**：下载收录后自动按「`来源 - 年份 - 题名 - paper_id.pdf`」重命名原件，输出 `papers.json` 与 `paper-manifest.md` 清单说明；任务开始前确认原件保留偏好（默认保留原件，也可按用户要求在解析完成后清理原件、仅保留轻量级格式化文档）。
+- **智谱 GLM-OCR 优先解析（支持显式切本地）**：默认优先使用智谱 `GLM-OCR` 将 PDF 转为保留 LaTeX 公式、Markdown/HTML 表格与相对插图的阅读包；缺少 `ZHIPU_API_KEY` 时明确提示并询问是否临时切换至本地 `Docling + RapidOCR` 解析，也可直接指定 `--provider local`。
+- **综述、开题与参考文献核验**：主要论点绑定原页页码或阅读包锚点；支持 Crossref / 出版商逐条题录核验，默认按 `GB/T 7714—2025` 顺序编码制（及 APA 7、IEEE 等 25+ 固定样式）生成正文引文与文末书目。
+- **课程与毕业全周期复用**：同一作业目录贯穿文献检索课作业、课程设计、课程大论文、开题报告与毕业论文写作。
 
-## 第一次安装
+## 快速安装
 
-需要 Windows x64、Codex 和当前私有仓库的访问权限。先在 Codex 打开从私有仓库获取的版本目录，复制这段话。第一次会下载 Python 环境和模型。
+需要 Windows x64 环境与 PowerShell 7。在检出仓库目录后运行：
 
-> 请按这个版本的 [安装手册](docs/INSTALL.md) 为我安装安财学术文献 Skill。先诊断，再准备本地环境并从新会话验证 `$aufe-literature`。请使用手册中的开放论文完成本地阅读包测试，并带我配置 Chrome 或 Edge 和安财 WebVPN。智谱开放平台 API Key 由我填写到本机 `.env`，请用开放论文页完成真实 GLM-OCR 测试。告诉我工作区、样例文件和各项通过状态。账号、密码和 Key 留在我的设备。
+```powershell
+pwsh -NoProfile -File .\setup.ps1 doctor
+pwsh -NoProfile -File .\setup.ps1 install
+pwsh -NoProfile -File .\setup.ps1 doctor
+```
 
-完整首测包含安财授权下载和智谱 GLM-OCR 的真实转换。本地安装通过后即可先处理公开 PDF。
+安装完成后，在诊断显示的 `workspace` 目录 `.env` 中填入智谱开放平台标准 API Key（`ZHIPU_API_KEY=...`）。完整步骤与浏览器配置见 [安装手册](docs/INSTALL.md)。
 
-## 可以从这三个任务开始
+## 常用任务示例
 
-1. **我还在选题** ·「帮我围绕农村电商缩小研究问题，列出检索词与入选标准，先核验两篇可取得全文的论文。」
-2. **我已有 PDF** ·「把这篇论文转换成 Markdown 阅读包，保留公式和表格，给疑难块加原页定位。」移动阅读包时带上整个论文目录。
-3. **我在写报告** ·「用已核验的文献写一份带页码的主题综述和开题初稿，并按我的课程要求生成参考文献。」
+1. **围绕选题检索与下载**：「帮我围绕农村电商与农户信贷检索近五年核心论文，说明下载清单并按规范重命名登记，处理完保留 PDF 原件。」
+2. **PDF 转可编辑阅读包**：「把这篇论文用智谱 GLM-OCR 转成 Markdown 阅读包，保留公式、表格和插图定位。」（如需离线解析可说明「使用本地解析」。）
+3. **综述、开题与国标引文**：「基于当前任务已收录的文献生成带页码证据的文献综述与开题草稿，并按 GB/T 7714—2025 生成参考文献。」
 
-## 文档与验证
+## 文档导航与回归测试
 
-- [Skill 入口](skill/SKILL.md)
-- [安装与首次测试](docs/INSTALL.md)
-- [换设备维护交接](docs/HANDOFF.md)
-- [首装实测范围](docs/VALIDATION.md)
-- [代理维护手册](docs/MAINTENANCE.md)
-- [命令与 JSON 输入](skill/references/inputs.md)
-- [Chrome WebVPN 工作流](skill/references/databases.md)
-- [本地和云端 PDF 后端](skill/references/parsing.md)
-- [引文体例及适用范围](skill/references/formats.md)
+- [Skill 工作流入口](skill/SKILL.md)
+- [Windows 安装与首次配置](docs/INSTALL.md)
+- [命令与 JSON 接口说明](skill/references/inputs.md)
+- [安财 WebVPN 与浏览器下载配置](skill/references/databases.md)
+- [智谱 GLM-OCR 与本地 PDF 解析](skill/references/parsing.md)
+- [引文体例与版本核对](skill/references/formats.md)
+- [学生课程与毕业任务验收](skill/references/student-workflows.md)
+- [维护手册](docs/MAINTENANCE.md) · [交接记录](docs/HANDOFF.md) · [实测归档](docs/VALIDATION.md)
 
-用上述 Python 环境运行 `python -X utf8 -B tests/check.py` 和 `python -X utf8 -B tests/check_reading.py`。单次院校或数据库实测的工作文件保存在本机 `work/`。
+使用配置好的 Python 环境运行回归检查：
+
+```bash
+python -X utf8 -B tests/check.py
+python -X utf8 -B tests/check_reading.py
+python -X utf8 -B tests/official_examples.py
+```
 
 页首标识采用安徽财经大学视觉形象识别系统 A3-01 中英文横式组合。

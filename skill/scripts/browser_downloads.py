@@ -51,3 +51,4 @@ def require_completed_download(job, download_id, source_url, sha256):
         raise ValueError("Wait for the original browser to show this download as completed.")
     if receipt["source_url"] != source_url or last["sha256"] != sha256:
         raise ValueError("The article URL or PDF hash differs from the completed browser receipt.")
+    return receipt, last

@@ -1,8 +1,8 @@
-# Windows 首次安装
+# Windows 安装与首次配置
 
-使用 Windows x64 上的 Codex 打开已获授权的私有仓库版本。可在 GitHub 下载所给版本的源文件并解压后打开目录，也可用自己的 GitHub 凭据检出该版本。首次联网准备需要下载 Python、依赖及模型，建议预留 6 GB。
+在 Windows x64 上使用 PowerShell 7 运行仓库根目录的 `setup.ps1`，完成独立 Python 3.12 运行时、依赖、Pandoc 3.9.0.2、本地后备模型及 Skill 目录绑定（首次下载约需预留 6 GB 空间）。
 
-## 安装
+## 1. 安装与状态诊断
 
 ```powershell
 pwsh -NoProfile -File .\setup.ps1 doctor
@@ -10,37 +10,40 @@ pwsh -NoProfile -File .\setup.ps1 install
 pwsh -NoProfile -File .\setup.ps1 doctor
 ```
 
-使用 Codex 提供的 PowerShell 7 或系统已有的 PowerShell 7。默认工作区是用户 `LocalAppData` 下的 `AUFE-Literature`。换目录时每条命令使用相同的 `-Workspace`。查看诊断中的 `local_ready`。已有旧安装时使用 `update`。若已有两个同名 Skill，用 `-SkillPath` 选定实际加载目录。安装完成后在新 Codex 会话输入 `$aufe-literature`。如果技能列表未刷新，重新启动 Codex。从已核验的 Skill 路径调用 `scripts/run.ps1 --help`。
+- 默认工作区为 `$env:LOCALAPPDATA\AUFE-Literature`；如需自定义路径，在每条命令中传入相同的 `-Workspace <路径>`。
+- 更新已有安装时使用 `pwsh -NoProfile -File .\setup.ps1 update`（原 Skill 自动备份至同盘 `.aufe-skill-backups`）。若同时存在多个同名目录，通过 `-SkillPath` 指定目标加载位置。
+- 查看 `doctor` 输出中的 `local_ready` 与 `zhipu_ocr_key` 状态。
 
-## 三项首次验收
+## 2. 配置智谱 GLM-OCR API Key
 
-1. **安财**。按 [官方扩展指引](https://learn.chatgpt.com/docs/chrome-extension) 连接 Chrome 或 Edge，复用已经登录的 [安财 WebVPN](https://vpn.aufe.edu.cn/portal/#!/service) 会话。Skill 从图书馆馆藏进入数据库，通过页面控件提交检索、打开题录并下载允许代理取得的单篇 PDF。复核机构身份、题录、页数和哈希，再交付按题录命名的原件。身份验证需要本人操作时，在原标签页完成后由 Skill 继续。
-2. **本地**。用上一步收录的 PDF 先解析一页版面较丰富的原文，核对公式、表格、页码链接和 PDF 哈希。独立解析诊断可使用本机已有、已授权的样例 PDF。未识别块保留待核标记。
-3. **智谱 GLM-OCR**。在安装诊断显示的 `workspace` 目录内，将智谱开放平台的标准 API Key 填入 `.env` 的 `ZHIPU_API_KEY`。选一页可提交给第三方的样例，运行 `--allow-cloud --pages 5`，其中 `5` 是样例的原 PDF 页码。核对原页、模型回执和输出文件。状态不明的调用先查回执或用量。
+解析链路默认优先使用智谱开放平台 `GLM-OCR`。打开 `doctor` 输出中 `workspace` 路径下的 `.env` 文件，填入完整标准 API Key：
 
-代理可运行这些命令复验。将 `RUNNER` 换成已安装 Skill 的 `scripts/run.ps1`，将 `JOB`、`PAPER_ID` 换成实际任务路径和 `adopt` 返回的标识。
-
-```powershell
-pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --pages 5
-pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --allow-cloud --pages 5
+```dotenv
+ZHIPU_API_KEY=你的智谱开放平台标准Key
 ```
 
-本地功能可以先使用。完整首测同时检查安财与 [GLM-OCR](../skill/references/parsing.md)。出版物 PDF 与真实回执保存在个人任务目录。
+重新运行 `pwsh -NoProfile -File .\setup.ps1 doctor` 确认 `zhipu_ocr_key: true`。未配置 `ZHIPU_API_KEY` 时运行解析会收到明确提示，可补充 Key 或确认临时切换 `--provider local`。
 
-## Edge 的馆藏验收范围
+## 3. 配置安财 WebVPN 与浏览器下载
 
-Edge 已通过安财 WebVPN 的 SpringerLink 单篇下载验收。IEEE ASPP 的跳转在测试设备上被浏览器连接器拦截。遇到同类提示时，按 [馆藏下载状态](../skill/references/databases.md#下载状态与续跑) 记录当前库的入口和断点。用户可在原 Edge 窗口沿校方授权入口继续，文件完成后由 Skill 复核和收录。馆藏覆盖以各库实际下载结果为准。 [新设备实测](VALIDATION.md#edge-与智谱-glm-ocr-实测)
+连接 Chrome 或 Edge 扩展并登录 [安财 WebVPN](https://vpn.aufe.edu.cn/portal/#!/service)（校园网内可直接通过 HTTPS 访问馆藏）：
 
-## Chrome 的安财代理下载设置
+- **Edge 浏览器**：实测可直接通过安财 WebVPN 完成馆藏检索与 PDF 下载。
+- **Chrome 浏览器**：校外经安财 WebVPN 访问各学术数据库时，链接结尾统一为校园网代理域名加端口，需开启「不安全文件下载」通配符例外：
+  1. 在同一 Chrome 配置文件地址栏打开 `chrome://settings/content/insecureContent`。
+  2. 在「不安全内容 / 允许显示不安全内容」点击「添加」，填入 `http://[*.]vpn2.aufe.edu.cn:8118`。
+  3. 配置一次即可覆盖该端口下的全部馆藏数据库代理下载。详见 [安财馆藏浏览器流程](../skill/references/databases.md#chrome-的-webvpn-通配符下载权限)。
 
-安财馆藏通过 HTTP 代理下载时，Chrome 可能要求额外确认。如果确认使用这条校园线路，可在连接 Codex 的同一个 Chrome 配置文件中进入 `chrome://settings/content/insecureContent`，在「允许显示不安全内容」下[添加一条安财代理通配符](../skill/references/databases.md#chrome-的校园-http-下载例外)。这项设置可以从同一页面撤回。
+## 4. 首次连通性短测
 
-设置完成后，由 Skill 用 Chrome 连接器在 WebVPN 的馆藏题录页点击一次下载，并核对新保存的 PDF。以 [真实馆藏复测记录](VALIDATION.md#通配符覆盖与重启后复测) 判断当前可用范围。
+将 `RUNNER` 替换为已安装 Skill 的 `scripts/run.ps1`，对已收录样例论文验证默认智谱 `GLM-OCR` 解析与显式本地解析：
 
-## 恢复与重试
+```powershell
+# 默认优先调用智谱 GLM-OCR
+pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --pages 5
 
-- SpringerLink 题录页出现 Cookie 提示时，由 Skill 先处理提示，确认 `Download PDF` 可以点击，再提交下载。见 [SpringerLink 的 Cookie 提示](../skill/references/databases.md#springerlink-的-cookie-提示)。
-- 广告或弹窗拦截影响馆藏操作时，Skill 说明本站的具体调整，并在用户确认后代办和复验。浏览器下载警告和断点恢复按 [馆藏下载状态](../skill/references/databases.md#下载状态与续跑) 操作。
-- 安装依赖或模型的下载中断时，在同一工作区重跑原安装命令。优先诊断官方来源可达性、文件校验和磁盘空间，保留失败步骤与错误。
-- 工作区放错位置时先找到已安装 Skill 的绑定目录。保留论文和 `.env`，按明确的新目标重建运行时。凭据和浏览器会话由本人配置。
-- 学校入口、套餐或站点许可需要本人处理时，继续其他可验环节，并把尚待验证的环节留在验收单。
+# 显式指定本地解析后端
+pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --provider local --pages 5
+```
+
+核对生成的 `papers/<PAPER_ID>/document.md`、`论文原件/` 下按「`来源 - 年份 - 题名 - paper_id.pdf`」命名的文件，以及作业根目录的 `paper-manifest.md` 清单。

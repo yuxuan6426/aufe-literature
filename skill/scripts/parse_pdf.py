@@ -246,7 +246,9 @@ def checkpoint_ok(folder, value, signature):
 
 
 def render_package(folder, evidence, states, preferred=None):
-    contents = ["# " + evidence["title"], "[原始论文 PDF](source.pdf)"]
+    pdf_exists = (folder / "source.pdf").is_file()
+    header_line = "[原始论文 PDF](source.pdf)" if pdf_exists else "> 原始 PDF 已按清理策略移除，保留解析后文档与页面证据记录。"
+    contents = ["# " + evidence["title"], header_line]
     review_path = folder / "layout-review.json"
     review = read_json(review_path) if review_path.is_file() else {"pages": {}}
     manifest_path = folder / "parse-manifest.json"
@@ -261,7 +263,8 @@ def render_package(folder, evidence, states, preferred=None):
         result = next((c for c in choices if c and c["status"] == "extracted"), None)
         review_choices = (variants.get(preferences.get(str(page))), *reversed(choices))
         result = result or next((c for c in review_choices if c and c["status"] == "review" and c["blocks"]), None)
-        contents.append(f'<a id="p{page:04d}"></a>\n\n## PDF 第 {page} 页 · [原页](source.pdf#page={page})')
+        page_anchor = f"[原页](source.pdf#page={page})" if pdf_exists else f"第 {page} 页记录"
+        contents.append(f'<a id="p{page:04d}"></a>\n\n## PDF 第 {page} 页 · {page_anchor}')
         if not result:
             contents.append("> 本页待解析或核对。")
             summary.append({"page": page, "status": "pending"})
@@ -276,11 +279,12 @@ def render_package(folder, evidence, states, preferred=None):
         for block in blocks:
             section = [f'<a id="{block["id"]}"></a>', markdown_block(block)]
             if block["issue"]:
-                section.append(f"> 待核 · {html.escape(str(block['issue']), quote=False)}。 [原页](source.pdf#page={page})")
+                ref = f" [原页](source.pdf#page={page})" if pdf_exists else ""
+                section.append(f"> 待核 · {html.escape(str(block['issue']), quote=False)}。{ref}")
             contents.append("\n\n".join(part for part in section if part.strip()))
     write_text(folder / "document.md", "\n\n".join(contents) + "\n")
     write_json(folder / "parse-manifest.json", {
-        "schema_version": 1, "source_pdf": "source.pdf", "source_sha256": evidence["sha256"],
+        "schema_version": 1, "source_pdf": "source.pdf" if pdf_exists else None, "source_sha256": evidence["sha256"],
         "markdown": "document.md", "pages": summary, "checkpoints": states,
         **({"preferred_providers": preferences} if preferences else {}),
         "layout_review": "layout-review.json" if review_path.is_file() else None,
@@ -323,16 +327,22 @@ def load_states(folder, source_sha):
     return states
 
 
-def approved_source(job, paper_id):
+def approved_source(job, paper_id, require_pdf=True):
     folder = Path(job).resolve() / "papers" / identifier(paper_id)
     evidence = read_json(folder / "evidence.json")
-    if not evidence.get("identity_verified") or evidence["sha256"] != digest(folder / "source.pdf"):
-        raise ValueError("Adopt an identity-verified, unchanged PDF before parsing.")
+    if not evidence.get("identity_verified"):
+        raise ValueError("Adopt an identity-verified PDF before parsing.")
+    source = folder / "source.pdf"
+    if require_pdf or source.is_file():
+        if not source.is_file() or evidence["sha256"] != digest(source):
+            raise ValueError("Adopt an identity-verified, unchanged PDF before parsing.")
+    elif not evidence.get("originals_purged_at"):
+        raise ValueError("Source PDF is missing.")
     return folder, evidence
 
 
 def review_layout(job, paper_id, review):
-    folder, evidence = approved_source(job, paper_id)
+    folder, evidence = approved_source(job, paper_id, require_pdf=False)
     if review["source_sha256"] != evidence["sha256"] or not review["pages"]:
         raise ValueError("Identify the reviewed PDF by its current SHA-256.")
     for number, value in review["pages"].items():
@@ -358,7 +368,7 @@ def review_layout(job, paper_id, review):
     return {"paper": paper_id, "markdown": str(folder / "document.md"), "pages": summary}
 
 
-def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
+def parse(job, paper_id, provider=CLOUD_PROVIDER, pages=None, allow_cloud=True, retry_failed=False, env_file=None):
     import pypdfium2 as pdfium
 
     folder, evidence = approved_source(job, paper_id)
@@ -367,8 +377,9 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
     cloud = provider == CLOUD_PROVIDER
     if cloud:
         if not allow_cloud:
-            raise ValueError("Use --allow-cloud only for papers that may be sent to GLM-OCR.")
-        key, model = zhipu.settings(env_file)
+            raise ValueError("Cloud parsing disabled; pass --allow-cloud or use --provider local.")
+        env_path = Path(env_file) if env_file is not None else Path(os.environ.get("AUFE_WORKSPACE") or Path.cwd()) / ".env"
+        key, model = zhipu.settings(env_path)
         engine = f"{model}:{zhipu.CACHE_VERSION}"
     elif provider == "local":
         cache = Path(os.getenv("HF_HOME") or Path.home() / ".cache" / "huggingface") / "hub"

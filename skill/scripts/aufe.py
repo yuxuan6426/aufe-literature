@@ -11,7 +11,7 @@ from browser_downloads import browser_download
 from citations import doi, from_crossref, verify
 from common import identifier, public_url, read_json, write_json, write_text, writer_lock
 from formats import catalog, check_style, fetch, render
-from papers import adopt, proposal, report
+from papers import adopt, proposal, purge_originals, report, write_manifest
 from parse_pdf import CLOUD_PROVIDER, parse, review_layout
 from pilot import Pilot, registry
 
@@ -121,6 +121,18 @@ def parser():
     item.add_argument("record", type=Path)
     item.add_argument("review", type=Path)
     item.add_argument("--download-id", help="Match an institutional browser download receipt.")
+    retention = item.add_mutually_exclusive_group()
+    retention.add_argument("--keep-original", dest="keep_original", action="store_true", default=None,
+                           help="Retain the original PDF after processing (default behavior).")
+    retention.add_argument("--delete-original-after", dest="keep_original", action="store_false",
+                           help="Record user authorization to delete the original PDF after parsing and formatting.")
+    item = sub.add_parser("manifest")
+    item.add_argument("job", type=Path)
+    item = sub.add_parser("purge-originals")
+    item.add_argument("job", type=Path)
+    item.add_argument("paper_ids", nargs="*")
+    item.add_argument("--confirm-delete", action="store_true",
+                      help="Delete original PDFs only after user confirmation and completed parsing.")
     item = sub.add_parser("browser-download")
     item.add_argument("job", type=Path)
     item.add_argument("download_id")
@@ -129,9 +141,13 @@ def parser():
     item.add_argument("job", type=Path)
     item.add_argument("paper_id")
     item.add_argument("--provider", choices=("local", CLOUD_PROVIDER),
-                      help="Select a backend. Defaults to local, or GLM-OCR with --allow-cloud.")
+                      help="Select a backend. Defaults to Zhipu GLM-OCR; pass --provider local for local parsing.")
     item.add_argument("--pages")
-    item.add_argument("--allow-cloud", action="store_true", help="Authorize sending the selected pages to a cloud backend.")
+    cloud_group = item.add_mutually_exclusive_group()
+    cloud_group.add_argument("--allow-cloud", dest="allow_cloud", action="store_true", default=None,
+                             help="Authorize sending selected pages to Zhipu GLM-OCR (enabled by default for GLM-OCR).")
+    cloud_group.add_argument("--no-cloud", dest="allow_cloud", action="store_false",
+                             help="Disallow cloud calls.")
     item.add_argument("--retry-failed", action="store_true")
     workspace = Path(os.environ.get("AUFE_WORKSPACE") or Path.cwd())
     item.add_argument("--env", type=Path, default=workspace / ".env")
@@ -187,7 +203,11 @@ def execute(args):
             return verify_file(args.job, read_json(args.input))
         case "adopt":
             return adopt(args.job, args.pdf, read_json(args.record), read_json(args.review),
-                         download_id=args.download_id)
+                         download_id=args.download_id, keep_original=args.keep_original)
+        case "manifest":
+            return {"papers": write_manifest(args.job), "manifest": str(args.job / "paper-manifest.md")}
+        case "purge-originals":
+            return purge_originals(args.job, args.paper_ids, confirm_delete=args.confirm_delete)
         case "browser-download":
             observation = read_json(args.observation) if args.observation else None
             return browser_download(args.job, args.download_id, observation)
@@ -196,8 +216,9 @@ def execute(args):
         case "proposal":
             return proposal(args.job, read_json(args.input))
         case "parse":
-            provider = args.provider or (CLOUD_PROVIDER if args.allow_cloud else "local")
-            return parse(args.job, args.paper_id, provider, args.pages, args.allow_cloud,
+            provider = args.provider or ("local" if args.allow_cloud is False else CLOUD_PROVIDER)
+            allow_cloud = (provider == CLOUD_PROVIDER) if args.allow_cloud is None else args.allow_cloud
+            return parse(args.job, args.paper_id, provider, args.pages, allow_cloud,
                          args.retry_failed, args.env)
         case "review-layout":
             return review_layout(args.job, args.paper_id, read_json(args.review))

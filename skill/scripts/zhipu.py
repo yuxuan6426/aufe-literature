@@ -46,7 +46,10 @@ def settings(env_file):
                     key = key[1:-1]
     key = key or os.getenv("ZHIPU_API_KEY")
     if not key or not re.fullmatch(r"[A-Za-z0-9._~+/-]+=*", key):
-        raise ValueError("Set the full standard Zhipu API Key as ZHIPU_API_KEY in the AUFE workspace .env.")
+        raise ValueError(
+            f"Missing or invalid ZHIPU_API_KEY in {env_file}. "
+            "Configure a standard Zhipu API Key, or confirm with the user whether to temporarily switch to --provider local."
+        )
     return key, MODEL
 
 

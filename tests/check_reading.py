@@ -1,4 +1,4 @@
-"""Offline regressions for editable Markdown, evidence links and cloud resumption."""
+"""Offline regressions for editable Markdown, unified PDF naming/manifests, original retention/purging, and GLM-OCR priority."""
 from base64 import b64decode
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ from aufe import execute, parser
 from browser_downloads import browser_download
 from common import digest, read_json
 from formats import catalog, render
-from papers import adopt, proposal
+from papers import adopt, proposal, purge_originals
 from parse_pdf import normalized_blocks, parse, reviewed_blocks, table_markup
 from zhipu import join_split_formulas
 
@@ -33,12 +33,12 @@ class ReadingTests(unittest.TestCase):
         self.pdf = self.root / "fixture.pdf"
         Image.new("RGB", (320, 480), "white").save(self.pdf)
         self.record = {"title": "Research sample", "authors": ["Ada Chen"], "year": 2026,
-                       "version": "issue", "source_url": "https://example.org/aufe"}
+                       "database": "SpringerLink", "version": "issue", "source_url": "https://example.org/aufe"}
         self.review = dict.fromkeys(("title_match", "authors_match", "year_match", "version_match", "full_text"), True)
         self.review.update(sha256=digest(self.pdf), note="synthetic fixture", visual_identity_note="fixture metadata")
         self.env = self.root / ".env"
 
-    def test_browser_download_resumes_same_article_after_confirmed_completion(self):
+    def test_browser_download_unified_naming_and_manifest_registration(self):
         observation = {"browser": "chrome", "title": self.record["title"],
                        "source_url": self.record["source_url"], "note": "Download submitted"}
         browser_download(self.root, "article", {**observation, "state": "pending"})
@@ -57,19 +57,26 @@ class ReadingTests(unittest.TestCase):
         receipt = browser_download(self.root, "article", completed)
         self.assertEqual(browser_download(self.root, "article", completed), receipt)
         self.assertEqual([item["state"] for item in receipt["observations"]], ["pending", "blocked", "completed"])
-        named_folder = self.root / "论文原件"
-        named_folder.mkdir()
-        collision = named_folder / "Research sample - Ada Chen - 2026.pdf"
-        collision.write_bytes(b"existing file")
+
         adopted = adopt(self.root, self.pdf, self.record, self.review, download_id="article")
         named = self.root / adopted["named_pdf"]
-        self.assertIn(adopted["id"], named.name)
+        self.assertEqual(named.name, f"SpringerLink - 2026 - Research sample - {adopted['id']}.pdf")
         self.assertEqual(digest(named), self.review["sha256"])
-        self.assertEqual(collision.read_bytes(), b"existing file")
+        self.assertTrue(adopted["keep_original"])
+        self.assertEqual(adopted["original_filename"], "fixture.pdf")
+        self.assertEqual(adopted["browser"], "chrome")
         self.assertEqual(adopt(self.root, self.pdf, self.record, self.review, download_id="article")["named_pdf"],
                          adopted["named_pdf"])
-        self.assertEqual(adopt(self.root, self.pdf, self.record, self.review)["named_pdf"], adopted["named_pdf"])
         self.assertEqual(digest(self.root / "papers" / adopted["id"] / "source.pdf"), self.review["sha256"])
+
+        registry_entries = read_json(self.root / "papers.json")
+        self.assertEqual(len(registry_entries), 1)
+        self.assertEqual(registry_entries[0]["source"], "SpringerLink")
+        self.assertEqual(registry_entries[0]["named_pdf"], adopted["named_pdf"])
+        manifest_md = (self.root / "paper-manifest.md").read_text(encoding="utf-8")
+        self.assertIn("SpringerLink", manifest_md)
+        self.assertIn(adopted["id"], manifest_md)
+        self.assertIn("保留原件", manifest_md)
 
         with self.pdf.open("ab") as changed:
             changed.write(b"\n% different file")
@@ -77,14 +84,14 @@ class ReadingTests(unittest.TestCase):
             adopt(self.root, self.pdf, self.record, self.review, download_id="article")
 
     def test_browser_pdf_filename_handles_reserved_names_punctuation_and_long_titles(self):
-        record = {**self.record, "title": 'CON.txt: 乡村/电商? ' + "检索" * 100,
+        record = {**self.record, "database": "CNKI/知网", "title": 'CON.txt: 乡村/电商? ' + "检索" * 100,
                   "authors": ["甲/乙", "丙"]}
         browser_download(self.root, "article", {**record, "browser": "edge", "state": "completed",
                          "note": "Finished", "file": str(self.pdf)})
         adopted = adopt(self.root, self.pdf, record, self.review, download_id="article")
         name = Path(adopted["named_pdf"]).name
-        self.assertTrue(name.startswith("论文 CON.txt 乡村 电商"))
-        self.assertTrue(name.endswith(" - 甲 乙 等 - 2026.pdf"))
+        self.assertTrue(name.startswith("CNKI 知网 - 2026 - 论文 CON.txt 乡村 电商"))
+        self.assertTrue(name.endswith(f" - {adopted['id']}.pdf"))
         self.assertLessEqual(len(name.encode("utf-8")), 150)
         self.assertEqual(digest(self.root / adopted["named_pdf"]), self.review["sha256"])
 
@@ -114,12 +121,14 @@ class ReadingTests(unittest.TestCase):
         with patch("zhipu.equation_numbers", return_value=[("8", 0.46, 0.145), ("9", 0.46, 0.172)]):
             self.assertEqual(join_split_formulas(page, blocks), blocks)
 
-    def test_parse_cli_defaults_follow_cloud_authorization(self):
+    def test_parse_cli_defaults_to_zhipu_glm_ocr_unless_local_requested(self):
         cli = parser()
         for flags, provider, allowed in (
-            ([], "local", False),
+            ([], "zhipu-glm-ocr", True),
             (["--allow-cloud"], "zhipu-glm-ocr", True),
+            (["--provider", "local"], "local", False),
             (["--provider", "local", "--allow-cloud"], "local", True),
+            (["--no-cloud"], "local", False),
         ):
             with self.subTest(flags=flags), patch("aufe.parse") as parse_document:
                 arguments = cli.parse_args(["parse", str(self.root), "paper", "--pages", "1",
@@ -127,10 +136,19 @@ class ReadingTests(unittest.TestCase):
                 execute(arguments)
                 parse_document.assert_called_once_with(self.root, "paper", provider, "1", allowed, False, self.env)
 
-    def test_zhipu_package_uses_full_key_and_structured_layout(self):
+    def test_missing_zhipu_key_prompts_for_local_fallback_decision(self):
+        paper = adopt(self.root, self.pdf, self.record, self.review)
+        with patch.dict("os.environ", {"ZHIPU_API_KEY": ""}, clear=False):
+            with self.assertRaisesRegex(ValueError, "--provider local"):
+                parse(self.root, paper["id"], "zhipu-glm-ocr", "1", True, False, self.env)
+
+    def test_zhipu_package_uses_full_key_structured_layout_and_supports_authorized_original_purge(self):
         key = "synthetic-offline-id.synthetic-offline-secret"
         self.env.write_text(f'ZHIPU_API_KEY="{key}"\n', encoding="utf-8")
-        paper = adopt(self.root, self.pdf, self.record, self.review)
+        paper = adopt(self.root, self.pdf, self.record, self.review, keep_original=False)
+        self.assertFalse(paper["keep_original"])
+        with self.assertRaisesRegex(ValueError, "Parse .* before deleting"):
+            purge_originals(self.root, [paper["id"]], confirm_delete=True)
         response = {
             "id": "fixture-task",
             "request_id": "fixture-request",
@@ -183,6 +201,16 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(checkpoint["task_id"], "fixture-task")
         self.assertEqual(checkpoint["usage"], {"total_tokens": 123})
         self.assertNotIn(key, receipt.read_text(encoding="utf-8"))
+
+        with self.assertRaisesRegex(ValueError, "--confirm-delete"):
+            purge_originals(self.root, [paper["id"]], confirm_delete=False)
+        purged = purge_originals(self.root, [paper["id"]], confirm_delete=True)
+        self.assertEqual(len(purged["purged"][0]["removed"]), 2)
+        self.assertFalse((self.root / "papers" / paper["id"] / "source.pdf").exists())
+        self.assertFalse((self.root / paper["named_pdf"]).exists())
+        post_proposal = proposal(self.root, {"title": "Purged check", "evidence": [
+            {"paper_id": paper["id"], "page": 1, "finding": "Retained parsed anchor.", "citekey": "chen"}]})
+        self.assertIn(f"papers/{paper['id']}/document.md#p0001", Path(post_proposal["proposal"]).read_text(encoding="utf-8"))
 
     def test_zhipu_timeout_retains_client_receipt_and_stops_batch(self):
         image = Image.new("RGB", (320, 480), "white")
