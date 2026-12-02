@@ -33,3 +33,9 @@ Chrome 经安财 WebVPN 打开 SpringerLink，页面显示安财机构授权，�
 2026-12-02，用户重开 Chrome 后，通过同一 WebVPN 目录恢复 SpringerLink 的安财机构授权。Chrome 连接器在论文 `10.1007/s11540-023-09614-y` 的题录页点击一次 `Download PDF`，20 秒内未收到下载完成事件。后续检查显示，约 3 分钟后新 PDF 落盘。已核对 21 页、论文 DOI 和 SHA-256。上次留下的临时文件时间与此次新 PDF 不同，仍独立存在。
 
 此轮记录了一次 SpringerLink 点击和一份完整的新 PDF。隔离对照验证了通配符行为，真实会话中的设置值无法由连接器回读。目录其他馆藏的下载结果按各库实际文件验收。
+
+### SpringerLink 的 Cookie 浮层
+
+现场反馈指出，题录页底部的 Cookie 提示及其浮层可能盖住 `Download PDF`，这时按钮仍可出现在页面，实际点击由浮层截获。后续检查同一题录时，页面无活跃的 Cookie 浮层，`Download PDF` 的点击位置可正常命中按钮。当前检查覆盖了按钮可点击状态，历史未完成的下载是否由该浮层导致仍待现场复现。
+
+按 [SpringerLink 的 Cookie 提示流程](../skill/references/databases.md#springerlink-的-cookie-提示)，先通过页面选项关闭提示，再确认下载按钮可点击。下载完成仍以本机新 PDF 为准。

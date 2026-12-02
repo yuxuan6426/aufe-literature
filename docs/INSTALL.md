@@ -35,6 +35,7 @@ pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --provider volc-agent-plan --all
 
 ## 恢复与重试
 
+- SpringerLink 题录页出现 Cookie 提示时，由 Skill 先处理提示，确认 `Download PDF` 可以点击，再提交下载。见 [SpringerLink 的 Cookie 提示](../skill/references/databases.md#springerlink-的-cookie-提示)。
 - 广告或弹窗拦截影响馆藏操作时，Skill 说明本站的具体调整，并在用户确认后代办和复验。浏览器下载警告和断点恢复按 [馆藏下载状态](../skill/references/databases.md#下载状态与续跑) 操作。
 - 安装依赖或模型的下载中断时，在同一工作区重跑原安装命令。优先诊断官方来源可达性、文件校验和磁盘空间，保留失败步骤与错误。
 - 工作区放错位置时先找到已安装 Skill 的绑定目录。保留论文和 `.env`，按明确的新目标重建运行时。凭据和浏览器会话由本人配置。

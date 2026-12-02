@@ -10,6 +10,12 @@
 
 提醒安装了广告或弹窗拦截扩展的用户检查本站过滤。浏览器控件正常时直接开始。看到扩展拦截合法馆藏控件时，说明实际现象，主动询问是否由 Skill 仅为该站临时暂停相应过滤。确认后使用已连接浏览器的普通界面操作，在原站点重新载入并复验。临时调整结束后恢复。 [AdGuard 站点例外](https://kb.adguard.com/kb/adguard-browser-extension/features/filters/#allowlist)
 
+### SpringerLink 的 Cookie 提示
+
+打开论文题录后，先检查页底是否显示 Cookie 提示或覆盖下载按钮的浮层。提示可见时，由 Skill 通过页面按钮处理。按用户偏好选择 `Accept Cookies` 或拒绝选项（如 `No`、`Reject optional cookies`）。用户未指定且页面提供拒绝可选 Cookie 的按钮时，选择拒绝可选 Cookie。
+
+选择后重新读取题录页，确认提示和遮罩已关闭，`Download PDF` 可接收鼠标点击，再提交一次下载。若点击点仍被浮层覆盖，先处理页面浮层。下载回执从实际提交下载时开始记录。
+
 ## 普通站点权限协助
 
 1. 读取地址栏或站点权限提示，核对已授权的 WebVPN 馆藏域名和触发操作。Chrome 或 Edge 明确显示合法弹窗或重定向被拦截时，先告知用户具体站点、权限和持续范围。只允许弹窗所需的站点。 [Chrome 站点权限](https://support.google.com/chrome/answer/114662) · [Edge 站点弹窗](https://support.microsoft.com/en-au/edge/block-pop-ups-in-microsoft-edge)
@@ -47,6 +53,7 @@ http://[*.]vpn2.aufe.edu.cn:8118
 | 浏览器里看到的状态 | Skill 的处理 |
 | --- | --- |
 | 回到 WebVPN 登录页、会话过期，或出版方提示需要授权 | 核对会话及馆藏权限。先走原浏览器的正常登录，再核对出版方的安财机构身份和原条目。 |
+| SpringerLink 的 Cookie 提示覆盖题录控件 | 由 Skill 按 [Cookie 提示流程](#springerlink-的-cookie-提示) 处理，确认下载按钮可点击后提交。 |
 | 地址栏显示普通弹窗或重定向被阻止 | 按 [普通站点权限协助](#普通站点权限协助) 提出本站调整并征得确认，由 Skill 代办和复验。 |
 | 站点标明安财提供访问，下载仍在进行或尚无结果 | 保留 `pending`，查看同一浏览器的下载记录。现有条目状态明确后，才决定是否重新提交。 |
 | Chrome 或 Edge 显示不安全的下载警告 | 记为 `blocked`，保留原条目。优先使用学校或出版方明确提供、符合当前任务范围的已授权 HTTPS 馆藏入口，并核对整个下载链。若当前路线仍要求审核，交由用户在原浏览器判断；显示完成后从文件核验继续。 [Chrome 下载警告](https://support.google.com/chrome/answer/6261569) |
