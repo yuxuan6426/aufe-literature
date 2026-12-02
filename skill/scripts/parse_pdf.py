@@ -1,4 +1,4 @@
-"""Normalize local and Agent Plan page layouts into a portable Markdown reading package."""
+"""Normalize local and cloud PDF layouts into a portable Markdown reading package."""
 from contextlib import closing
 import html
 from importlib.metadata import version
@@ -7,11 +7,12 @@ from pathlib import Path
 import re
 
 from common import digest, identifier, now, read_json, write_json, write_text, writer_lock
-import volc
+import zhipu
 
 
 KINDS = {"heading", "text", "list", "footnote", "caption", "formula", "table", "figure"}
-LOCAL_VERSION = 1
+LOCAL_VERSION = 2
+CLOUD_PROVIDER = "zhipu-glm-ocr"
 
 
 def page_selection(expression, count):
@@ -64,7 +65,9 @@ def table_markup(table):
     if not origins:
         raise ValueError("Table cells were not extracted.")
     empty = {"text": "", "header": False, "colspan": 1, "rowspan": 1}
-    if any(c["rowspan"] > 1 or c["colspan"] > 1 or (r > 0 and c["header"]) for (r, _), c in origins.items()):
+    has_header = any(cell["header"] for (row, _), cell in origins.items() if row == 0)
+    if not has_header or any(c["rowspan"] > 1 or c["colspan"] > 1 or (r > 0 and c["header"])
+                             for (r, _), c in origins.items()):
         lines = ["<table>"]
         for row in range(rows):
             lines.append("  <tr>")
@@ -82,8 +85,6 @@ def table_markup(table):
     for row in range(rows):
         cells = [origins.get((row, col), empty) for col in range(cols)]
         matrix.append([html.escape(cell["text"], quote=False).replace("|", r"\|").replace("\n", "<br>") for cell in cells])
-    if not any(cell["header"] for (row, _), cell in origins.items() if row == 0):
-        matrix.insert(0, [""] * cols)
     matrix.insert(1, ["---"] * cols)
     return "\n".join("| " + " | ".join(row) + " |" for row in matrix)
 
@@ -244,16 +245,22 @@ def checkpoint_ok(folder, value, signature):
     return True
 
 
-def render_package(folder, evidence, states):
+def render_package(folder, evidence, states, preferred=None):
     contents = ["# " + evidence["title"], "[原始论文 PDF](source.pdf)"]
     review_path = folder / "layout-review.json"
     review = read_json(review_path) if review_path.is_file() else {"pages": {}}
+    manifest_path = folder / "parse-manifest.json"
+    previous = read_json(manifest_path) if manifest_path.is_file() else {}
+    preferences = previous.get("preferred_providers", {}) if previous.get("source_sha256") == evidence["sha256"] else {}
+    preferences.update(preferred or {})
     summary = []
     for page in range(1, evidence["page_count"] + 1):
         variants = states.get(str(page), {})
-        choices = [variants.get(provider) for provider in ("volc-agent-plan", "local")]
+        order = dict.fromkeys((preferences.get(str(page)), CLOUD_PROVIDER, "local", *variants))
+        choices = [variants.get(provider) for provider in order]
         result = next((c for c in choices if c and c["status"] == "extracted"), None)
-        result = result or next((c for c in reversed(choices) if c and c["status"] == "review" and c["blocks"]), None)
+        review_choices = (variants.get(preferences.get(str(page))), *reversed(choices))
+        result = result or next((c for c in review_choices if c and c["status"] == "review" and c["blocks"]), None)
         contents.append(f'<a id="p{page:04d}"></a>\n\n## PDF 第 {page} 页 · [原页](source.pdf#page={page})')
         if not result:
             contents.append("> 本页待解析或核对。")
@@ -275,6 +282,7 @@ def render_package(folder, evidence, states):
     write_json(folder / "parse-manifest.json", {
         "schema_version": 1, "source_pdf": "source.pdf", "source_sha256": evidence["sha256"],
         "markdown": "document.md", "pages": summary, "checkpoints": states,
+        **({"preferred_providers": preferences} if preferences else {}),
         "layout_review": "layout-review.json" if review_path.is_file() else None,
     })
     return summary
@@ -356,12 +364,13 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
     folder, evidence = approved_source(job, paper_id)
     pdf = folder / "source.pdf"
     selected = page_selection(pages, evidence["page_count"])
-    if provider == "volc-agent-plan":
+    cloud = provider == CLOUD_PROVIDER
+    if cloud:
         if not allow_cloud:
-            raise ValueError("Use --allow-cloud only for papers that may be sent to Agent Plan.")
-        key, model = volc.settings(env_file)
-        engine = f"{model}:{volc.PROMPT}"
-    else:
+            raise ValueError("Use --allow-cloud only for papers that may be sent to GLM-OCR.")
+        key, model = zhipu.settings(env_file)
+        engine = f"{model}:{zhipu.CACHE_VERSION}"
+    elif provider == "local":
         cache = Path(os.getenv("HF_HOME") or Path.home() / ".cache" / "huggingface") / "hub"
         snapshots = cache / "models--docling-project--CodeFormulaV2" / "snapshots"
         weights = any(config.with_name("model.safetensors").is_file() for config in snapshots.glob("*/config.json"))
@@ -374,6 +383,8 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
             weights = (artifacts / "docling-project--CodeFormulaV2" / "model.safetensors").is_file()
         local = LocalParser(weights, artifacts)
         engine = f"docling-{version('docling')}:formula={weights}:v{LOCAL_VERSION}"
+    else:
+        raise ValueError("Unknown PDF parsing provider.")
     from hashlib import sha256
 
     signature = sha256(f"{evidence['sha256']}:{provider}:{engine}".encode()).hexdigest()
@@ -388,14 +399,13 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
             checkpoint = variants.get(provider)
             if checkpoint_ok(folder, checkpoint, signature) and not (retry_failed and checkpoint["status"] == "review"):
                 continue
-            if checkpoint and checkpoint.get("signature") == signature and checkpoint.get("status") in {"submitted", "uncertain"}:
-                if not retry_failed:
-                    continue
-            value = {"page": number, "provider": provider, "model": model if provider == "volc-agent-plan" else engine,
+            if cloud and checkpoint and checkpoint.get("status") in {"submitted", "uncertain"} and not retry_failed:
+                break
+            value = {"page": number, "provider": provider, "model": model if cloud else engine,
                      "source_sha256": evidence["sha256"], "signature": signature, "updated_at": now(),
                      "status": "submitted", "blocks": []}
-            if checkpoint and provider == "volc-agent-plan":
-                previous = {field: checkpoint[field] for field in ("updated_at", "model", "status", "request_id", "usage")
+            if checkpoint and cloud:
+                previous = {field: checkpoint[field] for field in ("updated_at", "model", "status", "request_id", "task_id", "usage")
                             if field in checkpoint}
                 value["attempt_history"] = [*checkpoint.get("attempt_history", []), previous]
             path = directory / f"{number:04d}-{provider}.json"
@@ -405,14 +415,19 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
                             and checkpoint["status"] == "extracted"):
                         blocks = checkpoint["blocks"]
                         value = checkpoint
-                    elif provider == "volc-agent-plan":
+                    elif cloud:
                         with closing(pdf_page.render(scale=3, rev_byteorder=True)) as bitmap:
-                            payload = volc.page_payload(bitmap.to_pil(), model)
+                            payload = zhipu.page_payload(bitmap.to_pil(), model)
+                        value["request_id"] = payload["request_id"]
                         write_json(path, value)
-                        response = volc.request(payload, key)
-                        value.update(request_id=response.get("id"), usage=response.get("usage"))
-                        candidate = volc.decode(response)
+                        response = zhipu.request(payload, key)
+                        value.update(request_id=response.get("request_id") or payload["request_id"],
+                                     usage=response.get("usage"))
+                        if response.get("id"):
+                            value["task_id"] = response["id"]
+                        candidate = zhipu.decode(response)
                         blocks = normalized_blocks(candidate["blocks"], cloud=True)
+                        blocks = zhipu.join_split_formulas(pdf_page, blocks)
                         if not blocks:
                             with closing(pdf_page.get_textpage()) as original:
                                 if any(char.isalnum() for char in original.get_text_bounded()):
@@ -422,17 +437,18 @@ def parse(job, paper_id, provider, pages, allow_cloud, retry_failed, env_file):
                     figure_assets(pdf_page, folder, number, provider, blocks)
                     value.update(status="review" if any(b["issue"] for b in blocks) or
                                  (not blocks and provider == "local") else "extracted", blocks=blocks)
-                except volc.RequestFailure as error:
+                except zhipu.RequestFailure as error:
                     value.update(status="uncertain" if error.uncertain else "failed", issue=str(error))
                 except (ValueError, KeyError, TypeError, AttributeError, RuntimeError, OSError) as error:
-                    issue = str(error) if provider == "local" else "Agent Plan output requires page verification."
+                    issue = "GLM-OCR output requires page verification." if cloud else str(error)
                     value.update(status="failed", issue=issue)
             write_json(path, value)
             variants[provider] = value
             attempted.append(number)
-            if provider == "volc-agent-plan" and value["status"] in {"uncertain", "failed"}:
+            if cloud and value["status"] in {"uncertain", "failed"}:
                 break
-        summary = render_package(folder, evidence, states)
+        preferred = {str(number): provider for number in selected} if cloud else None
+        summary = render_package(folder, evidence, states, preferred)
     return {"paper": paper_id, "markdown": str(folder / "document.md"), "attempted": attempted,
             "pages": summary, "action_required": [
                 {"page": page["page"], "status": page["status"], "issue": page.get("issue")}

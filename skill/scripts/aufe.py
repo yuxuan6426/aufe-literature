@@ -12,7 +12,7 @@ from citations import doi, from_crossref, verify
 from common import identifier, public_url, read_json, write_json, write_text, writer_lock
 from formats import catalog, check_style, fetch, render
 from papers import adopt, proposal, report
-from parse_pdf import parse, review_layout
+from parse_pdf import CLOUD_PROVIDER, parse, review_layout
 from pilot import Pilot, registry
 
 
@@ -128,9 +128,10 @@ def parser():
     item = sub.add_parser("parse")
     item.add_argument("job", type=Path)
     item.add_argument("paper_id")
-    item.add_argument("--provider", choices=("local", "volc-agent-plan"), default="local")
+    item.add_argument("--provider", choices=("local", CLOUD_PROVIDER),
+                      help="Select a backend. Defaults to local, or GLM-OCR with --allow-cloud.")
     item.add_argument("--pages")
-    item.add_argument("--allow-cloud", action="store_true")
+    item.add_argument("--allow-cloud", action="store_true", help="Authorize sending the selected pages to a cloud backend.")
     item.add_argument("--retry-failed", action="store_true")
     workspace = Path(os.environ.get("AUFE_WORKSPACE") or Path.cwd())
     item.add_argument("--env", type=Path, default=workspace / ".env")
@@ -195,7 +196,8 @@ def execute(args):
         case "proposal":
             return proposal(args.job, read_json(args.input))
         case "parse":
-            return parse(args.job, args.paper_id, args.provider, args.pages, args.allow_cloud,
+            provider = args.provider or (CLOUD_PROVIDER if args.allow_cloud else "local")
+            return parse(args.job, args.paper_id, provider, args.pages, args.allow_cloud,
                          args.retry_failed, args.env)
         case "review-layout":
             return review_layout(args.job, args.paper_id, read_json(args.review))

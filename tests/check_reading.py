@@ -1,22 +1,24 @@
 """Offline regressions for editable Markdown, evidence links and cloud resumption."""
+from base64 import b64decode
 import json
 from pathlib import Path
 import shutil
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skill" / "scripts"))
 
+from aufe import execute, parser
 from browser_downloads import browser_download
 from common import digest, read_json
 from formats import catalog, render
 from papers import adopt, proposal
 from parse_pdf import normalized_blocks, parse, reviewed_blocks, table_markup
-from volc import RequestFailure
+from zhipu import join_split_formulas
 
 
 def cell(row, col, text, colspan=1, header=False):
@@ -35,7 +37,6 @@ class ReadingTests(unittest.TestCase):
         self.review = dict.fromkeys(("title_match", "authors_match", "year_match", "version_match", "full_text"), True)
         self.review.update(sha256=digest(self.pdf), note="synthetic fixture", visual_identity_note="fixture metadata")
         self.env = self.root / ".env"
-        self.env.write_text("VOLC_AGENT_API_KEY=synthetic-offline-key\n", encoding="utf-8")
 
     def test_browser_download_resumes_same_article_after_confirmed_completion(self):
         observation = {"browser": "chrome", "title": self.record["title"],
@@ -87,41 +88,121 @@ class ReadingTests(unittest.TestCase):
         self.assertLessEqual(len(name.encode("utf-8")), 150)
         self.assertEqual(digest(self.root / adopted["named_pdf"]), self.review["sha256"])
 
-    def test_cloud_package_uses_local_figures_and_editable_math_table(self):
-        block = {"bbox": [0.1, 0.1, 0.7, 0.6]}
+    def test_headerless_table_keeps_original_rows(self):
+        result = table_markup({"rows": 2, "cols": 2, "cells": [
+            cell(0, 0, "Method"), cell(0, 1, "AUROC"),
+            cell(1, 0, "Sample"), cell(1, 1, "78.2"),
+        ]})
+        self.assertEqual(result.count("<tr>"), 2)
+        self.assertIn("<td>Method</td>", result)
+        self.assertIn("<td>78.2</td>", result)
+        self.assertNotIn("<td></td>", result)
+
+    def test_adjacent_formula_rows_require_a_shared_printed_number(self):
+        page = Mock()
+        page.get_rotation.return_value = 0
         blocks = [
-            {**block, "kind": "formula", "text": r"I=\sum_i w_i x_i"},
-            {**block, "kind": "table", "text": "Observed data", "rows": 2, "cols": 2,
-             "cells": [cell(0, 0, "Columns", 2, True), cell(1, 0, "East"), cell(1, 1, "12.50")]},
-            {**block, "kind": "figure", "text": "Figure 1"},
+            {"kind": "formula", "text": "a=b", "bbox": [0.10, 0.13, 0.45, 0.157], "issue": ""},
+            {"kind": "formula", "text": "c=d", "bbox": [0.10, 0.160, 0.40, 0.18], "issue": ""},
         ]
-        response = {"id": "fixture", "status": "completed", "usage": {"input_tokens": 123},
-                    "output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps({"blocks": blocks})}]}]}
+        with patch("zhipu.equation_numbers", return_value=[("8", 0.46, 0.155)]):
+            result = join_split_formulas(page, blocks)
+            self.assertEqual(len(result), 1)
+            self.assertIn(r"\tag{8}", result[0]["text"])
+            self.assertIn("a=b", result[0]["text"])
+            self.assertIn("c=d", result[0]["text"])
+        with patch("zhipu.equation_numbers", return_value=[("8", 0.46, 0.145), ("9", 0.46, 0.172)]):
+            self.assertEqual(join_split_formulas(page, blocks), blocks)
+
+    def test_parse_cli_defaults_follow_cloud_authorization(self):
+        cli = parser()
+        for flags, provider, allowed in (
+            ([], "local", False),
+            (["--allow-cloud"], "zhipu-glm-ocr", True),
+            (["--provider", "local", "--allow-cloud"], "local", True),
+        ):
+            with self.subTest(flags=flags), patch("aufe.parse") as parse_document:
+                arguments = cli.parse_args(["parse", str(self.root), "paper", "--pages", "1",
+                                            "--env", str(self.env), *flags])
+                execute(arguments)
+                parse_document.assert_called_once_with(self.root, "paper", provider, "1", allowed, False, self.env)
+
+    def test_zhipu_package_uses_full_key_and_structured_layout(self):
+        key = "synthetic-offline-id.synthetic-offline-secret"
+        self.env.write_text(f'ZHIPU_API_KEY="{key}"\n', encoding="utf-8")
         paper = adopt(self.root, self.pdf, self.record, self.review)
-        with patch("volc.request", return_value=response) as request:
-            result = parse(self.root, paper["id"], "volc-agent-plan", "1", True, False, self.env)
+        response = {
+            "id": "fixture-task",
+            "request_id": "fixture-request",
+            "usage": {"total_tokens": 123},
+            "md_results": "Fixture fallback",
+            "data_info": {"pages": [{"width": 320, "height": 480}]},
+            "layout_details": [[
+                {"index": 0, "label": "title", "bbox_2d": [0.1, 0.1, 0.8, 0.2], "content": "OCR heading"},
+                {"index": 1, "label": "formula", "bbox_2d": [20, 100, 300, 130], "content": "$$x^2$$"},
+                {"index": 2, "label": "table", "bbox_2d": [20, 140, 300, 240],
+                 "content": "<table><tr><th colspan='2'>Columns</th></tr><tr><td>East</td><td>12.50</td></tr></table>"},
+                {"index": 3, "label": "image", "bbox_2d": [20, 250, 300, 310],
+                 "content": "![Image](https://example.org/figure.png)"},
+            ]],
+        }
+        with patch("zhipu.build_opener") as opener:
+            handler = opener.return_value.open
+            handler.return_value.__enter__.return_value.read.return_value = json.dumps(response).encode()
+            with self.assertRaisesRegex(ValueError, "--allow-cloud"):
+                parse(self.root, paper["id"], "zhipu-glm-ocr", "1", False, False, self.env)
+            handler.assert_not_called()
+            result = parse(self.root, paper["id"], "zhipu-glm-ocr", "1", True, False, self.env)
             self.assertEqual(result["attempted"], [1])
-            self.assertEqual(parse(self.root, paper["id"], "volc-agent-plan", "1", True, False, self.env)["attempted"], [])
-            self.assertEqual(request.call_count, 1)
-        folder = Path(result["markdown"]).parent
-        moved = self.root / "moved"
-        shutil.copytree(folder, moved)
-        markdown = (moved / "document.md").read_text(encoding="utf-8")
-        self.assertIn(r"I=\sum_i w_i x_i", markdown)
+            self.assertEqual(result["pages"], [{"page": 1, "status": "extracted", "provider": "zhipu-glm-ocr"}])
+            self.assertEqual(parse(self.root, paper["id"], "zhipu-glm-ocr", "1", True, False, self.env)["attempted"], [])
+            handler.assert_called_once()
+            request = handler.call_args.args[0]
+            self.assertEqual(request.full_url, "https://open.bigmodel.cn/api/paas/v4/layout_parsing")
+            self.assertEqual(request.get_header("Authorization"), f"Bearer {key}")
+            payload = json.loads(request.data)
+            self.assertEqual(payload["model"], "glm-ocr")
+            self.assertEqual(set(payload), {"model", "file", "request_id"})
+            encoding, image = payload["file"].split(",", 1)
+            self.assertEqual(encoding, "data:image/png;base64")
+            self.assertTrue(b64decode(image).startswith(b"\x89PNG\r\n\x1a\n"))
+        folder = self.root / "moved"
+        shutil.copytree(Path(result["markdown"]).parent, folder)
+        markdown = (folder / "document.md").read_text(encoding="utf-8")
+        self.assertIn("### OCR heading", markdown)
+        self.assertIn("$$\nx^2\n$$", markdown)
         self.assertIn('colspan="2"', markdown)
         self.assertIn("12.50", markdown)
-        self.assertEqual(len(list((moved / "figures").glob("*.png"))), 1)
-        manifest = read_json(moved / "parse-manifest.json")
-        self.assertEqual(digest(moved / manifest["source_pdf"]), manifest["source_sha256"])
-        self.assertEqual(manifest["checkpoints"]["1"]["volc-agent-plan"]["request_id"], "fixture")
+        self.assertNotIn("example.org/figure.png", markdown)
+        self.assertEqual(len(list((folder / "figures").glob("*.png"))), 1)
+        receipt = folder / "parse-manifest.json"
+        manifest = read_json(receipt)
+        self.assertEqual(digest(folder / manifest["source_pdf"]), manifest["source_sha256"])
+        checkpoint = manifest["checkpoints"]["1"]["zhipu-glm-ocr"]
+        self.assertEqual(checkpoint["request_id"], "fixture-request")
+        self.assertEqual(checkpoint["task_id"], "fixture-task")
+        self.assertEqual(checkpoint["usage"], {"total_tokens": 123})
+        self.assertNotIn(key, receipt.read_text(encoding="utf-8"))
 
-    def test_uncertain_response_is_not_automatically_replayed(self):
+    def test_zhipu_timeout_retains_client_receipt_and_stops_batch(self):
+        image = Image.new("RGB", (320, 480), "white")
+        image.save(self.pdf, save_all=True, append_images=[image])
+        self.review["sha256"] = digest(self.pdf)
+        self.env.write_text("ZHIPU_API_KEY=synthetic-offline-id.synthetic-offline-secret\n", encoding="utf-8")
         paper = adopt(self.root, self.pdf, self.record, self.review)
-        with patch("volc.request", side_effect=RequestFailure("Uncertain", uncertain=True)) as request:
-            result = parse(self.root, paper["id"], "volc-agent-plan", "1", True, False, self.env)
+        with patch("zhipu.build_opener") as opener:
+            handler = opener.return_value.open
+            handler.side_effect = TimeoutError()
+            result = parse(self.root, paper["id"], "zhipu-glm-ocr", "1-2", True, False, self.env)
+            self.assertEqual(result["attempted"], [1])
             self.assertEqual(result["action_required"][0]["status"], "uncertain")
-            parse(self.root, paper["id"], "volc-agent-plan", "1", True, False, self.env)
-            self.assertEqual(request.call_count, 1)
+            self.assertEqual(parse(self.root, paper["id"], "zhipu-glm-ocr", "1-2", True, False, self.env)["attempted"], [])
+            handler.assert_called_once()
+            request_id = json.loads(handler.call_args.args[0].data)["request_id"]
+        folder = Path(result["markdown"]).parent
+        checkpoints = read_json(folder / "parse-manifest.json")["checkpoints"]
+        self.assertEqual(checkpoints["1"]["zhipu-glm-ocr"]["request_id"], request_id)
+        self.assertFalse(checkpoints.get("2"))
 
     def test_proposal_has_relative_page_and_citation(self):
         paper = adopt(self.root, self.pdf, self.record, self.review)

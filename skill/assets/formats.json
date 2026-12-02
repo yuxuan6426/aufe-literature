@@ -17,13 +17,15 @@
         "baseline_checked_at": "2026-11-30T13:48:49+08:00"
       },
       "effective": "2026-07-01",
-      "last_reviewed": "2026-11-30",
-      "csl_sha256": "3b5ab6249ce23b57954c9a4a67e0df422d8759b0573cae7e7de2f2ef94895faf",
+      "last_reviewed": "2026-12-02",
+      "csl_sha256": "848c391d2f245d78d14e933bd560f2592e03acc4dfb3f39488aff685cabf5b4d",
       "csl_title": "China National Standard GB/T 7714-2025 (numeric, 中文)",
       "csl_updated": "2026-05-10T09:37:36+08:00",
       "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
       "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+      "csl_local_changes": "Select preprints and datasets before the generic container-title branch.",
       "verified_types": [
+        "article",
         "article-journal"
       ],
       "verified_languages": [
@@ -46,13 +48,15 @@
         "baseline_checked_at": "2026-11-30T13:48:49+08:00"
       },
       "effective": "2026-07-01",
-      "last_reviewed": "2026-11-30",
-      "csl_sha256": "499b234519c2f0f7b56d201137a4df5f19b993c5fa4ceb3ad8b870fef82d0132",
+      "last_reviewed": "2026-12-02",
+      "csl_sha256": "a4958b2432637dfede1aeacbcb932b606fbaf04762d0b8fea0dd1981ec37b7bb",
       "csl_title": "China National Standard GB/T 7714-2025 (author-date, 中文)",
       "csl_updated": "2026-05-10T09:40:31+08:00",
       "csl_license": "http://creativecommons.org/licenses/by-sa/3.0/",
       "csl_source": "https://github.com/citation-style-language/styles/tree/2af1e5307375f5471e6c20a4050af5f5e41aacf2",
+      "csl_local_changes": "Select preprints and datasets before the generic container-title branch.",
       "verified_types": [
+        "article",
         "article-journal"
       ],
       "verified_languages": [

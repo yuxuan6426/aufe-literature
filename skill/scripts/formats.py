@@ -1,6 +1,7 @@
 """Versioned source checks and CSL rendering."""
 import hashlib
 import re
+import ssl
 import subprocess
 from datetime import timedelta
 from difflib import SequenceMatcher
@@ -99,7 +100,12 @@ def source_check(spec, fetcher=fetch, keep_text=False):
         public_url(final)
         fingerprint_value, extracted = fingerprint(content, media, charset, spec)
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
-        status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+        if isinstance(error, HTTPError):
+            status = f"HTTP {error.code}"
+        elif isinstance(getattr(error, "reason", error), ssl.SSLCertVerificationError):
+            status = "TLS certificate verification failed"
+        else:
+            status = type(error).__name__
         return {"status": "unavailable", "checked_at": instant, "official_url": spec["url"], "reason": status}
     baseline = spec.get("sha256")
     answer = {"status": "unchanged" if baseline == fingerprint_value else "source_changed" if baseline else "baseline_required",
@@ -156,7 +162,19 @@ def style_path(style):
 
 def style_item(style, record, index, draft):
     item = to_csl(record, index)
-    if not style["id"].startswith("gb7714-2025-") or item["type"] != "article-journal":
+    if not style["id"].startswith("gb7714-2025-"):
+        return item
+    if item["type"] == "article":
+        item["medium"] = "OL"
+        if "publisher" not in item and item.get("container-title"):
+            item["publisher"] = item["container-title"]
+        if "URL" not in item and (ident := doi(item.get("DOI"))):
+            item["URL"] = "https://doi.org/" + quote(ident, safe="/:()")
+            item.pop("DOI")
+        if not draft and not {"accessed", "URL"}.issubset(item):
+            raise ValueError("GB/T 7714-2025 preprints require the verified access date and a public access path.")
+        return item
+    if item["type"] != "article-journal":
         return item
     carrier = record.get("carrier", "online" if item.get("URL") or item.get("DOI") else "print")
     if carrier not in {"print", "online"}:

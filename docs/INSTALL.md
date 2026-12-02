@@ -16,16 +16,20 @@ pwsh -NoProfile -File .\setup.ps1 doctor
 
 1. **安财**。按 [官方扩展指引](https://learn.chatgpt.com/docs/chrome-extension) 连接 Chrome 或 Edge，复用已经登录的 [安财 WebVPN](https://vpn.aufe.edu.cn/portal/#!/service) 会话。Skill 从图书馆馆藏进入数据库，通过页面控件提交检索、打开题录并下载允许代理取得的单篇 PDF。复核机构身份、题录、页数和哈希，再交付按题录命名的原件。身份验证需要本人操作时，在原标签页完成后由 Skill 继续。
 2. **本地**。用上一步收录的 PDF 先解析一页版面较丰富的原文，核对公式、表格、页码链接和 PDF 哈希。独立解析诊断可使用本机已有、已授权的样例 PDF。未识别块保留待核标记。
-3. **Agent Plan**。在安装诊断显示的 `workspace` 目录内配置 `.env` 和 `VOLC_AGENT_API_KEY`。用确认可提交给第三方的样例页选择 `--provider volc-agent-plan --allow-cloud --pages 11`。核对原页、模型回执和输出文件。状态不明的调用先查回执或用量。
+3. **智谱 GLM-OCR**。在安装诊断显示的 `workspace` 目录内，将智谱开放平台的标准 API Key 填入 `.env` 的 `ZHIPU_API_KEY`。选一页可提交给第三方的样例，运行 `--allow-cloud --pages 5`，其中 `5` 是样例的原 PDF 页码。核对原页、模型回执和输出文件。状态不明的调用先查回执或用量。
 
 代理可运行这些命令复验。将 `RUNNER` 换成已安装 Skill 的 `scripts/run.ps1`，将 `JOB`、`PAPER_ID` 换成实际任务路径和 `adopt` 返回的标识。
 
 ```powershell
-pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --pages 11
-pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --provider volc-agent-plan --allow-cloud --pages 11
+pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --pages 5
+pwsh -NoProfile -File RUNNER parse JOB PAPER_ID --allow-cloud --pages 5
 ```
 
-本地功能可以先使用。完整首测同时检查安财与 Agent Plan。出版物 PDF 与真实回执保存在个人任务目录。
+本地功能可以先使用。完整首测同时检查安财与 [GLM-OCR](../skill/references/parsing.md)。出版物 PDF 与真实回执保存在个人任务目录。
+
+## Edge 的馆藏验收范围
+
+Edge 已通过安财 WebVPN 的 SpringerLink 单篇下载验收。IEEE ASPP 的跳转在测试设备上被浏览器连接器拦截。遇到同类提示时，按 [馆藏下载状态](../skill/references/databases.md#下载状态与续跑) 记录当前库的入口和断点。用户可在原 Edge 窗口沿校方授权入口继续，文件完成后由 Skill 复核和收录。馆藏覆盖以各库实际下载结果为准。 [新设备实测](VALIDATION.md#edge-与智谱-glm-ocr-实测)
 
 ## Chrome 的安财代理下载设置
 

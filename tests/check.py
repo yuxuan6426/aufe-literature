@@ -1,6 +1,7 @@
 """Validate citation decisions, renderer cues, and the pilot gate offline."""
 from pathlib import Path
 import shutil
+import ssl
 import sys
 import tempfile
 import unittest
@@ -128,6 +129,10 @@ class FormatTests(unittest.TestCase):
         self.assertEqual(source_check(spec, updated)["observed_version"], "v.2")
         offline = lambda url: (_ for _ in ()).throw(URLError("offline"))
         self.assertEqual(source_check(spec, offline)["status"], "unavailable")
+        cert_error = lambda url: (_ for _ in ()).throw(URLError(ssl.SSLCertVerificationError(1, "test")))
+        certificate_check = source_check(spec, cert_error)
+        self.assertEqual(certificate_check["status"], "unavailable")
+        self.assertEqual(certificate_check["reason"], "TLS certificate verification failed")
         challenge = lambda url: (b"<body>Access verification</body>", "text/html", "utf-8", url)
         self.assertEqual(source_check(spec, challenge)["status"], "unavailable")
         with tempfile.TemporaryDirectory() as temp:
@@ -165,6 +170,32 @@ class FormatTests(unittest.TestCase):
         item = {**catalog()["apa7"], "status": "candidate"}
         with tempfile.TemporaryDirectory() as temp, self.assertRaisesRegex(ValueError, "pending verification"):
             render(temp, item, [SUPPLIED], check=False)
+
+    @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required for output checks")
+    def test_gb7714_preprint_exports_type_version_and_verified_dates(self):
+        record = {
+            "id": "preprint", "title": "Sample evidence", "authors": ["Ada Chen"],
+            "venue": "arXiv", "type": "manuscript", "version": "preprint", "language": "en",
+            "url": "https://arxiv.org/abs/2601.12345v2",
+            "year": 2026, "issued_date": "2026-01-20", "accessed": "2026-01-29",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            for style_id in ("gb7714-2025-numeric", "gb7714-2025-author-date"):
+                with self.subTest(style=style_id):
+                    style = catalog()[style_id]
+                    result = render(temp, style, [{"status": "verified", "corrected": record}], check=False)
+                    bibliography = Path(result["markdown"]).read_text(encoding="utf-8")
+                    self.assertIn("PP/OL", bibliography)
+                    self.assertIn("V2", bibliography)
+                    self.assertIn("arXiv", bibliography)
+                    self.assertIn("2026-01-20", bibliography)
+                    self.assertIn("2026-01-29", bibliography)
+                    canonical = read_json(result["csl_json"])[0]
+                    self.assertEqual(canonical["type"], "article")
+                    self.assertEqual(canonical["version"], "2")
+                    missing = {key: value for key, value in record.items() if key != "accessed"}
+                    with self.assertRaisesRegex(ValueError, "verified access date"):
+                        render(temp, style, [{"status": "verified", "corrected": missing}], check=False)
 
 
 if __name__ == "__main__":

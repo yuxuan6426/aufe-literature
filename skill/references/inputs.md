@@ -10,7 +10,7 @@
 | `aufe verify JOB INPUT` | JSON 数组，每项有 `reference`、`sources` 和 `evidence_complete`，输出 `reference-verification.md` 和可复用的 JSON。 |
 | `aufe adopt JOB PDF RECORD REVIEW` | 检查 PDF 并写入 `papers/<id>/source.pdf`、`evidence.json` 和本地逐页 `pages.json`。优先用 Poppler，缺失或失败时用 PDFium。 |
 | `aufe browser-download JOB ID [OBSERVATION]` | 记录或读取指定 Chrome 或 Edge 论文下载的状态，写入 `browser-downloads/<id>.json`。 |
-| `aufe parse JOB PAPER_ID` | 生成可携带的 Markdown 阅读包。通过 `--pages 1,3-5` 限定原 PDF 页。通过 `--provider volc-agent-plan --allow-cloud` 显式选择可传云的材料。 |
+| `aufe parse JOB PAPER_ID` | 生成可携带的 Markdown 阅读包。通过 `--pages 1,3-5` 限定原 PDF 页。允许传云的材料可加 `--allow-cloud` 调用智谱 GLM-OCR。|
 | `aufe report JOB INPUT` | 生成 Markdown 阅读报告。报告的每条关键内容应在 `evidence` 给出页码或摘要来源。 |
 | `aufe proposal JOB INPUT` | 按开题依据、研究问题、方法、数据、可行性、进度和证据生成 Markdown 草稿，可选传入当届模板。 |
 | `aufe format JOB ID RECORDS` | 读取核验输出，生成 Markdown 和 CSL JSON。通过 `--document` 提供使用 `[@id]` 的稿件，`--output-name` 为同体例的不同稿件各建子目录。`ID=auto` 选择 GB/T 7714—2025 顺序编码。 |
@@ -19,7 +19,7 @@
 
 ## 核验和 PDF
 
-`reference` 可带 `raw` 保存原条目。对 `title, authors, venue, year, volume, issue, pages, article_number, doi, version` 按实际字段核对。中文姓名可作为字符串，按给定顺序保留。西文姓名优先使用 CSL 型 `{"given":"...","family":"..."}`。来源需要题名、作者、公开 `source_url`，和 `source_kind`（`publisher`、`journal-toc`、`registration`、`institutional-index` 或搜索线索 `lead`）。只有在所需题录字段已核对并解释差异后才标 `evidence_complete: true`。结论保留原条目、候选、对照字段和出版状态。
+`reference` 可带 `raw` 保存原条目。对 `title, authors, venue, year, volume, issue, pages, article_number, doi, version` 按实际字段核对。中文姓名可作为字符串，按给定顺序保留。西文姓名优先使用 CSL 型 `{"given":"...","family":"..."}`。来源需要题名、作者、公开 `source_url`，和 `source_kind`（`publisher`、`journal-toc`、`registration`、`institutional-index` 或搜索线索 `lead`）。只有在所需题录字段已核对并解释差异后才标 `evidence_complete: true`。结论保留原条目、候选、对照字段和出版状态。预印本用 `version: "preprint"` 或 `type: "article"`，并在来源中保留实际访问的 `url`、`accessed`、已知的 `issued_date` 与 `version_number`。
 
 `adopt` 的 RECORD 必须包含 `title, authors, year, version, source_url`，可带 `doi, acquisition`。REVIEW 包含当前 SHA-256 的 `sha256`、核对过程 `note`、`title_match, authors_match, year_match, version_match, full_text`。文字层缺少题名或作者时补 `visual_identity_note`，指向实际页码和肉眼看到的信息。浏览器下载或用户提供均保存原始字节。
 

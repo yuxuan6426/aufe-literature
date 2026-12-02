@@ -3,7 +3,7 @@ import html
 import re
 import unicodedata
 from itertools import groupby
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 from common import public_url
 
@@ -155,7 +155,8 @@ def verify(query, candidate_records, evidence_complete=False):
         corrected = {field: value for field, value in checked.items()}
         if query.get("id"):
             corrected["id"] = query["id"]
-        for field in ("type", "language", "publisher", "publisher_place", "editors", "accessed", "url", "carrier", "issued_date"):
+        for field in ("type", "language", "publisher", "publisher_place", "editors", "accessed", "url",
+                      "carrier", "issued_date", "version_number"):
             values = [record[field] for record in matches if present(record.get(field))]
             if values and all(value == values[0] for value in values):
                 corrected[field] = values[0]
@@ -177,6 +178,17 @@ def to_csl(record, index=1):
     if item.get("URL"):
         public_url(item["URL"])
     item.update(id=record.get("id", f"ref-{index}"), type=record.get("type", "article-journal"))
+    if record.get("version") == "preprint" or item["type"] == "preprint":
+        item["type"] = "article"
+    if item["type"] == "article":
+        version = record.get("version_number")
+        url = urlsplit(item.get("URL", ""))
+        if not version and url.hostname in {"arxiv.org", "www.arxiv.org"} and url.path.startswith(("/abs/", "/pdf/")):
+            match = re.search(r"v(\d+)(?:\.pdf)?$", url.path)
+            if match:
+                version = match[1]
+        if version:
+            item["version"] = re.sub(r"^[vV](?=\d)", "", str(version))
     for role, output in (("authors", "author"), ("editors", "editor")):
         if record.get(role):
             item[output] = [name if isinstance(name, dict) else {"literal": name} for name in record[role]]
@@ -201,7 +213,9 @@ def from_crossref(work):
     online = work.get("published-online", {}).get("date-parts", [[]])[0]
     print_date = work.get("published-print", {}).get("date-parts", [[]])[0]
     issue_date = work.get("journal-issue", {}).get("published-print", {}).get("date-parts", [[]])[0]
-    issued = print_date or issue_date or work.get("issued", {}).get("date-parts", [[]])[0] or online
+    posted = work.get("posted", {}).get("date-parts", [[]])[0]
+    issued = print_date or issue_date or work.get("issued", {}).get("date-parts", [[]])[0] or online or posted
+    preprint = work.get("type") == "posted-content" and work.get("subtype") == "preprint"
     ident = doi(work.get("DOI"))
     if not ident:
         raise ValueError("Crossref record lacks a valid DOI.")
@@ -213,10 +227,13 @@ def from_crossref(work):
               "venue": (work.get("container-title") or [""])[0], "year": issued[0] if issued else None,
               "volume": work.get("volume"), "issue": work.get("issue"), "pages": work.get("page"),
               "article_number": work.get("article-number"), "doi": ident, "language": work.get("language"),
-              "type": CROSSREF_TYPES.get(work.get("type")),
-              "version": "issue" if print_date or work.get("issue") else None,
+              "type": "article" if preprint else CROSSREF_TYPES.get(work.get("type")),
+              "version": "preprint" if preprint else "issue" if print_date or work.get("issue") else None,
               "online_year": online[0] if online else None, "source_kind": "registration",
               "source_url": "https://doi.org/" + quote(ident, safe="/:"),
               "updates": list(dict.fromkeys(item["type"] for entries in relations.values() for item in entries)),
               "publication_relations": relations}
+    if preprint and len(issued) >= 3:
+        year, month, day = issued[:3]
+        record["issued_date"] = f"{year:04d}-{month:02d}-{day:02d}"
     return {field: value for field, value in record.items() if present(value)}

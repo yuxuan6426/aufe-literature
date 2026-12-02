@@ -458,6 +458,15 @@
           <text macro="title"/>
           <text macro="creation-accessed-date"/>
         </else-if>
+        <else-if type="article dataset" match="any">
+          <!-- 8.14 数据集、8.15 预印本 -->
+          <text macro="title"/>
+          <text macro="version"/>
+          <group>
+            <text macro="publisher"/>
+            <text macro="creation-accessed-date"/>
+          </group>
+        </else-if>
         <else-if type="chapter entry-dictionary entry-encyclopedia" variable="container-title" match="any">
           <!-- 8.3 图书中的析出文献或 -->
           <group delimiter="//">
@@ -494,15 +503,6 @@
           <group delimiter="&#8195;">
             <text variable="number"/>
             <text macro="title"/>
-          </group>
-        </else-if>
-        <else-if type="article dataset" match="any">
-          <!-- 8.14 数据集、8.15 预印本 -->
-          <text macro="title"/>
-          <text macro="version"/>
-          <group>
-            <text macro="publisher"/>
-            <text macro="creation-accessed-date"/>
           </group>
         </else-if>
         <else-if type="book classic map patent report" variable="publisher" match="any">

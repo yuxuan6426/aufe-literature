@@ -50,7 +50,7 @@ function Test-Models {
 function Get-Status {
     $state = [ordered]@{workspace=$Workspace; runtime=$runtime; skill=$SkillPath; python=$false; dependencies=$false;
                        models=(Test-Models); pandoc=$false; skill_files=(Test-Path -LiteralPath (Join-Path $SkillPath 'SKILL.md'));
-                       workspace_bound=$false; cloud_key=$false}
+                       workspace_bound=$false; zhipu_ocr_key=$false}
     if (Test-Path -LiteralPath $exe) {
         & $exe -B -I -c "import sys,sysconfig; assert sys.version_info[:2]==(3,12) and sysconfig.get_platform()=='win-amd64'" 2>$null
         $state.python = $LASTEXITCODE -eq 0
@@ -63,9 +63,9 @@ function Get-Status {
         $state.workspace_bound = $saved.workspace -eq $Workspace
     }
     if (Test-Path -LiteralPath $dotenv) {
-        $state.cloud_key = [bool](Select-String -LiteralPath $dotenv -Quiet -Pattern '^\s*(?:export\s+)?VOLC_AGENT_API_KEY\s*=\s*[^\s#]+')
+        $state.zhipu_ocr_key = [bool](Select-String -LiteralPath $dotenv -Quiet -CaseSensitive -Pattern '^\s*(?:export\s+)?ZHIPU_API_KEY\s*=\s*(?:"[A-Za-z0-9._~+/-]+=*"|''[A-Za-z0-9._~+/-]+=*''|[A-Za-z0-9._~+/-]+=*)\s*$')
     }
-    $state.cloud_key = $state.cloud_key -or [bool]$env:VOLC_AGENT_API_KEY
+    $state.zhipu_ocr_key = $state.zhipu_ocr_key -or $env:ZHIPU_API_KEY -cmatch '^[A-Za-z0-9._~+/-]+=*$'
     $state.local_ready = $state.python -and $state.dependencies -and $state.models -and $state.pandoc -and $state.skill_files -and $state.workspace_bound
     return $state
 }
