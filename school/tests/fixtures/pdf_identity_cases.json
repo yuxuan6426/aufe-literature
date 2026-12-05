@@ -1,0 +1,1171 @@
+[
+ {
+  "group": "doi",
+  "name": "a label glued to its resolver URL",
+  "text": "DOIhttps://doi.org/\n10.1000/target.\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a label glued to its resolver URL, with the title",
+  "text": "Nutrition and health in a long article title\nDOIhttps://doi.org/\n10.1000/target.\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a cover's article link (Taylor & Francis)",
+  "text": "To link to this article: https://doi.org/10.1000/target\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a cover's article link (Taylor & Francis), with the title",
+  "text": "Nutrition and health in a long article title\nTo link to this article: https://doi.org/10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a label without a colon",
+  "text": "DOI 10.1000/target\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a label without a colon, with the title",
+  "text": "Nutrition and health in a long article title\nDOI 10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a pre-proof cover",
+  "text": "DOI:https://doi.org/10.1000/target\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a pre-proof cover, with the title",
+  "text": "Nutrition and health in a long article title\nDOI:https://doi.org/10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a label glued to the DOI (Thieme)",
+  "text": "DOI10.1000/target\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a label glued to the DOI (Thieme), with the title",
+  "text": "Nutrition and health in a long article title\nDOI10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a bibliography block (Thieme)",
+  "text": "Bibliography\nHorm Metab Res 2024; 56: 890–899\nDOI    10.1000/target\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a bibliography block (Thieme), with the title",
+  "text": "Nutrition and health in a long article title\nBibliography\nHorm Metab Res 2024; 56: 890–899\nDOI    10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a running line (BMJ)",
+  "text": "Whelan BM, et al. Br J Sports Med 2026;60:36–43. doi:10.1000/target\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a running line (BMJ), with the title",
+  "text": "Nutrition and health in a long article title\nWhelan BM, et al. Br J Sports Med 2026;60:36–43. doi:10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "upper case",
+  "text": "https://doi.org/10.1000/TARGET\nAbstract\nBody",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "upper case, with the title",
+  "text": "Nutrition and health in a long article title\nhttps://doi.org/10.1000/TARGET\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "broken after the prefix (The Lancet)",
+  "text": "Journal\nhttps://doi.org/10.1016/\nS2665-9913(25)00091-8\nAbstract",
+  "doi": "10.1016/S2665-9913(25)00091-8",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "broken after '10.' and inside its suffix (eClinicalMedicine)",
+  "text": "eClinicalMedicine\n2026;91: 103705\nPublished Online 18\nDecember 2025\nhttps://doi.org/10.\n1016/j.eclinm.2025.\n103705\nwww.thelancet.com Vol 91 January, 2026 1\nArticles",
+  "doi": "10.1016/j.eclinm.2025.103705",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "another DOI broken the same way is not the article",
+  "text": "eClinicalMedicine\n2026;91: 103705\nPublished Online 18\nDecember 2025\nhttps://doi.org/10.\n1016/j.eclinm.2025.\n103706\nwww.thelancet.com Vol 91 January, 2026 1\nArticles",
+  "doi": "10.1016/j.eclinm.2025.103705",
+  "title": "",
+  "expected": "unverified"
+ },
+ {
+  "group": "doi",
+  "name": "broken after a hyphen (British Journal of Cancer)",
+  "text": "Journal\nhttps://doi.org/10.1038/s41416-026-\n03614-8\nAbstract",
+  "doi": "10.1038/s41416-026-03614-8",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "broken after doi.org (Oxford Academic)",
+  "text": "Journal\nhttps://doi.org\n /10.1093/jpp/rgag123\nAbstract",
+  "doi": "10.1093/jpp/rgag123",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a space after the prefix (British Journal of Haematology)",
+  "text": "Journal\nDOI: 10.1111/ bjh.70912\nAbstract",
+  "doi": "10.1111/bjh.70912",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "its last digit split off (British Journal of Social Psychology)",
+  "text": "Journal\nDOI: 10.1111/bjso.7014 0  \nAbstract",
+  "doi": "10.1111/bjso.70140",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "typographic dashes and a soft hyphen",
+  "text": "Journal\nhttps://doi.org/10.1245/s10434‐026‐20785­‐z\nAbstract",
+  "doi": "10.1245/s10434-026-20785-z",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a control character after it",
+  "text": "Journal\nhttps://doi.org/10.1245/s10434-026-20785-z\b\nAbstract",
+  "doi": "10.1245/s10434-026-20785-z",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a page anchor after it (The Journal of Physiology)",
+  "text": "Journal\n(https://doi.org/10.1113/JP284198#support-information-section).\nAbstract",
+  "doi": "10.1113/jp284198",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "not part of the longer DOI 10.1000/abc.123",
+  "text": "Journal\nhttps://doi.org/10.1000/abc.123\nAbstract",
+  "doi": "10.1000/abc",
+  "title": "",
+  "expected": "unverified"
+ },
+ {
+  "group": "doi",
+  "name": "not part of the longer DOI 10.1000/abc-2",
+  "text": "Journal\nhttps://doi.org/10.1000/abc-2\nAbstract",
+  "doi": "10.1000/abc",
+  "title": "",
+  "expected": "unverified"
+ },
+ {
+  "group": "doi",
+  "name": "not part of the longer DOI 10.1000/abc/9002528",
+  "text": "Journal\nhttps://doi.org/10.1000/abc/9002528\nAbstract",
+  "doi": "10.1000/abc",
+  "title": "",
+  "expected": "unverified"
+ },
+ {
+  "group": "doi",
+  "name": "followed by a full stop",
+  "text": "Journal\ndoi:10.1000/abc.\nAbstract",
+  "doi": "10.1000/abc",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a versioned link to the same article is no other DOI (Oxford Academic)",
+  "text": "Journal\nhttps://doi.org/10.1093/bjd/ljag474/9002528\nAbstract",
+  "doi": "10.1093/bjd/ljag474",
+  "title": "An unrelated long title of something else",
+  "expected": "unverified"
+ },
+ {
+  "group": "doi",
+  "name": "under the journal's former prefix (Annals of Internal Medicine, 10.1059 to 10.7326)",
+  "text": "Increasing Prevalence of Knee Pain\ndoi:10.1059/0003-4819-155-11-201112060-00004\nAbstract",
+  "doi": "10.7326/0003-4819-155-11-201112060-00004",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "doi",
+  "name": "a short suffix under another prefix is another DOI",
+  "text": "Journal\ndoi:10.1059/abc.12\nAbstract",
+  "doi": "10.7326/abc.12",
+  "title": "",
+  "expected": "mismatch"
+ },
+ {
+  "group": "title",
+  "name": "across line breaks, hyphenation and soft hyphens (British Journal of Haematology)",
+  "text": "Ageing and female sex progressively remodel B-­ and T-­ cell \ncompartments\nSummary",
+  "doi": "10.1111/bjh.70912",
+  "title": "Ageing and female sex progressively remodel B‐ and T‐cell compartments",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "line numbers on their own lines (Oxford Academic accepted manuscript)",
+  "text": "© The Author(s) 2026.\n1 \nRedefining Cardiometabolic Disease: Expert Consensus on the \n1 \nCardioVascular–Kidney–Liver–Metabolic (CVKLM) Multiorgan Staging  \n2 \n3 \nGuillaume Baudry, MD, PhD\n4 ",
+  "doi": "10.1093/eurjpc/zwag563",
+  "title": "Redefining Cardiometabolic Disease: Expert Consensus on the CardioVascular–Kidney–Liver–Metabolic (CVKLM) Multiorgan Staging",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "line numbers at the ends of lines (Oxford Academic accepted manuscript)",
+  "text": "1 \nRedefining Cardiometabolic Disease: Expert Consensus on the 1 \nCardioVascular–Kidney–Liver–Metabolic (CVKLM) Multiorgan Staging  2 \n 3 \nGuillaume Baudry, MD, PhD, 4 ",
+  "doi": "10.1093/eurjpc/zwag563",
+  "title": "Redefining Cardiometabolic Disease: Expert Consensus on the CardioVascular–Kidney–Liver–Metabolic (CVKLM) Multiorgan Staging",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "author superscripts and a year at its end (Veterinary Record)",
+  "text": "Disease of South American camelids in England and Wales:\nAnalysis of diagnoses\nbetween 2012 and 2021\nSonja Jeckel\n1\nCarissa Chow\n2\n1\nRoyal Veterinary College\nAbstract",
+  "doi": "10.1002/vetr.71218",
+  "title": "Disease of South American camelids in England and Wales: Analysis of diagnoses between 2012 and 2021",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "OCR splitting a word in an old scan (British Journal of Haematology 1980)",
+  "text": "Britishjournal ojtiaematology, 1980, 45, 187-193.\nAnnotation\nIMMUNOTHERAPY I N THE TREATMENT OF ACUTE LEUKAEMIA\nAlthough the phenomenon of tuniour rejection",
+  "doi": "10.1111/j.1365-2141.1980.tb07137.x",
+  "title": "IMMUNOTHERAPY IN THE TREATMENT OF ACUTE LEUKAEMIA",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "markup and an escaped ampersand in the Crossref title",
+  "text": "Moghat, the roots of Glossostemon bruguieri (Desf.) as a\n nutraceutical against metabolic syndrome & more\nAbstract",
+  "doi": "10.1093/jpp/rgag123",
+  "title": "Moghat, the roots of\n <i>Glossostemon bruguieri</i>\n (Desf.) as a nutraceutical against metabolic syndrome &amp; more",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "a numeric entity in the Crossref title",
+  "text": "Moghat, the roots of Glossostemon bruguieri (Desf.) as a\n nutraceutical against metabolic syndrome & more\nAbstract",
+  "doi": "10.1093/jpp/rgag123",
+  "title": "Moghat, the roots of Glossostemon bruguieri (Desf.) as a nutraceutical against metabolic syndrome &#38; more",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "Greek letters dropped on both sides",
+  "text": "Autophagy \nlimits steady-\nstate IL-1α \nexpression to \nrestrain innate \nimmunity\n",
+  "doi": "10.1038/x",
+  "title": "Autophagy limits steady-state IL-1α expression to restrain innate immunity",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "a ligature extracted as '!' (Biomaterials 1999)",
+  "text": "Biomaterials 20 (1999)\nBioactive ceramics: the e!ect of surface reactivity on bone formation and bone cell function\nP. Ducheyne",
+  "doi": "10.1016/x",
+  "title": "Bioactive ceramics: the effect of surface reactivity on bone formation and bone cell function",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "an OCR misread letter (Journal of Bone and Joint Surgery 2005)",
+  "text": "THE IMPACT OF DIABETES ON PATIENT OUTCOMES AETER ANKLE FRACTURE\nBY SHANTI P. GANESH",
+  "doi": "10.2106/x",
+  "title": "The impact of diabetes on patient outcomes after ankle fracture",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "Greek letters extracted as Latin ones (Journal of Bone and Mineral Research)",
+  "text": "Particulate Wear Debris Activates Protein Tyrosine Kinases and Nuclear Factor kB, Which Down-Regulates Type I Collagen Synthesis",
+  "doi": "10.1359/x",
+  "title": "Particulate Wear Debris Activates Protein Tyrosine Kinases and Nuclear Factor κB, Which Down‐Regulates Type I Collagen Synthesis",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "a short title inside another article's title, with that article's DOI",
+  "text": "Nonalcoholic Fatty Liver Disease in Adults: Current Concepts\nhttps://doi.org/10.1210/endrev/bnz009",
+  "doi": "10.1038/nrdp.2015.80",
+  "title": "Nonalcoholic fatty liver disease",
+  "expected": "mismatch"
+ },
+ {
+  "group": "title",
+  "name": "a short title alone on a page without other DOIs",
+  "text": "Nonalcoholic fatty liver disease\nAbstract",
+  "doi": "10.1038/nrdp.2015.80",
+  "title": "Nonalcoholic fatty liver disease",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "a whole title inside another, longer title (PLOS ONE)",
+  "text": "Patient-Related Risk Factors for Periprosthetic Joint Infection after Total Joint Arthroplasty: A Systematic Review and Meta-Analysis\nhttps://doi.org/10.1371/journal.pone.0150866",
+  "doi": "10.1016/j.jhin.2014.10.008",
+  "title": "Risk factors for periprosthetic joint infection after total joint arthroplasty: a systematic review and meta-analysis",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "a short title at the start of a longer title (Obesity Reviews)",
+  "text": "Successful weight loss maintenance: A systematic review of weight control registries\nAbstract",
+  "doi": "10.1146/annurev.nutr.21.1.323",
+  "title": "Successful weight loss maintenance",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "a short title inside a sentence",
+  "text": "Contemporary medical, device, and surgical therapies for obesity in adults\nAbstract",
+  "doi": "10.1016/S0140-6736(24)01210-8",
+  "title": "Obesity in adults",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "a long title inside a longer line, with the DOI as well",
+  "text": "Patient-Related Risk Factors for Periprosthetic Joint Infection after Total Joint Arthroplasty: A Systematic Review and Meta-Analysis\nhttps://doi.org/10.1016/j.jhin.2014.10.008",
+  "doi": "10.1016/j.jhin.2014.10.008",
+  "title": "Risk factors for periprosthetic joint infection after total joint arthroplasty: a systematic review and meta-analysis",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "the main title alone is no title: a series shares it (RAND working papers)",
+  "text": "Harmonization of Cross-National Studies of Aging to the Health and Retirement Study\nChronic Medical Conditions",
+  "doi": "10.7249/WR861.4",
+  "title": "Harmonization of Cross-National Studies of Aging to the Health and Retirement Study: Employment and Retirement Measures",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "numbers at its end (MMWR)",
+  "text": "MMWR / February 12, 2021 / Vol. 70 / No. 6\nComorbidities Among Young Adults with Congenital Heart Defects — Arizona, Arkansas, and Metropolitan Atlanta, 2016–2019\nMatthew E. Oster, MD\nSee https://doi.org/10.1016/j.ahj.2019.12.021",
+  "doi": "10.15585/mmwr.mm7006a3",
+  "title": "Comorbidities Among Young Adults with Congenital Heart Defects — Arizona, Arkansas, and Metropolitan Atlanta, 2016–2019",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "other numbers at its end",
+  "text": "MMWR / February 12, 2021 / Vol. 70 / No. 6\nComorbidities Among Young Adults with Congenital Heart Defects — Arizona, Arkansas, and Metropolitan Atlanta, 2016–2018\nMatthew E. Oster, MD\nSee https://doi.org/10.1016/j.ahj.2019.12.021",
+  "doi": "10.15585/mmwr.mm7006a3",
+  "title": "Comorbidities Among Young Adults with Congenital Heart Defects — Arizona, Arkansas, and Metropolitan Atlanta, 2016–2019",
+  "expected": "mismatch"
+ },
+ {
+  "group": "title",
+  "name": "the same title with its number",
+  "text": "Outcomes of Type 1\nDiabetes in Older Adults Treated in Primary Care Settings\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Outcomes of Type 1 Diabetes in Older Adults Treated in Primary Care Settings",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "another number is another title",
+  "text": "Outcomes of Type 1\nDiabetes in Older Adults Treated in Primary Care Settings\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Outcomes of Type 2 Diabetes in Older Adults Treated in Primary Care Settings",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "other words are another title",
+  "text": "Outcomes of Type 1\nDiabetes in Older Adults Treated in Primary Care Settings\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Outcomes of Diabetes in Younger Adults Treated in Primary Care",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "too short to name one article",
+  "text": "Editorial\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Editorial",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "a Chinese title",
+  "text": "中文标题测试研究进展\n摘要",
+  "doi": "10.1000/target",
+  "title": "中文标题测试研究进展",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "another Chinese title",
+  "text": "中文标题测试研究进展\n摘要",
+  "doi": "10.1000/target",
+  "title": "中文标题实验研究进展",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "DOI and title together, whatever other DOIs (The Lancet)",
+  "text": "Articles\nhttps://doi.org/10.1000/target\nClinical features of patients infected with a novel coronavirus\nSee Online/Comment\nhttps://doi.org/10.1016/\nS0140-6736(20)30185-9\nSummary",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the DOI alone without other DOIs (Wiley 'Issue Information')",
+  "text": "Issue Information\nhttps://doi.org/10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Issue Information",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the title alone without other DOIs (Nature 1970)",
+  "text": "NATURE VOL. 227 JULY 4 1970\nClinical features of patients infected with a novel coronavirus\nby E. OHTSUKA",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the DOI alone with other DOIs: a comment that cites the article",
+  "text": "Comment\nhttps://doi.org/10.1000/comment\nSee the article doi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "the whole title with a data set's DOI",
+  "text": "Clinical features of patients infected with a novel coronavirus\nData: https://doi.org/10.6084/m9.figshare.32873816",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "a short title with the DOI of the review's registered protocol (OSF, eClinicalMedicine)",
+  "text": "Identifying subtypes of Long COVID: a systematic review\nSummary\nBackground Long COVID varies between patients.\nMethods We searched four databases. The protocol was registered in OSF\n(https://doi.org/10.17605/OSF.IO/J483F).\nFindings Forty-seven cohort studies",
+  "doi": "10.1000/target",
+  "title": "Identifying subtypes of Long COVID: a systematic review",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the same short title with another article's DOI",
+  "text": "Identifying subtypes of Long COVID: a systematic review\nSummary\nBackground Long COVID varies between patients.\nMethods We searched four databases. The protocol was registered in OSF\n(https://doi.org/10.1016/S0140-6736(22)02403-5).\nFindings Forty-seven cohort studies",
+  "doi": "10.1000/target",
+  "title": "Identifying subtypes of Long COVID: a systematic review",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "a misread title with other DOIs",
+  "text": "Clinical features of patlents infected with a novel coronavirus\nSee also: https://doi.org/10.1000/other",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "a misread title without other DOIs",
+  "text": "Clinical features of patlents infected with a novel coronavirus",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "another article's DOI broken after its prefix (The Lancet)",
+  "text": "Obesity in adults\nhttps://doi.org/10.1016/\nS0140-6736(22)02403-5\nSummary",
+  "doi": "10.1016/S0140-6736(24)01210-8",
+  "title": "Obesity in adults",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "only another article's DOI",
+  "text": "Other article\nhttps://doi.org/10.1000/other\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "mismatch"
+ },
+ {
+  "group": "decision",
+  "name": "another article with a DOI one digit apart",
+  "text": "Other article\nhttps://doi.org/10.1111/bjh.70913",
+  "doi": "10.1111/bjh.70912",
+  "title": "",
+  "expected": "mismatch"
+ },
+ {
+  "group": "decision",
+  "name": "nothing after the reference list counts",
+  "text": "Other article\nhttps://doi.org/10.1000/other\nReferences\nhttps://doi.org/10.1000/target\nClinical features of patients infected with a novel coronavirus",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "mismatch"
+ },
+ {
+  "group": "decision",
+  "name": "a short piece that begins after the reference list of the one before it on its first page (Cell Previews)",
+  "text": "References\n1. Author, A., and Author, B. (2024). Another study\nof something else. Cell 1, 1-2.\nhttps://doi.org/10.1000/other.1.\n2. Author, C. (2023). More work on it. Cell 2, 3-4.\nhttps://doi.org/10.1000/other.2.\nA short commentary on\nmembrane rupture in dying cells\nA. Author1,* and B. Author2,*\n1Department of Biology, Example University, City, Country\n*Correspondence: a@example.org\nhttps://doi.org/10.1000/target\nThe commentary itself goes on here for a while.\nReferences\n1. Author, D. (2022). Its own source. Cell 3, 5-6.\nhttps://doi.org/10.1000/other.3.\n",
+  "doi": "10.1000/target",
+  "title": "A short commentary on membrane rupture in dying cells",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the same, the page opening with the end of the piece before it",
+  "text": "and so the previous piece ends its discussion here.\nReferences\n1. Author, A., and Author, B. (2024). Another study\nof something else. Cell 1, 1-2.\nhttps://doi.org/10.1000/other.1.\n2. Author, C. (2023). More work on it. Cell 2, 3-4.\nhttps://doi.org/10.1000/other.2.\nA short commentary on\nmembrane rupture in dying cells\nA. Author1,* and B. Author2,*\n1Department of Biology, Example University, City, Country\n*Correspondence: a@example.org\nhttps://doi.org/10.1000/target\nThe commentary itself goes on here for a while.\nReferences\n1. Author, D. (2022). Its own source. Cell 3, 5-6.\nhttps://doi.org/10.1000/other.3.\n",
+  "doi": "10.1000/target",
+  "title": "A short commentary on membrane rupture in dying cells",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the requested article only cited in another article's reference list",
+  "text": "Another article\nhttps://doi.org/10.1000/other\nIts text.\nReferences\n1. Author, A. (2020).\nA short commentary on membrane rupture in dying cells.\nJ. Ex. 1, 1-2. https://doi.org/10.1000/target.\n",
+  "doi": "10.1000/target",
+  "title": "A short commentary on membrane rupture in dying cells",
+  "expected": "mismatch"
+ },
+ {
+  "group": "decision",
+  "name": "a title after a reference list with another DOI before the requested one is no head of the article",
+  "text": "References\n1. Author, A., and Author, B. (2024). Another study\nof something else. Cell 1, 1-2.\nhttps://doi.org/10.1000/other.1.\n2. Author, C. (2023). More work on it. Cell 2, 3-4.\nhttps://doi.org/10.1000/other.2.\nA short commentary on\nmembrane rupture in dying cells\nhttps://doi.org/10.1000/other.4\nhttps://doi.org/10.1000/target\n",
+  "doi": "10.1000/target",
+  "title": "A short commentary on membrane rupture in dying cells",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "a reference list only",
+  "text": "Letter\nReferences\nhttps://doi.org/10.1000/target",
+  "doi": "10.1000/target",
+  "title": "",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "an empty page",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "unverified"
+ },
+ {
+  "group": "decision",
+  "name": "a DOI of the old SICI form",
+  "text": "Journal\ndoi:10.1002/(SICI)1097-0274(199804)33:4<409::AID-AJIM12>3.0.CO;2-2\nAbstract",
+  "doi": "10.1002/(SICI)1097-0274(199804)33:4<409::AID-AJIM12>3.0.CO;2-2",
+  "title": "",
+  "expected": "verified"
+ },
+ {
+  "group": "decision",
+  "name": "the title of an article with a SICI DOI",
+  "text": "Clinical features of patients infected with a novel coronavirus\nAbstract",
+  "doi": "10.1002/(SICI)1097-0274(199804)33:4<409::AID-AJIM12>3.0.CO;2-2",
+  "title": "Clinical features of patients infected with a novel coronavirus",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed ICMJE DISCLOSURE FORM",
+  "text": "ICMJE DISCLOSURE FORM\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed Supporting Information",
+  "text": "Supporting Information\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed Supplementary Material",
+  "text": "Supplementary Material\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed Supplementary Online Content",
+  "text": "Supplementary Online Content\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed Electronic Supporting Information",
+  "text": "Electronic Supporting Information\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed PLAIN LANGUAGE SUMMARY",
+  "text": "PLAIN LANGUAGE SUMMARY\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an attachment headed Appendix 1",
+  "text": "Appendix 1\nNutrition and health in a long article title\ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a supplementary appendix's cover that names the article (The Lancet)",
+  "text": "Supplementary appendix\nThis appendix formed part of the original submission and has been peer reviewed. \nWe post it as supplied by the authors.\nSupplement to: Nutrition and health in a long article title. Lancet 2024; 5: e480–92.",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an article whose margin notes break before 'appendix 1' (see Online for / appendix 1, The Lancet), its DOI not printed",
+  "text": "www.thelancet.com/healthy-longevity Vol 5 July 2024 e480\nArticles\nLancet Healthy Longev 2024; \n5: e480–92\nSee Comment page e448\nFor the Spanish translation of the \nabstract see Online for \nappendix 1\nFor the French translation of the \nabstract see Online for \nappendix 2\n*Joint senior authors\nInstitute of Aging, Toulouse \nUniversity Hospital, Toulouse, \nFrance\nAssociation of intrinsic capacity with functional decline \nand mortality in older adults: a systematic review and \nmeta-analysis of longitudinal studies\nSummary\nBackground Together with environmental factors, intrinsic capacity",
+  "doi": "10.1016/S2666-7568(24)00092-8",
+  "title": "Association of intrinsic capacity with functional decline and mortality in older adults: a systematic review and meta-analysis of longitudinal studies",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "an article whose toolbar lists its Supporting Information below the title (ACS)",
+  "text": "Investigation of Cu(II) Binding by Human Calprotectin Reveals an\nUnusual Fluxional Coordination Environment\nErica L. Debley, Guodong Rao, Mayukh Bhadra, Trisha Nguyen, Jason Shearer, R. David Britt,\nand Elizabeth M. Nolan*\nCite This: https://doi.org/10.1021/jacs.6c12304\nRead Online\nACCESS\nMetrics & More\nArticle Recommendations\n*\nsı\nSupporting Information\nABSTRACT: Human calprotectin (CP, S100A8/S100A9 heterooligomer) is a multi-metal sequestering protein",
+  "doi": "10.1021/jacs.6c12304",
+  "title": "Investigation of Cu(II) Binding by Human Calprotectin Reveals an Unusual Fluxional Coordination Environment",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a supplementary file that names the article after its heading",
+  "text": "Supporting Information\nInvestigation of Cu(II) Binding by Human Calprotectin Reveals an Unusual Fluxional Coordination Environment\nErica L. Debley\nTable S1. Primers\nhttps://doi.org/10.1021/jacs.6c12304",
+  "doi": "10.1021/jacs.6c12304",
+  "title": "Investigation of Cu(II) Binding by Human Calprotectin Reveals an Unusual Fluxional Coordination Environment",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an article that mentions its supporting information",
+  "text": "Nutrition and health in a long article title\ndoi:10.1000/target\nAbstract\nSupporting information is available.",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed CORRECTION about the article",
+  "text": "CORRECTION\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Correction to: Nutrition about the article",
+  "text": "Correction to: Nutrition\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Erratum about the article",
+  "text": "Erratum\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Retraction Note about the article",
+  "text": "Retraction Note\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed RETRACTED: Nutrition about the article",
+  "text": "RETRACTED: Nutrition\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Research briefing about the article",
+  "text": "Research briefing\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed LETTER TO THE EDITOR about the article",
+  "text": "LETTER TO THE EDITOR\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed WITHDRAWN: Nutrition and health about the article",
+  "text": "WITHDRAWN: Nutrition and health\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Author Correction: Nutrition about the article",
+  "text": "Author Correction: Nutrition\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a correction requested by its DOI, with the article's title in Crossref (Neurology)",
+  "text": "CORRECTION\nLesion-Level Subtypes of White Matter Hyperintensity Evolution\nNeurology 2026;107:e218791. doi:10.1212/WNL.0000000000218791\nIn the article by Gonzalez-Gomez et al.\nReference\n1. doi:10.1212/WNL.0000000000218472",
+  "doi": "10.1212/wnl.0000000000218791",
+  "title": "Lesion-Level Subtypes of White Matter Hyperintensity Evolution Beyond Spatial Location",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a reply requested by its DOI (The Journal of Clinical Pharmacology)",
+  "text": "Letter to the Editor\nThe Journal of Clinical Pharmacology\nDOI: 10.1002/jcph.70317\nReply to “Beyond Fortnightly Convenience”\nTo the Editor",
+  "doi": "10.1002/jcph.70317",
+  "title": "Reply to “Beyond Fortnightly Convenience”",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "an erratum requested by a title that says so (International Journal of Surgery)",
+  "text": "Targeting SIRT3 to regulate ferroptosis for preventing osteoporosis: Erratum\nFollowing the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. \nReference\ndoi:10.1097/JS9.0000000000005648",
+  "doi": "10.1097/js9.0000000000005648",
+  "title": "Targeting SIRT3 to regulate ferroptosis for preventing osteoporosis: Erratum",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "the same erratum is not the article it corrects",
+  "text": "Targeting SIRT3 to regulate ferroptosis for preventing osteoporosis: Erratum\nFollowing the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. Following the publication of the article, the authors identified issues. \nReference\ndoi:10.1097/JS9.0000000000005648",
+  "doi": "10.1097/js9.0000000000001234",
+  "title": "Targeting SIRT3 to regulate ferroptosis for preventing osteoporosis",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an article whose title starts with such a word",
+  "text": "Correction of hallux valgus deformity with a minimally invasive osteotomy\ndoi:10.1000/target\nAbstract",
+  "doi": "10.1000/target",
+  "title": "Correction of hallux valgus deformity with a minimally invasive osteotomy",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a requested letter under a Letter to the editor heading, its DOI in the footer (Journal of Infection)",
+  "text": "Contents lists available at ScienceDirect\nJournal of Infection\njournal homepage: www.elsevier.com/locate/jinf\nLetter to the Editor\nTiming of surgery for hip fracture in patients taking direct oral anticoagulants\nDear Editor,\nWe read with interest the recent report on anticoagulants and the timing of hip fracture surgery. We read with interest the recent report on anticoagulants and the timing of hip fracture surgery. We read with interest the recent report on anticoagulants and the timing of hip fracture surgery. We read with interest the recent report on anticoagulants and the timing of hip fracture surgery. We read with interest the recent report on anticoagulants and the timing of hip fracture surgery. \nhttps://doi.org/10.1000/letter\nReceived 2 February 2026",
+  "doi": "10.1000/letter",
+  "title": "Timing of surgery for hip fracture in patients taking direct oral anticoagulants",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "an article whose abstract opens with 'Upper eyelid retraction', its DOI in the footer",
+  "text": "Outcomes of levator recession for thyroid eye disease in a large cohort\nA. Author, B. Author\nAbstract\nUpper eyelid retraction is the most common sign of thyroid eye disease, and levator recession is one of the operations that lower the lid. Upper eyelid retraction is the most common sign of thyroid eye disease, and levator recession is one of the operations that lower the lid. Upper eyelid retraction is the most common sign of thyroid eye disease, and levator recession is one of the operations that lower the lid. \nhttps://doi.org/10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Outcomes of levator recession for thyroid eye disease in a large cohort",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "an article whose abstract line starts with 'retraction', the title alone",
+  "text": "Outcomes of levator recession for thyroid eye disease in a large cohort\nAbstract\nPurpose: To report the outcomes of levator recession for upper eyelid\nretraction in thyroid eye disease.\nMethods: A retrospective review.",
+  "doi": "10.1000/target",
+  "title": "Outcomes of levator recession for thyroid eye disease in a large cohort",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Notice of Retraction about the article",
+  "text": "Notice of Retraction\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Expression of Concern: Nutrition about the article",
+  "text": "Expression of Concern: Nutrition\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a notice headed Corrigendum to “Nutrition” about the article",
+  "text": "Corrigendum to “Nutrition”\nhttps://doi.org/10.1000/notice\nNutrition and health in a long article title\nIn the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. In the article cited below, a sentence was corrected. \ndoi:10.1000/target",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a correction printing the article's whole title and DOI, with its own DOI near the top",
+  "text": "CORRECTION\nLesion-Level Subtypes of White Matter Hyperintensity Evolution\nNeurology 2026;107:e218791. doi:10.1212/WNL.0000000000218791\nIn the article by Gonzalez-Gomez et al., the legend of the second figure was incomplete. In the article by Gonzalez-Gomez et al., the legend of the second figure was incomplete. In the article by Gonzalez-Gomez et al., the legend of the second figure was incomplete. In the article by Gonzalez-Gomez et al., the legend of the second figure was incomplete. In the article by Gonzalez-Gomez et al., the legend of the second figure was incomplete. \nNeurology 2026;106:e218472. doi:10.1212/WNL.0000000000218472",
+  "doi": "10.1212/wnl.0000000000218472",
+  "title": "Lesion-Level Subtypes of White Matter Hyperintensity Evolution",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "an Author Correction that prints the article's DOI near the top after its own (Nature)",
+  "text": "Nature | Vol 600 | 2 April 2026 | E1\nCorrections & amendments\nAuthor Correction:\nNutrition and health in a long article title\nA. Author, B. Author\nhttps://doi.org/10.1000/notice\nPublished online: 2 April 2026\nCorrection to: Nature https://doi.org/10.1000/target\nPublished online 2 January 2026\nIn the version of this article initially published, a sentence was wrong.",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a corrigendum repeating the article's whole title and DOI, its own DOI further down (Frontiers)",
+  "text": "Corrigendum: Nutrition and health in older adults living\nin rural areas: a long article title\nA. Author, B. Author\n1 Department of Orthopaedics, A University Hospital, A City, A Country\n1 Department of Orthopaedics, A University Hospital, A City, A Country\n1 Department of Orthopaedics, A University Hospital, A City, A Country\n1 Department of Orthopaedics, A University Hospital, A City, A Country\nKeywords\nnutrition, health\nA Corrigendum on\nNutrition and health in older adults living in rural areas: a long article title\nby Author A and Author B (2023). Front. Immunol. 14:1134412. doi: 10.1000/target\nIn the published article, there was an error in the affiliations.\nhttps://doi.org/10.1000/notice",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in older adults living in rural areas: a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a scan without a text layer, from a URL naming the DOI (an encoded slash)",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdfdirect/10.1000%2Ftarget",
+  "expected": "source"
+ },
+ {
+  "group": "source",
+  "name": "a scan with a download stamp on each page, from a URL naming the DOI and a query",
+  "text": "Downloaded from https://journals.example by AbCdEfGh on 11/02/2026\nDownloaded from https://journals.example by AbCdEfGh on 11/02/2026\nDownloaded from https://journals.example by AbCdEfGh on 11/02/2026\n",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/target?download=true",
+  "expected": "source"
+ },
+ {
+  "group": "source",
+  "name": "a scan from a URL naming the DOI and a .pdf file name",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/content/pdf/10.1000/target.pdf",
+  "expected": "source"
+ },
+ {
+  "group": "source",
+  "name": "a scan without a source URL",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a scan from a URL naming another DOI",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/other",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a scan from a URL naming a longer DOI (10.1002/art.70156 for 10.1002/art.7015)",
+  "text": "",
+  "doi": "10.1002/art.7015",
+  "title": "",
+  "source": "https://journals.example/doi/pdfdirect/10.1002/art.70156",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a scan from a URL naming a longer DOI (10.1000/target.2)",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/target.2",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a scan from a URL naming a longer DOI (10.1000/target/9002528)",
+  "text": "",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/target/9002528",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a short notice without DOIs is no scan",
+  "text": "Erratum\nNutrition and health in a long article title\nIn the article cited below, a figure label was wrong.",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/target",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a short notice with its own DOI is no scan",
+  "text": "Expression of Concern\nhttps://doi.org/10.1000/notice\nThe editors are looking into the article cited below.",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/target",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a short page with a short title and another DOI is no scan",
+  "text": "Obesity in adults\nhttps://doi.org/10.1000/other",
+  "doi": "10.1000/target",
+  "title": "Obesity in adults",
+  "source": "https://journals.example/doi/pdf/10.1000/target",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a page with some 400 letters of text is no scan",
+  "text": "Issue information\nThis page lists the contents of the issue and the members of the editorial board. This page lists the contents of the issue and the members of the editorial board. This page lists the contents of the issue and the members of the editorial board. This page lists the contents of the issue and the members of the editorial board. This page lists the contents of the issue and the members of the editorial board. This page lists the contents of the issue and the members of the editorial board. ",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "source": "https://journals.example/doi/pdf/10.1000/target",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a requested letter that labels the article it discusses (Elsevier, DOI of original article)",
+  "text": "Osteoarthritis and Cartilage xxx (xxxx) xxx-xxx\nLetter to the Editor\nA comparator enriched for one procedure in a randomized trial: implications for its conclusion\nDear Editor,\nI read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. \nDOI of original article: https://doi.org/10.1000/original.\nhttps://doi.org/10.1000/letter\nPlease cite this article as: A. Author, A comparator enriched for one procedure in a randomized trial: implications for its conclusion, https://doi.org/10.1000/letter",
+  "doi": "10.1000/letter",
+  "title": "A comparator enriched for one procedure in a randomized trial: implications for its conclusion",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a reply whose label points at the requested article is not that article",
+  "text": "Letter to the Editor\nReply to: Nutrition and health in a long article title\nDear Editor,\nI read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. \nDOI of original article: https://doi.org/10.1000/target.\nhttps://doi.org/10.1000/reply",
+  "doi": "10.1000/target",
+  "title": "Nutrition and health in a long article title",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a short title right under the target DOI, other letters on the same page (Wiley Reply)",
+  "text": "LETTER\nAuthor disclosures are available at https://onlinelibrary.wiley.com/doi/\n10.1000/neighbour.\n1. A. Author. An earlier study. J Example 2024;1:1-2.\n\nDOI 10.1000/reply\nReply\nTo the Editor:\nWe thank the authors of both letters for their interest in our article. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. \nDOI 10.1000/nextletter\nAnother letter heading",
+  "doi": "10.1000/reply",
+  "title": "Reply",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a short title far from the target DOI is no evidence while other DOIs are printed",
+  "text": "Reply\nI read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. \nAuthor disclosures are available at https://onlinelibrary.wiley.com/doi/10.1000/neighbour.\nI read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. I read with great interest the report on the trial and offer three considerations on how its conclusion should be read. \nDOI 10.1000/reply\nTo the Editor:\nDOI 10.1000/nextletter",
+  "doi": "10.1000/reply",
+  "title": "Reply",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a one-page note that prints no DOI, from the DOI's own PDF URL (Wiley Journal Club)",
+  "text": "Increased risk for events after a new diagnosis\nIn this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. In this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. In this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. ",
+  "doi": "10.1000/note",
+  "title": "Journal Club",
+  "source": "https://acrjournals.onlinelibrary.wiley.com/doi/pdfdirect/10.1000/note?hmac=1794499836-abc",
+  "expected": "source"
+ },
+ {
+  "group": "source",
+  "name": "the same note from a URL under the DOI (a supplement) is not taken from its URL",
+  "text": "Increased risk for events after a new diagnosis\nIn this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. In this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. In this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. ",
+  "doi": "10.1000/note",
+  "title": "Journal Club",
+  "source": "https://onlinelibrary.wiley.com/doi/suppl/10.1000/note/suppl_file/note-sup-0001.pdf",
+  "expected": "unverified"
+ },
+ {
+  "group": "source",
+  "name": "a note that prints another DOI is not taken from its URL",
+  "text": "Increased risk for events after a new diagnosis\nIn this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. In this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. In this issue, the authors report that individuals newly diagnosed with the disease had an increased risk of events in the following month compared with baseline. The investigators used a nationwide dataset of primary care records. \ndoi:10.1000/other",
+  "doi": "10.1000/note",
+  "title": "Journal Club",
+  "source": "https://acrjournals.onlinelibrary.wiley.com/doi/pdfdirect/10.1000/note?hmac=1794499836-abc",
+  "expected": "mismatch"
+ },
+ {
+  "group": "source",
+  "name": "an Issue Information item (the masthead, no DOI printed) from its own PDF URL (Wiley)",
+  "text": "Arthritis & Rheumatology\nAn Official Journal of the Society\nEditor\nA. Editor, MD, Boston\nDeputy Editors\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\nB. Editor, MD, PhD, New Haven\nC. Editor, MD, Bethesda\n",
+  "doi": "10.1000/issue",
+  "title": "Issue Information",
+  "source": "https://acrjournals.onlinelibrary.wiley.com/doi/pdfdirect/10.1000/issue?hmac=1794499836-abc",
+  "expected": "source"
+ },
+ {
+  "group": "type",
+  "name": "a requested letter whose DOI is only in its footer, which the text puts after the references (Elsevier, Osteoarthritis and Cartilage)",
+  "text": "Letter to the Editor\nMethodological gaps in exposure and joint disease risk research\nWe read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. \nConflicts of interest\nThe authors declare no competing interests.\nReferences\n1. Author A, Author B. A decade of exposure and joint disease: a nationwide cohort study. Example Journal 2025. https://doi.org/10.1000/original\n2. Author C. A review of exposure models. J Example 2005;15(2):185-204.\nExample Journal 34 (2026) 188-189\nhttps://doi.org/10.1000/letter \n1063-4584/© 2025 Example Society. Published by Elsevier Ltd. All rights are reserved.\nDOI of original article: https://doi.org/10.1000/original.\nA. Author, B. Author\nDepartment of Rheumatology, Example Hospital\n13 June 2025\nLetter to the Editor / Example Journal 34 (2026) 188-189 189",
+  "doi": "10.1000/letter",
+  "title": "Methodological gaps in exposure and joint disease risk research",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "a requested reply whose footer DOI comes after references citing other DOIs (Elsevier, Osteoarthritis and Cartilage)",
+  "text": "Letter to the Editor\nResponse to the commentary on ‘The association between exposure and joint disease in women: a population-based cohort study’\nWe read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. \nReferences\n1. Author A. The association between exposure and joint disease in women: a population-based cohort study. Example Journal 2025. https://doi.org/10.\n1000/original.\n2. Author D. The devil is in the detail. Example Journal 2025. https://doi.org/10.1000/comment.\nExample Journal 33 (2025) 1268-1269\nhttps://doi.org/10.1000/reply \n1063-4584/© 2025 Example Society. Published by Elsevier Ltd. All rights are reserved.\nDOI of original article: https://doi.org/10.1000/original.\n3. Author E. Associations in the general population. Example Journal 2025. https://doi.org/10.1000/third.\n4. Author F. Concentrations and replacement in older women. Maturitas 2025;193:108174. https://doi.org/10.1016/j.example.2024.108174\n13 June 2025\nLetter to the Editor / Example Journal 33 (2025) 1268-1269 1269",
+  "doi": "10.1000/reply",
+  "title": "Response to the commentary on ‘The association between exposure and joint disease in women: a population-based cohort study’",
+  "expected": "verified"
+ },
+ {
+  "group": "type",
+  "name": "the article a letter comments on is not taken for the letter, though the letter prints its title (its DOI above no copyright line)",
+  "text": "Letter to the Editor\nComment on ‘A decade of exposure and joint disease: a nationwide cohort study of adults’\nWe read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. We read with interest the study by Author et al., which reports an association in a large cohort. \nReferences\n1. Author A. A decade of exposure and joint disease: a nationwide cohort study of adults. Example Journal 2025. https://doi.org/10.1000/original\nExample Journal 34 (2026) 190-191\nhttps://doi.org/10.1000/letter \n1063-4584/© 2025 Example Society. Published by Elsevier Ltd. All rights are reserved.\nDOI of original article: https://doi.org/10.1000/original.\n13 June 2025",
+  "doi": "10.1000/original",
+  "title": "A decade of exposure and joint disease: a nationwide cohort study of adults",
+  "expected": "unverified"
+ },
+ {
+  "group": "type",
+  "name": "a requested letter with a short title, its DOI above its copyright line after the references (Elsevier)",
+  "text": "Letter to the Editor\nScott's parabola redux\nScott's parabola reminds us that practice too often adopts innovations faster than the evidence justifies. Scott's parabola reminds us that practice too often adopts innovations faster than the evidence justifies. Scott's parabola reminds us that practice too often adopts innovations faster than the evidence justifies. Scott's parabola reminds us that practice too often adopts innovations faster than the evidence justifies. Scott's parabola reminds us that practice too often adopts innovations faster than the evidence justifies. \nReferences\n[1] A. Author, Scott's parabola: the rise and fall of a technique, BMJ 323 (2001) 1477, https://doi.org/10.1136/bmj.323.7327.1477\n[2] B. Author, Innovation stages, BMJ 346 (2013) f3012, https://doi.org/10.1136/bmj.f3012\nA. Author\nDepartment of Clinical Sciences, Example University\n12 March 2026\nExample Journal 34 (2026) 997-997\nhttps://doi.org/10.1000/shortletter \n1063-4584/© 2026 Example Society. Published by Elsevier Ltd.",
+  "doi": "10.1000/shortletter",
+  "title": "Scott's parabola redux",
+  "expected": "verified"
+ },
+ {
+  "group": "source",
+  "name": "a one-line advert from an address that names its DOI's long suffix, an Elsevier PII",
+  "text": "Delivers trusted, accessible and relevant engineering answers & insights",
+  "doi": "10.1016/S1063-4584(25)01284-1",
+  "title": "Filler advert: knovel_210x280.pdf",
+  "source": "https://www.journal.example/article/S1063-4584(25)01284-1/pdf",
+  "expected": "source"
+ },
+ {
+  "group": "source",
+  "name": "a short suffix in the address is no evidence alone",
+  "text": "Delivers trusted, accessible and relevant engineering answers & insights",
+  "doi": "10.1000/ad1",
+  "title": "Filler advert",
+  "source": "https://www.journal.example/article/ad1/pdf",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "a title printed without the label before its colon (RSC accepted manuscript, 2026-11-19)",
+  "text": "Faraday\nDiscussions\nAccepted Manuscript\nPublished on 02 September 2026\nLicensed under CC-BY 4.0\nThis is an Accepted Manuscript, which has been through the\nRoyal Society of Chemistry peer review process and has been accepted\nfor publication.\nwww.rsc.org/faraday_d\n\fPage 1 of 44\nFaraday Discussions\nPERSPECTIVE\nMechanistic Non-Adiabatic Chemistry: Everything you always Wanted to Know\nAbout but Were Afraid to Ask\nDepartment of Chemistry, Molecular Sciences Research Hub, Imperial College London,\nAbstract\nWe review the central concepts (e.g. conical intersections) of mechanistic nonadiabatic chemistry as well dynamics methods that can be used where more than one\npotential surface is involved.\n",
+  "doi": "10.1039/d6fd00129g",
+  "title": "Spiers Memorial Lecture: Mechanistic Non-Adiabatic Chemistry: Everything you always Wanted to Know About but Were Afraid to Ask",
+  "expected": "verified"
+ },
+ {
+  "group": "title",
+  "name": "the title without its label is one piece of evidence: not with another article's DOI printed",
+  "text": "Faraday\nDiscussions\nAccepted Manuscript\nPublished on 02 September 2026\nLicensed under CC-BY 4.0\nThis is an Accepted Manuscript, which has been through the\nRoyal Society of Chemistry peer review process and has been accepted\nfor publication.\nwww.rsc.org/faraday_d\n\fPage 1 of 44\nFaraday Discussions\nPERSPECTIVE\nMechanistic Non-Adiabatic Chemistry: Everything you always Wanted to Know\nAbout but Were Afraid to Ask\nDepartment of Chemistry, Molecular Sciences Research Hub, Imperial College London,\nAbstract\nWe review the central concepts (e.g. conical intersections) of mechanistic nonadiabatic chemistry as well dynamics methods that can be used where more than one\npotential surface is involved.\nhttps://doi.org/10.1039/d5fd00777x\n",
+  "doi": "10.1039/d6fd00129g",
+  "title": "Spiers Memorial Lecture: Mechanistic Non-Adiabatic Chemistry: Everything you always Wanted to Know About but Were Afraid to Ask",
+  "expected": "unverified"
+ },
+ {
+  "group": "title",
+  "name": "the part after a colon too short to name the article alone",
+  "text": "Journal of Examples\nAn Introduction\nSome text of a page that names nothing else.\n",
+  "doi": "10.1000/label1",
+  "title": "Spiers Memorial Lecture: An Introduction",
+  "expected": "unverified"
+ }
+]

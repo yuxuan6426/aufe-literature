@@ -1,0 +1,46 @@
+PaperSearch
+Copyright (C) 2026 Yu Xie
+https://github.com/dr-dumpling/PaperSearch
+
+PaperSearch is licensed under the GNU Affero General Public License, version 3 only
+(AGPL-3.0-only; the full text is in LICENSE). Anyone may use, study, modify and share it
+under that license: whoever distributes a modified version, or lets others use one over a
+network, must publish its complete source code under the same license, keep this NOTICE,
+and state what they changed.
+
+PaperSearch is provided by "Yu Xie", without warranty of any kind, express or
+implied; Yu Xie is not liable for any damages arising from its use (sections 15 and 16
+of LICENSE).
+
+A commercial license is also available, for use that cannot follow the AGPL, such as a
+closed-source product or service built on PaperSearch. To ask for one, email
+mr.rainstse@gmail.com.
+
+PaperSearch 采用 GNU Affero 通用公共许可证第 3 版（仅第 3 版，AGPL-3.0-only，全文见
+LICENSE）。任何人都可以按这个许可证使用、研究、修改和分享；分发修改版、或通过网络让他人
+使用修改版的，必须按同一许可证公开全部源代码，保留本 NOTICE，并注明改了哪些地方。不能按
+AGPL 使用的情况（如基于 PaperSearch 的闭源产品或服务），可以申请商业授权，请联系邮箱：mr.rainstse@gmail.com。
+
+--------------------------------------------------------------------------------
+Derivative Modifications — 高校学术文献 Skill (China Mainland University Edition)
+Copyright (C) 2026 缪雨轩 (yuxuan6426) <yuxuan6426@foxmail.com>
+Based on dr-dumpling/PaperSearch commit 68132c964f6bf02b7f6c24d9be3f8521489582ee (v0.8.4)
+Licensed under AGPL-3.0-only.
+
+Summary of modifications (2026-12-04):
+1. Removed international academic identity federations (CARSI/eduGAIN/OpenAthens), non-mainland
+   school configurations, closed-source Pro install entrypoints, and non-Simplified-Chinese docs.
+2. Implemented Mainland China university access chains in `school/paper_search_school/`:
+   - Campus network zero-probe direct access (`campus_direct`), skipping HTTP proxy download
+     interception checks and portal idle-timeout polling;
+   - Mainland China university WebVPN route (`webvpn`) with built-in profiles for Anhui University
+     of Finance and Economics (`aufe`), Southwestern University of Finance and Economics (`swufe`),
+     and Zhongnan University of Economics and Law (`zuel`), supporting host-suffix and wrdvpn URL
+     rewriting, Chrome insecure-download wildcard diagnostics, and portal idle-timeout recovery.
+3. Extended browser backends with Microsoft Edge discovery and CDP attachment to already signed-in
+   Chrome/Edge browser sessions alongside Patchright isolated profiles.
+4. Integrated the full student academic lifecycle engine (`school/paper_search_school/lifecycle/`
+   and `src/capabilities/lifecycle/`): unified PDF adoption and naming, original PDF retention/purge
+   lifecycle, Zhipu `GLM-OCR` primary layout parsing with local `Docling + RapidOCR` fallback,
+   page-anchored literature reviews and thesis proposals, primary-source reference verification,
+   and 28 pinned CSL bibliography styles (defaulting to `GB/T 7714—2025` for Chinese).

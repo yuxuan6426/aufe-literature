@@ -1,0 +1,2090 @@
+{
+  "schema": 1,
+  "source": "AUFE Chrome WebVPN database navigation, observed 2026-11-30 (Asia/Shanghai)",
+  "portal": "https://vpn.aufe.edu.cn/portal/#!/service",
+  "displayed_count": 137,
+  "rendered_rows": 139,
+  "explicit_journal_rows": 48,
+  "note": "目录显示总数与渲染行数存在差异。保留中文与外文行，按资源路由合并重复的维普、超星发现。candidate 表示期刊能力待查。kind 是待实测的分类。",
+  "inventory": [
+    {
+      "section": "zh",
+      "position": 1,
+      "name": "中国知网",
+      "types": [
+        "期刊",
+        "数值",
+        "专利",
+        "法律法规"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "cnki"
+    },
+    {
+      "section": "zh",
+      "position": 2,
+      "name": "维普",
+      "types": [
+        "期刊",
+        "图书",
+        "会议论文"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "vip"
+    },
+    {
+      "section": "zh",
+      "position": 3,
+      "name": "超星发现",
+      "types": [
+        "期刊",
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "chaoxing-discovery"
+    },
+    {
+      "section": "zh",
+      "position": 4,
+      "name": "万得（Wind）金融终端数据库",
+      "types": [
+        "数值",
+        "信息资讯"
+      ],
+      "purchase": null,
+      "access_mark": null
+    },
+    {
+      "section": "zh",
+      "position": 5,
+      "name": "万方",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "wanfang"
+    },
+    {
+      "section": "zh",
+      "position": 6,
+      "name": "全球案例发现系统",
+      "types": [
+        "信息资讯",
+        "案例"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 7,
+      "name": "中国财经教育资源共享平台",
+      "types": [
+        "学位论文",
+        "案例"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 8,
+      "name": "FIF外语学习资源库",
+      "types": [
+        "音视频"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 9,
+      "name": "橙艺艺术设计在线",
+      "types": [
+        "音视频",
+        "多媒体资源"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 10,
+      "name": "Mirror（米乐）心理资源服务平台",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 11,
+      "name": "RESSET金融研究数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 12,
+      "name": "畅想之星馆配电子书",
+      "types": [
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 13,
+      "name": "银符考试题库",
+      "types": [
+        "其他"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 14,
+      "name": "读秀学术搜索",
+      "types": [
+        "图书",
+        "会议论文",
+        "报纸"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "duxiu"
+    },
+    {
+      "section": "zh",
+      "position": 15,
+      "name": "泛研全球科研项目数据库",
+      "types": [
+        "报告",
+        "信息资讯",
+        "其他"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 16,
+      "name": "笔杆网（论文管理系统）",
+      "types": [
+        "其他"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 17,
+      "name": "语林学习拓展数据库",
+      "types": [
+        "其他"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 18,
+      "name": "大为innojoy全球专利数据库",
+      "types": [
+        "专利"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 19,
+      "name": "京东读书专业版",
+      "types": [
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 20,
+      "name": "中国工商管理国际案例库",
+      "types": [
+        "案例"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 21,
+      "name": "华艺学术文献数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "airiti"
+    },
+    {
+      "section": "zh",
+      "position": 22,
+      "name": "中国微观经济数据查询系统",
+      "types": [
+        "数值"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 23,
+      "name": "中经网",
+      "types": [
+        "数值",
+        "信息资讯"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 24,
+      "name": "北大法宝",
+      "types": [
+        "法律法规"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "pkulaw"
+    },
+    {
+      "section": "zh",
+      "position": 25,
+      "name": "中国共产党思想理论资源数据库",
+      "types": [
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 26,
+      "name": "中国统计数据应用支持系统",
+      "types": [
+        "数值"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 27,
+      "name": "威科先行法律信息库",
+      "types": [
+        "法律法规"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 28,
+      "name": "国研网",
+      "types": [
+        "数值",
+        "报告"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 29,
+      "name": "EPS全球统计数据",
+      "types": [
+        "数值"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 30,
+      "name": "CSMAR数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 31,
+      "name": "51CTO学院",
+      "types": [
+        "音视频"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 32,
+      "name": "汇雅电子书",
+      "types": [
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 33,
+      "name": "超星移动图书馆",
+      "types": [
+        "图书",
+        "其他"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 34,
+      "name": "中国社会科学研究数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": "新增 试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 35,
+      "name": "环球财经数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": "新增 试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 36,
+      "name": "Aminer",
+      "types": [
+        "其他"
+      ],
+      "purchase": "新增 试用",
+      "access_mark": "公网",
+      "route": "aminer"
+    },
+    {
+      "section": "zh",
+      "position": 37,
+      "name": "INFOBANK高校财经数据库",
+      "types": [
+        "数值",
+        "法律法规",
+        "报告",
+        "信息资讯"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 38,
+      "name": "搜数网",
+      "types": [
+        "数值"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 39,
+      "name": "壹专利全球检索分析数据库",
+      "types": [
+        "专利"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 40,
+      "name": "云图数字有声图书馆",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 41,
+      "name": "维普考试服务平台",
+      "types": [
+        "多媒体资源",
+        "信息资讯"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 42,
+      "name": "维普考研服务平台",
+      "types": [
+        "多媒体资源",
+        "信息资讯"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 43,
+      "name": "Choice金融数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 44,
+      "name": "高校信息素养教育数据库",
+      "types": [
+        "多媒体资源",
+        "音视频"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 45,
+      "name": "SVI科学视频索引数据库",
+      "types": [
+        "音视频",
+        "多媒体资源",
+        "信息资讯"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 46,
+      "name": "智通达电子图书",
+      "types": [
+        "图书"
+      ],
+      "purchase": "买断",
+      "access_mark": "公网/本地"
+    },
+    {
+      "section": "zh",
+      "position": 47,
+      "name": "智博文献服务平台",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "zhibo"
+    },
+    {
+      "section": "zh",
+      "position": 48,
+      "name": "人工智能知识服务平台",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 49,
+      "name": "中国式现代化研究数据库",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 50,
+      "name": "公共数学自主学习资源库",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 51,
+      "name": "elang数学考研自主学习资源库",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 52,
+      "name": "纬度学术资源在线",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "weidu"
+    },
+    {
+      "section": "zh",
+      "position": 53,
+      "name": "拓普升学求职网",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 54,
+      "name": "人民数据",
+      "types": [
+        "期刊",
+        "会议论文",
+        "报纸"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "people-data"
+    },
+    {
+      "section": "zh",
+      "position": 55,
+      "name": "人大“复印报刊资料”全文数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "rdfybk"
+    },
+    {
+      "section": "zh",
+      "position": 56,
+      "name": "RESSET企业大数据平台",
+      "types": [
+        "数值"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 57,
+      "name": "“知识视界”视频教育资源库",
+      "types": [
+        "音视频",
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 58,
+      "name": "科学文库",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 59,
+      "name": "雅昌艺术网",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 60,
+      "name": "企研·社科大数据平台（涉农研究、环境资源、数字经济等）",
+      "types": [
+        "数值"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 61,
+      "name": "全球大学生创新创业与就业升学视频资源",
+      "types": [
+        "音视频",
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 62,
+      "name": "CnOpenData数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 63,
+      "name": "高校图书馆考研阅览室及学习资源平台",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 64,
+      "name": "中国社会科学文库",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 65,
+      "name": "中国审判案例数据库",
+      "types": [
+        "案例",
+        "法律法规"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 66,
+      "name": "中国思想与文化名家数据库",
+      "types": [
+        "百科/参考工具",
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 67,
+      "name": "设计师之家数字图书馆",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 68,
+      "name": "芸窗思政学习平台",
+      "types": [
+        "图书",
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 69,
+      "name": "人大社专题资源库",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 70,
+      "name": "worldlib人工智能在线咨询平台",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "worldlib-ai"
+    },
+    {
+      "section": "zh",
+      "position": 71,
+      "name": "研图学堂学习平台",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 72,
+      "name": "掌阅精选数字阅读平台",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 73,
+      "name": "中华数字书苑",
+      "types": [
+        "图书",
+        "报纸",
+        "百科/参考工具"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 74,
+      "name": "科学智库",
+      "types": [
+        "报告"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 75,
+      "name": "知识视界 产学研学习平台",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 76,
+      "name": "专否学术社区",
+      "types": [
+        "百科/参考工具"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 77,
+      "name": "MeTeL（多媒体教学资源库平台）",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 78,
+      "name": "沁言学术",
+      "types": [
+        "其他"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "qinyan"
+    },
+    {
+      "section": "zh",
+      "position": 79,
+      "name": "知心心理服务平台",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 80,
+      "name": "CSSCI中国社会科学引文数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网",
+      "route": "cssci"
+    },
+    {
+      "section": "zh",
+      "position": 81,
+      "name": "AI素养与技能提升数据库",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 82,
+      "name": "CSCD中国科学引文数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网",
+      "route": "cscd"
+    },
+    {
+      "section": "zh",
+      "position": 83,
+      "name": "MET全民英语学习资源库",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 84,
+      "name": "新东方多媒体学习库",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 85,
+      "name": "博看数字阅读系统",
+      "types": [
+        "期刊",
+        "图书"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网",
+      "route": "bokan"
+    },
+    {
+      "section": "zh",
+      "position": 86,
+      "name": "万方期刊数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网",
+      "route": "wanfang-shared"
+    },
+    {
+      "section": "zh",
+      "position": 87,
+      "name": "爱迪科森职业全能培训库",
+      "types": [
+        "音视频"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 88,
+      "name": "方略学科导航",
+      "types": [
+        "其他"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 89,
+      "name": "时夕乐考网",
+      "types": [
+        "百科/参考工具"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 90,
+      "name": "书香中国平台（书香江淮）",
+      "types": [
+        "图书"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 91,
+      "name": "e线图情",
+      "types": [
+        "信息资讯"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 92,
+      "name": "碧虚网",
+      "types": [
+        "百科/参考工具",
+        "信息资讯"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 93,
+      "name": "安徽省高校资源服务共享平台",
+      "types": [
+        "期刊",
+        "图书",
+        "学位论文",
+        "专利"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网",
+      "route": "anhui-shared"
+    },
+    {
+      "section": "zh",
+      "position": 94,
+      "name": "龙源电子期刊",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "longyuan"
+    },
+    {
+      "section": "zh",
+      "position": 95,
+      "name": "超星视频",
+      "types": [
+        "音视频",
+        "多媒体资源"
+      ],
+      "purchase": null,
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 96,
+      "name": "芯经典阅读平台",
+      "types": [
+        "图书"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 97,
+      "name": "阿里云-培训中心",
+      "types": [
+        "音视频"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 98,
+      "name": "百度云智教育",
+      "types": [
+        "音视频"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 99,
+      "name": "国家哲学社会科学学术期刊",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "ncpssd"
+    },
+    {
+      "section": "zh",
+      "position": 100,
+      "name": "汉斯期刊",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "hans"
+    },
+    {
+      "section": "zh",
+      "position": 101,
+      "name": "MET全民英语",
+      "types": [
+        "多媒体资源"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "zh",
+      "position": 102,
+      "name": "超星期刊全文",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "chaoxing-journals"
+    },
+    {
+      "section": "en",
+      "position": 1,
+      "name": "Web of Science",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "web-of-science"
+    },
+    {
+      "section": "en",
+      "position": 2,
+      "name": "ScienceDirect",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "sciencedirect"
+    },
+    {
+      "section": "en",
+      "position": 3,
+      "name": "SpringerLink",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "springerlink"
+    },
+    {
+      "section": "en",
+      "position": 4,
+      "name": "EBSCO ASC+BSC数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "ebsco"
+    },
+    {
+      "section": "en",
+      "position": 5,
+      "name": "ProQuest学术期刊",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "proquest-journals"
+    },
+    {
+      "section": "en",
+      "position": 6,
+      "name": "WILEY期刊数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "wiley"
+    },
+    {
+      "section": "en",
+      "position": 7,
+      "name": "维普",
+      "types": [
+        "期刊",
+        "图书",
+        "会议论文"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "vip"
+    },
+    {
+      "section": "en",
+      "position": 8,
+      "name": "Taylor & Francis数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "新增",
+      "access_mark": "公网",
+      "route": "taylor-francis"
+    },
+    {
+      "section": "en",
+      "position": 9,
+      "name": "超星发现",
+      "types": [
+        "期刊",
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "chaoxing-discovery"
+    },
+    {
+      "section": "en",
+      "position": 10,
+      "name": "JSTOR",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "jstor"
+    },
+    {
+      "section": "en",
+      "position": 11,
+      "name": "ChatLibraryAI智能服务平台",
+      "types": [
+        "其他"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "chatlibrary"
+    },
+    {
+      "section": "en",
+      "position": 12,
+      "name": "worldlib国外文献服务平台",
+      "types": [
+        "期刊",
+        "图书"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "worldlib"
+    },
+    {
+      "section": "en",
+      "position": 13,
+      "name": "Econlit with Full Text美国经济学会期刊",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "econlit"
+    },
+    {
+      "section": "en",
+      "position": 14,
+      "name": "IEEE ASPP数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "ieee-aspp"
+    },
+    {
+      "section": "en",
+      "position": 15,
+      "name": "AMS MathSciNet 电子期刊",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "mathscinet"
+    },
+    {
+      "section": "en",
+      "position": 16,
+      "name": "HeinOnline 法学期刊数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "heinonline"
+    },
+    {
+      "section": "en",
+      "position": 17,
+      "name": "SpecialSci（国道外文专题数据库）",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "specialsci"
+    },
+    {
+      "section": "en",
+      "position": 18,
+      "name": "Statista全球统计数据库",
+      "types": [
+        "数值"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网"
+    },
+    {
+      "section": "en",
+      "position": 19,
+      "name": "科沿支点学术文献服务平台",
+      "types": [
+        "期刊",
+        "会议论文",
+        "科技成果"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "keyan"
+    },
+    {
+      "section": "en",
+      "position": 20,
+      "name": "智博·外文学术智研平台",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "zhibo-en"
+    },
+    {
+      "section": "en",
+      "position": 21,
+      "name": "Scite数据库",
+      "types": [
+        "百科/参考工具"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "scite"
+    },
+    {
+      "section": "en",
+      "position": 22,
+      "name": "SCiNiTO",
+      "types": [
+        "其他"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "scinito"
+    },
+    {
+      "section": "en",
+      "position": 23,
+      "name": "Project Euclid欧几里德项目数学与统计学数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "project-euclid"
+    },
+    {
+      "section": "en",
+      "position": 24,
+      "name": "Sage现刊数据库",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "sage"
+    },
+    {
+      "section": "en",
+      "position": 25,
+      "name": "畅想之星简易寻外文学术资源数据库系统软件V1.0",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "cxstar-search"
+    },
+    {
+      "section": "en",
+      "position": 26,
+      "name": "寻知学术文献数据检索平台",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "xunzhi"
+    },
+    {
+      "section": "en",
+      "position": 27,
+      "name": "Primo VE资源发现服务平台",
+      "types": [
+        "期刊",
+        "会议论文"
+      ],
+      "purchase": "试用",
+      "access_mark": "公网",
+      "route": "primo-ve"
+    },
+    {
+      "section": "en",
+      "position": 28,
+      "name": "Ureader外文电子图书",
+      "types": [
+        "图书"
+      ],
+      "purchase": "共享",
+      "access_mark": "公网"
+    },
+    {
+      "section": "en",
+      "position": 29,
+      "name": "维斯博图外文电子图书",
+      "types": [
+        "图书"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网/本地"
+    },
+    {
+      "section": "en",
+      "position": 30,
+      "name": "ProQuest学位论文",
+      "types": [
+        "学位论文"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网"
+    },
+    {
+      "section": "en",
+      "position": 31,
+      "name": "Listeningo英语精听训练平台",
+      "types": [
+        "音视频"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网"
+    },
+    {
+      "section": "en",
+      "position": 32,
+      "name": "DIRECTORY OF OPEN ACCESS JOURNALS",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "doaj"
+    },
+    {
+      "section": "en",
+      "position": 33,
+      "name": "Scientific Research Publishing",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "scirp"
+    },
+    {
+      "section": "en",
+      "position": 34,
+      "name": "SOCOLAR",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "socolar"
+    },
+    {
+      "section": "en",
+      "position": 35,
+      "name": "The European Mathematical Society",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "ems"
+    },
+    {
+      "section": "en",
+      "position": 36,
+      "name": "国家科技图书文献中心",
+      "types": [
+        "期刊"
+      ],
+      "purchase": "免费",
+      "access_mark": "公网",
+      "route": "nstl"
+    },
+    {
+      "section": "en",
+      "position": 37,
+      "name": "Emerald",
+      "types": [
+        "期刊"
+      ],
+      "purchase": null,
+      "access_mark": "公网",
+      "route": "emerald"
+    }
+  ],
+  "resources": [
+    {
+      "id": "cnki",
+      "kind": "full-text",
+      "provider": "cnki",
+      "name": "中国知网",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:1"
+      ]
+    },
+    {
+      "id": "vip",
+      "kind": "full-text",
+      "provider": "vip",
+      "name": "维普",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:2",
+        "en:7"
+      ]
+    },
+    {
+      "id": "chaoxing-discovery",
+      "kind": "discovery",
+      "provider": "chaoxing",
+      "name": "超星发现",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:3",
+        "en:9"
+      ]
+    },
+    {
+      "id": "wanfang",
+      "kind": "full-text",
+      "provider": "wanfang",
+      "name": "万方",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:5"
+      ]
+    },
+    {
+      "id": "duxiu",
+      "kind": "unclassified",
+      "provider": "chaoxing",
+      "name": "读秀学术搜索",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:14"
+      ]
+    },
+    {
+      "id": "airiti",
+      "kind": "full-text",
+      "provider": "airiti",
+      "name": "华艺学术文献数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:21"
+      ]
+    },
+    {
+      "id": "pkulaw",
+      "kind": "unclassified",
+      "provider": "pkulaw",
+      "name": "北大法宝",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:24"
+      ]
+    },
+    {
+      "id": "aminer",
+      "kind": "index",
+      "provider": "aminer",
+      "name": "Aminer",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:36"
+      ]
+    },
+    {
+      "id": "zhibo",
+      "kind": "unclassified",
+      "provider": "zhibo",
+      "name": "智博文献服务平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:47"
+      ]
+    },
+    {
+      "id": "weidu",
+      "kind": "unclassified",
+      "provider": "weidu",
+      "name": "纬度学术资源在线",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:52"
+      ]
+    },
+    {
+      "id": "people-data",
+      "kind": "unclassified",
+      "provider": "people-data",
+      "name": "人民数据",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:54"
+      ]
+    },
+    {
+      "id": "rdfybk",
+      "kind": "full-text",
+      "provider": "rdfybk",
+      "name": "人大“复印报刊资料”全文数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:55"
+      ]
+    },
+    {
+      "id": "worldlib-ai",
+      "kind": "unclassified",
+      "provider": "worldlib",
+      "name": "worldlib人工智能在线咨询平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:70"
+      ]
+    },
+    {
+      "id": "qinyan",
+      "kind": "unclassified",
+      "provider": "qinyan",
+      "name": "沁言学术",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:78"
+      ]
+    },
+    {
+      "id": "cssci",
+      "kind": "index",
+      "provider": "cssci",
+      "name": "CSSCI中国社会科学引文数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:80"
+      ]
+    },
+    {
+      "id": "cscd",
+      "kind": "index",
+      "provider": "cscd",
+      "name": "CSCD中国科学引文数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:82"
+      ]
+    },
+    {
+      "id": "bokan",
+      "kind": "full-text",
+      "provider": "bokan",
+      "name": "博看数字阅读系统",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:85"
+      ]
+    },
+    {
+      "id": "wanfang-shared",
+      "kind": "full-text",
+      "provider": "wanfang",
+      "name": "万方期刊数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:86"
+      ]
+    },
+    {
+      "id": "anhui-shared",
+      "kind": "discovery",
+      "provider": "anhui-shared",
+      "name": "安徽省高校资源服务共享平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:93"
+      ]
+    },
+    {
+      "id": "longyuan",
+      "kind": "full-text",
+      "provider": "longyuan",
+      "name": "龙源电子期刊",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:94"
+      ]
+    },
+    {
+      "id": "ncpssd",
+      "kind": "open",
+      "provider": "ncpssd",
+      "name": "国家哲学社会科学学术期刊",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "zh:99"
+      ]
+    },
+    {
+      "id": "hans",
+      "kind": "open",
+      "provider": "hans",
+      "name": "汉斯期刊",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "zh:100"
+      ]
+    },
+    {
+      "id": "chaoxing-journals",
+      "kind": "full-text",
+      "provider": "chaoxing",
+      "name": "超星期刊全文",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "zh:102"
+      ]
+    },
+    {
+      "id": "web-of-science",
+      "kind": "index",
+      "provider": "clarivate",
+      "name": "Web of Science",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:1"
+      ]
+    },
+    {
+      "id": "sciencedirect",
+      "kind": "full-text",
+      "provider": "elsevier",
+      "name": "ScienceDirect",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:2"
+      ]
+    },
+    {
+      "id": "springerlink",
+      "kind": "full-text",
+      "provider": "springer-nature",
+      "name": "SpringerLink",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:3"
+      ]
+    },
+    {
+      "id": "ebsco",
+      "kind": "full-text",
+      "provider": "ebsco",
+      "name": "EBSCO ASC+BSC数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:4"
+      ]
+    },
+    {
+      "id": "proquest-journals",
+      "kind": "full-text",
+      "provider": "clarivate",
+      "name": "ProQuest学术期刊",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:5"
+      ]
+    },
+    {
+      "id": "wiley",
+      "kind": "full-text",
+      "provider": "wiley",
+      "name": "WILEY期刊数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:6"
+      ]
+    },
+    {
+      "id": "taylor-francis",
+      "kind": "full-text",
+      "provider": "taylor-francis",
+      "name": "Taylor & Francis数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:8"
+      ]
+    },
+    {
+      "id": "jstor",
+      "kind": "full-text",
+      "provider": "jstor",
+      "name": "JSTOR",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:10"
+      ]
+    },
+    {
+      "id": "chatlibrary",
+      "kind": "unclassified",
+      "provider": "chatlibrary",
+      "name": "ChatLibraryAI智能服务平台",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:11"
+      ]
+    },
+    {
+      "id": "worldlib",
+      "kind": "discovery",
+      "provider": "worldlib",
+      "name": "worldlib国外文献服务平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:12"
+      ]
+    },
+    {
+      "id": "econlit",
+      "kind": "full-text",
+      "provider": "ebsco",
+      "name": "Econlit with Full Text美国经济学会期刊",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:13"
+      ]
+    },
+    {
+      "id": "ieee-aspp",
+      "kind": "full-text",
+      "provider": "ieee",
+      "name": "IEEE ASPP数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:14"
+      ]
+    },
+    {
+      "id": "mathscinet",
+      "kind": "index",
+      "provider": "ams",
+      "name": "AMS MathSciNet 电子期刊",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:15"
+      ]
+    },
+    {
+      "id": "heinonline",
+      "kind": "full-text",
+      "provider": "heinonline",
+      "name": "HeinOnline 法学期刊数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:16"
+      ]
+    },
+    {
+      "id": "specialsci",
+      "kind": "unclassified",
+      "provider": "specialsci",
+      "name": "SpecialSci（国道外文专题数据库）",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:17"
+      ]
+    },
+    {
+      "id": "keyan",
+      "kind": "discovery",
+      "provider": "keyan",
+      "name": "科沿支点学术文献服务平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:19"
+      ]
+    },
+    {
+      "id": "zhibo-en",
+      "kind": "unclassified",
+      "provider": "zhibo",
+      "name": "智博·外文学术智研平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:20"
+      ]
+    },
+    {
+      "id": "scite",
+      "kind": "index",
+      "provider": "scite",
+      "name": "Scite数据库",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:21"
+      ]
+    },
+    {
+      "id": "scinito",
+      "kind": "discovery",
+      "provider": "scinito",
+      "name": "SCiNiTO",
+      "journal_scope": "candidate",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:22"
+      ]
+    },
+    {
+      "id": "project-euclid",
+      "kind": "full-text",
+      "provider": "project-euclid",
+      "name": "Project Euclid欧几里德项目数学与统计学数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:23"
+      ]
+    },
+    {
+      "id": "sage",
+      "kind": "full-text",
+      "provider": "sage",
+      "name": "Sage现刊数据库",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:24"
+      ]
+    },
+    {
+      "id": "cxstar-search",
+      "kind": "unclassified",
+      "provider": "cxstar-search",
+      "name": "畅想之星简易寻外文学术资源数据库系统软件V1.0",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:25"
+      ]
+    },
+    {
+      "id": "xunzhi",
+      "kind": "discovery",
+      "provider": "xunzhi",
+      "name": "寻知学术文献数据检索平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:26"
+      ]
+    },
+    {
+      "id": "primo-ve",
+      "kind": "discovery",
+      "provider": "clarivate",
+      "name": "Primo VE资源发现服务平台",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:27"
+      ]
+    },
+    {
+      "id": "doaj",
+      "kind": "index",
+      "provider": "doaj",
+      "name": "DIRECTORY OF OPEN ACCESS JOURNALS",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "en:32"
+      ]
+    },
+    {
+      "id": "scirp",
+      "kind": "open",
+      "provider": "scirp",
+      "name": "Scientific Research Publishing",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "en:33"
+      ]
+    },
+    {
+      "id": "socolar",
+      "kind": "index",
+      "provider": "socolar",
+      "name": "SOCOLAR",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "en:34"
+      ]
+    },
+    {
+      "id": "ems",
+      "kind": "unclassified",
+      "provider": "ems",
+      "name": "The European Mathematical Society",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "en:35"
+      ]
+    },
+    {
+      "id": "nstl",
+      "kind": "discovery",
+      "provider": "nstl",
+      "name": "国家科技图书文献中心",
+      "journal_scope": "listed",
+      "access": "public",
+      "catalog_positions": [
+        "en:36"
+      ]
+    },
+    {
+      "id": "emerald",
+      "kind": "full-text",
+      "provider": "emerald",
+      "name": "Emerald",
+      "journal_scope": "listed",
+      "access": "institutional",
+      "catalog_positions": [
+        "en:37"
+      ]
+    }
+  ]
+}

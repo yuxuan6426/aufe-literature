@@ -1,0 +1,378 @@
+"""One browser window and tab kept for a serial MCP batch, on its Playwright
+worker thread. Used when the backend declares ``batch_window``
+(browser/backend.py); only plain Playwright calls, no backend of its own.
+
+并行下载 (user, 2026-11-29): a batch downloading several papers at once has a
+window for each, in the one Chrome (one profile, one school login), each driven
+by a driver of its own on a thread of its own (``BatchThread``). The first
+window launches Chrome as a serial batch does, with a remote-debugging port on
+127.0.0.1 and a downloads' folder every driver shares (``shared_downloads``);
+the others connect to it (``backend.connect_window``) and open a window of
+their own. A window's driver sees only the pages it opened."""
+import queue
+import shutil
+import tempfile
+import threading
+import time
+from pathlib import Path
+from concurrent.futures import Executor, Future
+from contextvars import ContextVar
+from urllib.parse import urlsplit
+
+from .challenge import detection as challenges
+from .preview import ensure_enabled
+
+
+# How long a keep-alive load of the article page may take, and how long the page then
+# has to settle back on the article's site (a Cloudflare check cleared, a sign-in the
+# publisher runs by itself); the client waits up to a minute for all of it.
+KEEP_SESSION_TIMEOUT_MS = 25_000
+KEEP_SESSION_SETTLE_SECONDS = 20
+# Between papers, how long each pass lets the browser's events through, and how long the
+# thread waits for the next job first.
+IDLE_PASS_MS = 200
+IDLE_POLL_SEC = 0.05
+
+
+class BatchBrowser:
+    def __init__(self, window=0, first=None):
+        self.context = None
+        self.page = None
+        self.info = None
+        self.id = ""
+        #: The publisher's article page of the last paper, when that paper saved its PDF.
+        self.article_url = ""
+        #: 并行下载: this window's number (0, the first, launches Chrome) and the first window (for the others).
+        self.window = window
+        self.first = self if first is None else first
+        #: The first window: its batch runs papers at once (Chrome launched for other windows to connect to).
+        self.parallel = False
+        self.endpoint = ""
+        self.downloads = ""
+        self.ready = threading.Event()
+        self._driver = None  # another window's own driver, connected until the batch ends
+        self._joined = ""  # the first window's Chrome (its remote-debugging address) this one is connected to
+
+    def open(self, downloader, *, relaunch=""):
+        if self.window:
+            return self._open_another(downloader)
+        # Its window closed: a browser one after another opens again; the other windows' Chrome, still there, stays.
+        if self.context is not None and not self.context.pages and not (self.parallel and _connected(self.context)):
+            self.close()
+        if self.context is None:
+            if self.parallel:
+                self.downloads = self.downloads or tempfile.mkdtemp(prefix="papersearch-downloads-")
+                shared_downloads(self.downloads)
+                downloader.config[_backend().PARALLEL_DOWNLOADS_KEY] = self.downloads
+            started = time.time()
+            self.context = downloader._launch_context(relaunch=relaunch)
+            self.info = downloader.browser
+            if self.parallel:
+                from ..engine.batch_common import _resolve_profile_dir
+
+                self.endpoint = _backend().devtools_endpoint(_resolve_profile_dir(downloader.config, None), started)
+                self.ready.set()
+        else:
+            downloader.browser = self.info
+            ensure_enabled(self.context, downloader.config)
+        if self.page is None or self.page.is_closed():
+            self.page = self.context.new_page()
+        return self.context
+
+    def _open_another(self, downloader):
+        """A window after the first: its driver connected to the first window's Chrome, its page a window of its own.
+        Waits for the first window's Chrome while it starts."""
+        first = self.first
+        if not first.ready.wait(WINDOW_READY_SEC) or not first.endpoint or first.context is None:
+            raise RuntimeError("the batch's first window has no browser to join")
+        # Gone, or the first window started Chrome again (another school, its last sign-in forgotten): this one's
+        # Chrome closed with it. A paper going on with it failed at once as 浏览器被关闭 (user's Mac, 2026-11-29).
+        if self.context is not None and (not _connected(self.context) or self._joined != first.endpoint):
+            self.disconnect()
+        if self.context is None:
+            from . import watchdog
+
+            watchdog.install()
+            self._driver, self.context = _backend().connect_window(first.endpoint, first.downloads)
+            self._joined = first.endpoint
+            from .challenge.local.interaction import prepare_context
+
+            prepare_context(self.context)
+        downloader.browser = first.info
+        downloader._browser_start = {"window": self.window}
+        if self.page is None or self.page.is_closed():
+            self.page = self.context.new_page()
+        return self.context
+
+    def keep_session(self):
+        """While the batch waits (the hourly limit the user set): the last paper's
+        article page, loaded again in the batch's tab, so the publisher's institutional
+        session does not lapse for want of a request (Wiley: about half an hour,
+        2026-11-12). Only after a paper that saved its PDF: a tab left on a school's
+        login page is never taken away from the user.
+
+        A Cloudflare check met on the way is cleared as a download clears it (its
+        checkbox only). A page that does not come back to the article's site (a check
+        that does not clear, the publisher's own sign-in, a load that hangs) leaves the
+        tab blank, and no keep-alive runs again until a paper saves; the next paper signs
+        in as a download does. The tab sat spinning on a Cloudflare check, and on
+        Elsevier's sign-in page (id.elsevier.com) that never loaded, for the rest of the
+        wait (Windows, 2026-11-13)."""
+        page = self.page
+        if self.context is None or page is None or page.is_closed() or not self.article_url:
+            return {"kept": False, "reason": "no_publisher_page"}
+        try:
+            page.goto(self.article_url, wait_until="domcontentloaded", timeout=KEEP_SESSION_TIMEOUT_MS)
+            reason = _settle(page, _site(self.article_url))
+        except Exception as exc:
+            reason = type(exc).__name__
+        if not reason:
+            return {"kept": True}
+        self.article_url = ""
+        try:
+            page.goto("about:blank", timeout=5_000)
+        except Exception:
+            pass
+        return {"kept": False, "reason": reason}
+
+    def pump(self):
+        """Between papers (the batch waiting for 登录并继续, for its hourly limit): the batch's
+        tab goes on answering. Patchright sends every request of a tab with an init script
+        through this process first, and a sync driver hears it only during a call of its
+        own: with no paper running, the school's login page did not move after 登录
+        (Windows, 2026-11-18).
+
+        A window with no page answers through its context: in a batch whose papers run at
+        once, a window whose paper is done and whose pages are closed keeps its driver until
+        the batch ends, and that driver hears the requests of every window opened after it
+        first. Sleeping instead, it held them: Wiley's papers in the windows opened after the
+        other publishers' windows fell idle never loaded (Windows, 2026-11-30: a new window's
+        Wiley article did not load in 60 s, and loaded in 0.3 s with the idle window answering)."""
+        page, context = self.page, self.context
+        if context is None:
+            time.sleep(IDLE_PASS_MS / 1000)
+            return
+        from patchright.sync_api import TimeoutError as Waited
+
+        from . import watchdog
+
+        try:
+            if page is not None and not page.is_closed():
+                page.wait_for_timeout(IDLE_PASS_MS)
+                return
+            context.wait_for_event("close", timeout=IDLE_PASS_MS)
+            return
+        except Waited:
+            return  # its time answering is over
+        except Exception:
+            pass  # the next paper finds the browser as it is and says so
+        finally:
+            watchdog.take_period()  # not the next paper's browser calls
+        time.sleep(IDLE_PASS_MS / 1000)
+
+    def finish_item(self):
+        # Keep the original tab and its native window. Article/PDF/login
+        # popups cannot leak into the next publisher's page detection.
+        for page in self.context.pages:
+            if page is not self.page and not page.is_closed():
+                page.close()
+
+    def close(self):
+        if self.window:
+            # Its pages only: its driver stays until the batch ends (``disconnect``), Chrome keeps the profile's
+            # downloads where the drivers share them only while every driver that set it is there.
+            for page in list(getattr(self.context, "pages", []) or []):
+                try:
+                    if not page.is_closed():
+                        page.close()
+                except Exception:
+                    pass
+            self.page = None
+            return
+        context, self.context, self.page, self.info = self.context, None, None, None
+        self.ready.clear()
+        self.endpoint = ""
+        if context is not None:
+            context.close()
+
+    def disconnect(self):
+        """Another window's driver leaves (the batch's end, or Chrome gone): its pages closed first."""
+        driver, self._driver = self._driver, None
+        try:
+            self.close()
+        finally:
+            self.context = self.page = None
+            if driver is not None:
+                try:
+                    driver.stop()
+                except Exception:
+                    pass
+
+
+active_batch: ContextVar[BatchBrowser | None] = ContextVar("active_browser_batch", default=None)
+
+#: How long a window after the first waits for the first one's Chrome to start.
+WINDOW_READY_SEC = 180
+
+
+def _backend():
+    from . import backend
+
+    return backend
+
+
+def _connected(context) -> bool:
+    try:
+        browser = context.browser
+        return browser is None or browser.is_connected()
+    except Exception:
+        return False
+
+
+# The downloads' folders of the batches whose windows share one (``shared_downloads``).
+_SHARED: list[Path] = []
+_SHARED_LOCK = threading.Lock()
+
+
+def shared_downloads(folder) -> None:
+    """Every window's downloads arrive in ``folder`` (Chrome keeps one downloads' folder for the profile): a driver
+    whose own folder lacks a download takes it from there by its name (Playwright names each by its id). Without
+    this a window's PDF was saved empty (Mac, 2026-11-29: the second driver's connection took the profile's
+    downloads to its own folder)."""
+    with _SHARED_LOCK:
+        if Path(folder) not in _SHARED:
+            _SHARED.append(Path(folder))
+    _share_downloads()
+
+
+def forget_downloads(folder) -> None:
+    """The batch is over: its folder goes."""
+    with _SHARED_LOCK:
+        if Path(folder) in _SHARED:
+            _SHARED.remove(Path(folder))
+    shutil.rmtree(folder, ignore_errors=True)
+
+
+def _shared_copy(found) -> Path | None:
+    """Where a finished download is when not at ``found`` (its driver's own folder): a shared folder's file of its
+    name; None when it is where its driver put it."""
+    try:
+        here = Path(found)
+        if here.is_file() and here.stat().st_size:
+            return None
+    except (OSError, TypeError, ValueError):
+        return None
+    with _SHARED_LOCK:
+        folders = list(_SHARED)
+    for folder in folders:
+        candidate = folder / here.name
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _share_downloads() -> None:
+    from patchright.sync_api._generated import Download
+
+    if getattr(Download, "_papersearch_shared", False):
+        return
+    original_path, original_save = Download.path, Download.save_as
+
+    def path(self):
+        found = original_path(self)
+        return _shared_copy(found) or found
+
+    def save_as(self, target):
+        shared = _shared_copy(original_path(self))  # waits for the download to finish, as Playwright's does
+        if shared is None:
+            return original_save(self, target)
+        Path(target).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(shared, target)
+        return None
+
+    Download.path = path
+    Download.save_as = save_as
+    Download._papersearch_shared = True
+
+
+class BatchThread(Executor):
+    """The batch's one browser thread: runs its jobs in order, and with none waiting calls
+    ``idle`` (BatchBrowser.pump), so the batch's tab works while no paper runs."""
+
+    def __init__(self, idle, name="school-batch"):
+        self._idle = idle
+        self._jobs: queue.SimpleQueue = queue.SimpleQueue()
+        self._closed = False
+        self._thread = threading.Thread(target=self._run, name=name, daemon=True)
+        self._thread.start()
+
+    def submit(self, fn, /, *args, **kwargs):
+        if self._closed:
+            raise RuntimeError("cannot schedule new futures after shutdown")
+        future = Future()
+        self._jobs.put((future, fn, args, kwargs))
+        return future
+
+    def _run(self):
+        while True:
+            try:
+                job = self._jobs.get(timeout=IDLE_POLL_SEC)
+            except queue.Empty:
+                try:
+                    self._idle()
+                except Exception:
+                    time.sleep(IDLE_PASS_MS / 1000)
+                continue
+            if job is None:
+                return
+            future, fn, args, kwargs = job
+            if not future.set_running_or_notify_cancel():
+                continue
+            try:
+                future.set_result(fn(*args, **kwargs))
+            except BaseException as exc:
+                future.set_exception(exc)
+
+    def shutdown(self, wait=True, *, cancel_futures=False):
+        self._closed = True
+        self._jobs.put(None)
+        if wait:
+            self._thread.join()
+
+
+def _on_verification(page) -> bool:
+    try:
+        title = page.title()
+    except Exception:
+        title = ""  # mid-navigation: the URL still tells
+    return challenges.looks_like_challenge(str(page.url or ""), title)
+
+
+def _site(url: str) -> str:
+    host = urlsplit(str(url or "")).hostname or ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def _settle(page, site: str) -> str:
+    """"" once the page has settled on the article's site, no Cloudflare check up; else,
+    after KEEP_SESSION_SETTLE_SECONDS, "verification" or "signin" (another site: the
+    publisher's sign-in, a school's login). A check's checkbox is clicked as in a
+    download (at most three times, three seconds apart)."""
+    from .challenge.local.interaction import click_checkbox
+    until = time.monotonic() + KEEP_SESSION_SETTLE_SECONDS
+    clicks, next_click = 0, 0.0
+    page.wait_for_timeout(2000)  # a redirect the page makes once loaded
+    while True:
+        if _on_verification(page):
+            reason = "verification"
+            now = time.monotonic()
+            if clicks < 3 and now >= next_click:
+                if click_checkbox(page, timeout_ms=2500, checkpoint=lambda: None) == "clicked":
+                    clicks, next_click = clicks + 1, time.monotonic() + 3
+        elif _site(page.url) == site:
+            return ""
+        else:
+            reason = "signin"
+        if time.monotonic() >= until:
+            return reason
+        page.wait_for_timeout(1000)

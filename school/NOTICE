@@ -1,0 +1,17 @@
+paper-search-school, the school subscription download backend of PaperSearch
+Copyright (C) 2026 Yu Xie
+https://github.com/dr-dumpling/PaperSearch
+
+Licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only; the
+full text is in LICENSE), with a commercial license available: see NOTICE at the top of the
+PaperSearch repository. Provided by Yu Xie "AS IS", without warranty of any kind (sections
+15 and 16 of LICENSE).
+
+It draws on scansci-pdf (https://github.com/Rimagination/scansci-pdf), under the MIT
+License; that copyright and license notice are kept in LICENSE-scansci-pdf.
+
+--------------------------------------------------------------------------------
+Derivative Modifications (2026-12-04) — Copyright (C) 2026 缪雨轩 (yuxuan6426) <yuxuan6426@foxmail.com>:
+- Replaced federation/Shibboleth/OpenAthens modules with Mainland China university `campus_direct`
+  and `webvpn` routes (`aufe`, `swufe`, `zuel`), Microsoft Edge + CDP session attachment support,
+  and the `paper_search_school.lifecycle` Zhipu GLM-OCR & GB/T 7714-2025 academic lifecycle package.

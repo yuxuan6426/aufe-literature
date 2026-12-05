@@ -1,7 +1,26 @@
+# Environment & Secrets
 .env
 .env.*
 !.env.example
+
+# Upstream clone reference & local task workspaces
+upstream/
 work/
+downloads/
 runtime/
+tmp/
+.aufe-skill-backups/
+
+# Node / TypeScript build & test artifacts
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Python build & cache artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+.venv/

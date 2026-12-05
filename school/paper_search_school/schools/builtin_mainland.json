@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "region": "CN-Mainland",
+  "schools": [
+    {
+      "code": "aufe",
+      "name": "安徽财经大学",
+      "name_en": "Anhui University of Finance and Economics",
+      "aliases": ["安财", "AUFE", "安徽财大"],
+      "campus_domains": ["aufe.edu.cn"],
+      "webvpn": {
+        "scheme": "host_suffix",
+        "portal_url": "https://vpn.aufe.edu.cn/portal/#!/service",
+        "login_hosts": ["vpn.aufe.edu.cn", "ids.aufe.edu.cn", "vpn2.aufe.edu.cn"],
+        "proxy_host_suffix": "vpn2.aufe.edu.cn",
+        "proxy_port": 8118,
+        "proxy_protocol": "http",
+        "chrome_insecure_download_pattern": "http://[*.]vpn2.aufe.edu.cn:8118",
+        "idle_timeout_sec": 300,
+        "library_entry_label": "图书馆数字资源",
+        "catalog_asset": "aufe_databases.json"
+      }
+    },
+    {
+      "code": "swufe",
+      "name": "西南财经大学",
+      "name_en": "Southwestern University of Finance and Economics",
+      "aliases": ["西财", "SWUFE", "西南财大"],
+      "campus_domains": ["swufe.edu.cn"],
+      "webvpn": {
+        "scheme": "wrdvpn_or_portal",
+        "portal_url": "https://webvpn.swufe.edu.cn",
+        "fallback_portal_url": "http://webvpn.swufe.edu.cn",
+        "login_hosts": ["webvpn.swufe.edu.cn", "auth.swufe.edu.cn", "ids.swufe.edu.cn"],
+        "proxy_host_suffix": "webvpn.swufe.edu.cn",
+        "chrome_insecure_download_pattern": "http://[*.]webvpn.swufe.edu.cn",
+        "idle_timeout_sec": 900,
+        "library_entry_label": "BS应用"
+      }
+    },
+    {
+      "code": "zuel",
+      "name": "中南财经政法大学",
+      "name_en": "Zhongnan University of Economics and Law",
+      "aliases": ["中南大", "中南财大", "ZUEL"],
+      "campus_domains": ["zuel.edu.cn"],
+      "webvpn": {
+        "scheme": "wrdvpn_or_portal",
+        "portal_url": "https://vpn.zuel.edu.cn",
+        "candidate_portal_urls": [
+          "https://webvpn.zuel.edu.cn",
+          "https://webvpn.zuel.edu.cn:4430"
+        ],
+        "login_hosts": ["vpn.zuel.edu.cn", "webvpn.zuel.edu.cn", "ids.zuel.edu.cn"],
+        "proxy_host_suffix": "vpn.zuel.edu.cn",
+        "chrome_insecure_download_pattern": "http://[*.]vpn.zuel.edu.cn",
+        "idle_timeout_sec": 900,
+        "supports_system_vpn_direct": true,
+        "library_entry_label": "图书馆"
+      }
+    }
+  ]
+}
